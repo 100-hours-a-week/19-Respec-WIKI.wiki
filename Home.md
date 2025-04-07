@@ -73,16 +73,16 @@
 
 | 분야 | 기술 |
 |------|------|
-| **Frontend** | React, Jsx, Tailwind |
-| **Backend** | Spring Boot, Spring Security, JPA, QueryDSL, SpringDataJPA,  |
+| **Frontend** | React, Tailwind, JavaScript |
+| **Backend** | Spring Boot, Spring Security, JPA, QueryDSL, SpringDataJPA, Spring Batch, Kafka, elastic Search, MSA |
 | **AI/ML** | Python, Pandas, scikit-learn, XGBoost |
 | **DevOps** | Docker, GitHub Actions, Nginx, AWS (EC2, RDS, S3) |
 | **Database** | MySQL |
 | **기타** | Figma(디자인), Notion(협업), Google Sheets(API 문서) |
 
 각 기술은 다음과 같은 목적에 따라 선택되었습니다:
-- **React**: 빠른 컴포넌트화와 유지보수를 위해
-- **Spring Boot**: 안정성과 보안, 확장성을 위한 백엔드 프레임워크
+- **React**: 사용자 입력이 많고 동적인 화면이 요구되는 스펙 비교 및 시각화 UI에 적합한 프레임워크로, 컴포넌트 단위로 화면을 나눔으로써 빠른 개발과 유지보수가 가능하다는 점에서 선택하였습니다.
+- **Spring Boot**: 기업 수준의 보안, 인증 처리와 더불어 REST API 설계, DB 연동, 배치 처리까지 포괄적으로 지원하여, 신뢰도 높은 백엔드 서비스 구축에 최적화되어 있어 적합하다고 판단하였습니다.
 - **AI 도구**: 실제 스펙 데이터를 바탕으로 빠르고 해석 가능한 모델을 구성하기 위해
 - **AWS & Docker**: 안정적이고 유연한 배포 환경을 위한 선택
 
