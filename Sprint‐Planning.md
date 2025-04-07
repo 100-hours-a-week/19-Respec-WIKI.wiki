@@ -38,42 +38,42 @@
 
 | 스프린트 | 우선순위 | 업무명                     | 플래닝 포인트 | 담당자 | 이유 |
 |----------|-----------|----------------------------|----------------|--------|------|
-| 1        | 1         | 주제 및 기능 선정   | 0              | ALL | 상 |
-| 1        | 2         | MVP 선정 및 버전 업 기능 선정  | 0              | ALL | 상 |
-| 1        | 3         | 화면 설계서 작성, 각 종 기획서 작성   | 0              | ALL | 중 |
-| 1        | 4         | 위치 정리 및 발표 초안 작성   | 0              | ALL | 하 |
-| 2        | 1         | ERD 설계   | 0              | Kylie, Jelly | 상 |
-| 2        | 2         | API 명세서 작성   | 0              | Kylie, Jelly, Yuju, Jenna | 상 |
-| 2        | 3         | 아키텍쳐 설계    | 0              | Kevin, Elton, Tony | 중 |
-| 2        | 4         | CI/CD 파이프라인 구축 방안 및 배포 전략 수립   | 0              | Kevin, Elton, Tony| 중 |
-| 3        | 1         | AI 기본 모델 개발   | 0              | Jenna, Yuju | 상 |
-| 3        | 2         | 프론트엔드 화면 구성   | 0              | Kylie, Jelly | 중 |
-| 3        | 3         | 백엔드 API 개발    | 0              | Kylie, Jelly | 중 |
-| 3        | 4         | GCP 배포    | 0              | Kevin, Elton, Tony | 하 |
-| 4        | 1         | AI V2 모델 개발(직무별 점수 체계 고도화)   | 0              | Yuju, Jenna | 상 |
-| 4        | 2         | 백엔드 V2 API 개발(SNS 기능 개발)   | 0              | Kylie, Jelly | 상 |
-| 4        | 3         | 프론트엔드 V2 화면 설계    | 0              | Kylie, Jelly | 하 |
-| 4        | 4         | 아키텍쳐 고도화 및 2차 배포  | 0              | Kevin, Elton, Tony | 하 |
-| 5        | 1         | AI V3 모델 개발(PDF 이력서 읽는 기능)   | 0              | Yuju, Jenna | 상 |
-| 5        | 2         | 백엔드 V3 쿼리 분석 및 최적화   | 0              | Kylie, Jelly | 상 |
-| 5        | 3         | 프론트엔드 V3 화면 설계 및 디자인 업    | 0              | Kylie, Jelly | 하 |
-| 5        | 4         | K8S 기반 아키텍쳐 구현   | 0              | Kevin, Elton, Tony | 중 |
-| 6        | 1         | AI 모델 최적화 돌입   | 0              | Yuju, Jenna | 중 |
-| 6        | 2         | 백엔드 DB 쿼리 최적화   | 0              | Kylie, Jelly | 중 |
-| 6        | 3         | 프론트엔드 디자인 수정 및 고도화    | 0              | Kylie, Jelly | 하 |
-| 6        | 4         | 부하테스트 전략 수립   | 0              | Kevin, Elton, Tony | 상 |
-| 7        | 1         | AI 모델 최적화 및 고도화   | 0              |  Yuju, Jenna | 중 |
-| 7        | 2         | 백엔드 코드 최적화  | 0              | Kylie, Tony | 중 |
-| 7        | 3         | 프론트엔드 수정 및 마무리 단계 돌입    | 0              | Kylie, Jelly | 하 |
-| 7        | 4         | AWS 배포 준비 3Tier 및 Terraform  | 0              | Kevin, Elton, Tony | 상 |
-| 8        | 1         | AI 모델 성능 최적화 마무리 돌입   | 0              | Yuju, Jenna| 하 |
-| 8        | 2         | 백엔드 코드 최적화   | 0              | Kylie, Jelly | 하 |
-| 8        | 3         | 프론트엔드 수정 마무리    | 0              | Kylie, Jelly | 하 |
-| 8        | 4         | Terroform 기반 완전한 아키텍쳐 AWS에 구현   | 0              | Kevin, Elton, Tony| 상 |
-| 9        | 1         | AI 파이널 점검 발표 준비   | 0              | ALL | 하 |
-| 9        | 2         | 백엔드 파이널 점검 및 발표 준비  | 0              | ALL | 하 |
-| 9        | 3         | 프론트엔드 파이널 점검 및 발표 준비    | 0              | ALL | 하 |
-| 9        | 4         | 클라우드 서버 다운 준비 및 발표 준비   | 0              | ALL | 하 |
+| 1        | 1         | 주제 및 기능 선정   | 8              | ALL | 상 |
+| 1        | 2         | MVP 선정 및 버전 업 기능 선정  | 8              | ALL | 상 |
+| 1        | 3         | 화면 설계서 작성, 각 종 기획서 작성   | 5              | ALL | 중 |
+| 1        | 4         | 위치 정리 및 발표 초안 작성   | 1              | ALL | 하 |
+| 2        | 1         | ERD 설계   | 6              | Kylie, Jelly | 상 |
+| 2        | 2         | API 명세서 작성   | 6              | Kylie, Jelly, Yuju, Jenna | 상 |
+| 2        | 3         | 아키텍쳐 설계    | 3              | Kevin, Elton, Tony | 중 |
+| 2        | 4         | CI/CD 파이프라인 구축 방안 및 배포 전략 수립   | 3              | Kevin, Elton, Tony| 중 |
+| 3        | 1         | AI 기본 모델 개발   | 8              | Jenna, Yuju | 상 |
+| 3        | 2         | 프론트엔드 화면 구성   | 6              | Kylie, Jelly | 상 |
+| 3        | 3         | 백엔드 API 개발    | 6              | Kylie, Jelly | 상 |
+| 3        | 4         | GCP 배포    | 2              | Kevin, Elton, Tony | 하 |
+| 4        | 1         | AI V2 모델 개발(직무별 점수 체계 고도화)   | 7              | Yuju, Jenna | 상 |
+| 4        | 2         | 백엔드 V2 API 개발(SNS 기능 개발)   | 6              | Kylie, Jelly | 상 |
+| 4        | 3         | 프론트엔드 V2 화면 설계    | 2              | Kylie, Jelly | 하 |
+| 4        | 4         | 아키텍쳐 고도화 및 2차 배포  | 1              | Kevin, Elton, Tony | 하 |
+| 5        | 1         | AI V3 모델 개발(PDF 이력서 읽는 기능)   | 8             | Yuju, Jenna | 상 |
+| 5        | 2         | 백엔드 V3 쿼리 분석 및 최적화   | 6              | Kylie, Jelly | 상 |
+| 5        | 3         | 프론트엔드 V3 화면 설계 및 디자인 업    | 2              | Kylie, Jelly | 하 |
+| 5        | 4         | K8S 기반 아키텍쳐 구현   | 4              | Kevin, Elton, Tony | 중 |
+| 6        | 1         | AI 모델 최적화 돌입   | 5              | Yuju, Jenna | 중 |
+| 6        | 2         | 백엔드 DB 쿼리 최적화   | 4              | Kylie, Jelly | 중 |
+| 6        | 3         | 프론트엔드 디자인 수정 및 고도화    | 1              | Kylie, Jelly | 하 |
+| 6        | 4         | 부하테스트 전략 수립   | 7             | Kevin, Elton, Tony | 상 |
+| 7        | 1         | AI 모델 최적화 및 고도화   | 4              |  Yuju, Jenna | 중 |
+| 7        | 2         | 백엔드 코드 최적화  | 4              | Kylie, Tony | 중 |
+| 7        | 3         | 프론트엔드 수정 및 마무리 단계 돌입    | 1              | Kylie, Jelly | 하 |
+| 7        | 4         | AWS 배포 준비 3Tier 및 Terraform  | 8              | Kevin, Elton, Tony | 상 |
+| 8        | 1         | AI 모델 성능 최적화 마무리 돌입   | 2              | Yuju, Jenna| 하 |
+| 8        | 2         | 백엔드 코드 최적화   | 2              | Kylie, Jelly | 하 |
+| 8        | 3         | 프론트엔드 수정 마무리    | 2              | Kylie, Jelly | 하 |
+| 8        | 4         | Terroform 기반 완전한 아키텍쳐 AWS에 구현   | 8              | Kevin, Elton, Tony| 상 |
+| 9        | 1         | AI 파이널 점검 발표 준비   | 2              | ALL | 하 |
+| 9        | 2         | 백엔드 파이널 점검 및 발표 준비  | 2              | ALL | 하 |
+| 9        | 3         | 프론트엔드 파이널 점검 및 발표 준비    | 2              | ALL | 하 |
+| 9        | 4         | 클라우드 서버 다운 준비 및 발표 준비   | 2              | ALL | 하 |
 
 
 **플래닝 포인트: 0**
