@@ -76,9 +76,9 @@
 | **Frontend** | React, Tailwind, JavaScript |
 | **Backend** | Spring Boot, Spring Security, JPA, QueryDSL, SpringDataJPA, Spring Batch, Kafka, elastic Search, MSA |
 | **AI/ML** | Python, Pandas, scikit-learn, XGBoost |
-| **DevOps** | Docker, GitHub Actions, Nginx, AWS (EC2, RDS, S3) |
+| **DevOps** | Docker, GitHub Actions, Nginx, AWS (EC2, RDS, S3, ECR, EKS), GCP |
 | **Database** | MySQL |
-| **기타** | Figma(디자인), Notion(협업), Google Sheets(API 문서) |
+| **기타** | Figma(디자인), Notion(협업), Google Sheets(API 문서), Locust(부하테스트) |
 
 각 기술은 다음과 같은 목적에 따라 선택되었습니다:
 - **React**: 사용자 입력이 많고 동적인 화면이 요구되는 스펙 비교 및 시각화 UI에 적합한 프레임워크로, 컴포넌트 단위로 화면을 나눔으로써 빠른 개발과 유지보수가 가능하다는 점에서 선택하였습니다.
