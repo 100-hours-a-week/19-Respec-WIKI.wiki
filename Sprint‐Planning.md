@@ -123,3 +123,48 @@
 플래닝 포인트: **112.5**
 
 ---
+
+ <html><head></head><body><h3>✅ 스프린트 플래닝 포커 카드 - 클라우드 <strong>Tony</strong></h3>
+
+스프린트 | 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
+-- | -- | -- | -- | -- | --
+1 | 1 | GCP 클라우드 계정 및 IAM 계정 생성 | 0.5 | Tony | GCP 초기 셋업을 위한 사전 작업
+1 | 2 | GCP VPC 연결 및 기본 네트워크 테스트 | 0.5 | Tony | 초기 인프라 환경에서 네트워크 구성의 기본이므로 확인 필요
+1 | 3 | GCP EC2(VM) 인스턴스 생성 및 의존성 설정 | 2 | Tony | AI 팀과의 협업을 위한 기본 환경 구성, SSH 및 방화벽 포함
+1 | 4 | SFTP 방식 빅뱅 배포 환경 구성 및 테스트 | 5 | Tony | GCP 상 실배포 시나리오 테스트 및 방화벽/포트 정책 설정
+1 | 5 | AI 학습용 GPU 서버 환경 구성 (GCP) | 5 | Tony | AI팀과의 협업을 위해 GPU 서버/드라이버 세팅 필요
+2 | 1 | 전체 인프라 아키텍처 다이어그램 작성 | 7 | Tony | GCP에서 AWS로의 확장성과 전환을 고려한 설계 필요
+2 | 2 | Dockerfile 작성 | 2 | Tony | 백엔드/AI 모델 빌드 의존성 확인 및 표준화 작업
+2 | 3 | 컨테이너 동작 테스트 | 3 | Tony | 로컬/VM 환경에서 환경 변수와 의존성 포함하여 검증 필요
+2 | 4 | GCP Artifact Registry 생성 및 이미지 관리 | 2 | Tony | 레지스트리 구조 설계 및 버전 관리 체계 수립
+3 | 1 | 인스턴스 간 통신 테스트 및 안정화 | 3 | Tony | GCP 내부 네트워크 및 방화벽 설정 검증
+3 | 2 | 환경변수 및 의존성 파일 자동 주입 테스트 | 5 | Tony | .env, secrets 등 주입 방식 테스트 필요
+3 | 3 | GitHub Actions + GCP 레지스트리 자동 배포 구현 | 3 | Tony | 최초 CI/CD 파이프라인 구현 (Cloud Run)
+3 | 4 | Docker 배포용 쉘 스크립트 작성 | 3 | Tony | 수동 테스트 대비 자동화 파이프라인 구축 목적
+4 | 1 | Terraform 목표 정리 및 초기 설정 | 3 | Tony | AWS로의 전환 대비, 백엔드 설정 논의
+4 | 2 | VPC, Subnet, Security Group, EC2 모듈 작성 | 3 | Tony | AWS 기본 리소스를 모듈화해서 반복성 있는 배포 구조 설계
+4 | 3 | S3 backend, DynamoDB 설정 및 Terraform 테스트 | 2 | Tony | 상태 관리 백엔드로 테라폼 활용, 기본 테스트 포함
+4 | 4 | GitHub Actions 기반 Terraform CI 초안 작성 | 3 | Tony | 변경 시 자동화된 배포 전략 설계
+4 | 5 | AWS에서의 간단한 인프라 배포 테스트 및 회고 | 2 | Tony | 실제 자원 생성과 배포 후 문제점 정리 목적
+5 | 1 | EC2 + ALB + Auto Scaling 모듈 구성 및 설계 | 5 | Tony | EKS 전환 전, EC2 기반 고가용성 구조 설계
+5 | 2 | CI/CD 파이프라인 구성 및 비밀 관리 적용 | 2 | Tony | 환경 변수 및 secrets manager 연동 적용
+5 | 3 | 환경별 구성 전략, 헬스 체크, 롤백 설계 | 4 | Tony | staging/prod 구분, 롤백 및 모니터링 계획 필요
+5 | 4 | prod 환경 CI/CD 적용 및 코드 리팩토링/문서화 | 3 | Tony | 코드 클린업과 CI/CD 문서화
+6 | 1 | 최종 배포 테스트 | 3 | Tony | AWS EC2 기반 서비스 최종 안정성 검증
+6 | 2 | 리허설 배포 및 장애 대응 시뮬레이션 | 5 | Tony | 이중 배포, 오류 대응 등 실제 운영 시뮬레이션 수행
+6 | 3 | EKS 전환 준비 및 코드 리팩토링 | 4 | Tony | k8s로의 전환을 위해 코드 구조 최적화
+7 | 1 | EKS 아키텍처 설계 | 2 | Tony | Cluster 구성, NodeGroup, Ingress 등 포함
+7 | 2 | EKS 설계 검토 및 팀 피드백 반영 | 1 | Tony | 세부 구성 검토 및 보안 정책 확정
+7 | 3 | bastion host, cluster, nodegroup 모듈 작성 | 3 | Tony | 각 리소스 구성 후 의존성 및 인증 검토
+7 | 4 | ALB Controller, Helm, ArgoCD 등 세팅 | 3 | Tony | 배포 자동화를 위한 Helm 차트와 Argo 연동
+7 | 5 | CloudWatch, Fluent Bit 로그 수집 테스트 | 2 | Tony | 로그 흐름 구성 및 수집 여부 확인
+7 | 6 | Prometheus, Grafana 기반 모니터링 | 3 | Tony | 대시보드 기반 자원 사용률 시각화
+8 | 1 | EKS 부하 설계 점검 | 7 | Tony | CPU/Memory 기준 HPA 및 리소스 설정
+8 | 2 | EKS 부하 테스트 준비 (Locust 등 도구 포함) | 7 | Tony | 시나리오 설계 및 모의 유저 환경 구성
+9 | 1 | EKS 부하 테스트 실행 | 7 | Tony | Locust 기반 시뮬레이션, 결과 분석 포함
+9 | 2 | 운영 안정화 및 최종 발표 준비 | 7 | Tony | 비용, 구성 리포트 정리 및 인프라 문서화
+
+
+<hr>
+<p>플래닝 포인트: <strong>112.5</strong></p>
+<hr></body></html>
