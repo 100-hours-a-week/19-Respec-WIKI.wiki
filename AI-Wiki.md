@@ -3,7 +3,7 @@
 JSON 형식으로 스펙을 입력받는 spec/post
 PDF 파일로 스펙을 입력받는 spec/portfolio
 
-## 1. 스펙 입력 (JSON)
+## 스펙 입력 (JSON)
 엔드포인트: POST /spec/post
 용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.
 요청 본문
@@ -49,7 +49,7 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
   "timestamp": "2025-04-15T12:34:56Z"
 }
 ```
-## 2. 스펙 PDF 입력
+## 스펙 PDF 입력
 엔드포인트: POST /spec/portfolio
 용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.
 요청 본문
