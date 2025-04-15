@@ -1,9 +1,6 @@
 # ☁️ 클라우드 배포 설계
 
 ## 1단계
-<html><head></head><body><h2>시나리오 구성 가이드</h2>
-<p>이 시나리오는 클라우드 기반 서비스의 배포 전략을 <strong>Big Bang 수작업 방식</strong>에서 시작하여, <strong>CI</strong>, <strong>CD</strong> 단계를 거쳐 <strong>자동화되고 안정적인 배포 체계</strong>로 점진적으로 발전시키는 과정을 설계합니다. 각 단계는 명확한 필요성과 현재 상황 분석을 바탕으로 설계되어야 하며, 단계별 결과물은 현실적인 근거와 구체적인 절차를 포함합니다.</p>
-<hr>
 <h3>Big Bang 방식 수작업 배포 전략</h3>
 <h4>🔹 필요성 (Why)</h4>
 <p><strong>왜 Big Bang 배포를 선택했는가?</strong></p>
