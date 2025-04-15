@@ -16,11 +16,47 @@ PDF 파일로 스펙을 입력받는 `spec/portfolio`
   "desired_job": "백엔드 개발자",       
   
   
-  "universities": [ ... ],            
-  "careers": [ ... ],                 
-  "certificates": [ ... ],            
-  "languages": [ ... ],               
-  "activities": [ ... ],              
+  "universities": [
+    {
+      "school_name": "서울대학교",
+      "degree": "학사",
+      "major": "경영학과",
+      "gpa": 3.9,
+      "gpa_max": 4.3
+    }
+  ],
+  "careers": [
+    {
+      "company": "삼성 SDS",
+      "role": "인턴"
+    }
+  ],
+  "certificates": [
+    "AMA 마케팅 자격증",
+    "MS Office"
+  ],
+  "languages": [
+    {
+      "test": "TOEIC",
+      "score_or_grade": "950"
+    },
+    {
+      "test": "OPIC",
+      "score_or_grade": "IH"
+    }
+  ],
+  "activities": [
+    {
+      "name": "대학생 마케팅 동아리",
+      "role": "임원",
+      "award": ""
+    },
+    {
+      "name": "대학생 마케팅 공모전",
+      "role": "임원",
+      "award": "우수상"
+    }
+  ],           
   "portfolio": "kelly_portfolio.pdf"  
 }
 ```
