@@ -1,12 +1,12 @@
 스펙 API는 두 가지 주요 엔드포인트를 제공합니다:
 
-JSON 형식으로 스펙을 입력받는 spec/post
-PDF 파일로 스펙을 입력받는 spec/portfolio
+JSON 형식으로 스펙을 입력받는 `spec/post`   
+PDF 파일로 스펙을 입력받는 `spec/portfolio`   
 
 ## 스펙 입력 (JSON)
-엔드포인트: POST /spec/post
-용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.
-요청 본문
+엔드포인트: `POST /spec/post`   
+용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.   
+요청 본문   
 ```json
 {
   "nickname": "임솔",                  
@@ -50,9 +50,9 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 }
 ```
 ## 스펙 PDF 입력
-엔드포인트: POST /spec/portfolio
-용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.
-요청 본문
+엔드포인트: `POST /spec/portfolio`   
+용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
+요청 본문   
 ```Content-Type: multipart/form-data
 
 {
