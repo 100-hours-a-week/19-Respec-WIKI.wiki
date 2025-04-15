@@ -7,7 +7,8 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 엔드포인트: POST /spec/post
 용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.
 요청 본문
-```json{
+```json
+{
   "nickname": "임솔",                   // [필수] 사용자 닉네임
   "final_edu": "고등학교",              // [필수] 최종학력
   "final_status": "졸업",               // [필수] 최종학력 상태
@@ -24,7 +25,8 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 ```
 응답 예시
 성공 (200 OK)
-```json{
+```json
+{
   "message": "predict_success",
   "data": {
     "nickname": "임솔",
@@ -33,7 +35,8 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 }
 ```
 실패 (400 Bad Request)
-```json{
+```json
+{
   "status": 400,
   "code": "INVALID_INPUT",
   "message": "요청 데이터가 유효하지 않습니다",
@@ -59,7 +62,8 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 ```
 응답 예시
 성공 (200 OK)
-```json{
+```json
+{
   "success": true,
   "message": "PDF 파일이 성공적으로 업로드되었습니다.",
   "data": {
@@ -69,7 +73,8 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 }
 ```
 실패 (400 Bad Request)
-```json{
+```json
+{
   "success": false,
   "message": "파일 업로드에 실패했습니다.",
   "errors": [
