@@ -322,6 +322,9 @@ jobs:
 # 🚀 CD(지속적 배포) 파이프라인 구축 설계
 
 ---
+## CI/CD 아키텍쳐
+
+![아키텍쳐](images/SpecRanking_Arch_CI/CD.jpg)
 
 ## 🔧 CD 도구 선택 및 필요성
 
