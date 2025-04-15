@@ -92,7 +92,10 @@
 <hr>
 <h2>5. 제출 항목</h2>
 <h3>✅ 수작업 배포 아키텍처 다이어그램</h3>
-<pre><code>[Client] → [Nginx] → [Node.js App] → [PostgreSQL]
+
+![빅뱅배포 drawio](https://github.com/user-attachments/assets/4984cfb0-9a6a-472d-a582-07a70fd0a780)
+
+
 </code></pre>
 <ul>
 <li>
