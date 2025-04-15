@@ -223,6 +223,96 @@
 
 ## 📝 커밋 메시지 양식
 
+<타입>: <커밋 내용 요약>
+
+[본문(선택사항)]
+
+[꼬리말(선택사항)]
+
+markdown
+복사
+편집
+
+### 타입 종류
+
+- `feat`: 새로운 기능
+- `fix`: 버그 수정
+- `docs`: 문서 작업
+- `style`: 코드 스타일 변경
+- `refactor`: 리팩토링
+- `test`: 테스트 추가 및 수정
+- `chore`: 기타 작업 (빌드 도구 등)
+
+### 예시
+
+feat: 사용자 로그인 기능 추가
+
+devise 기반 인증 로직 구현 및 단위 테스트 완료
+
+yaml
+복사
+편집
+
+---
+
+## 📂 파이프라인 구성 명세
+
+**파일 경로**
+.github/workflows/ci-pipeline.yml
+
+yaml
+복사
+편집
+
+**YAML 구성**
+
+```yaml
+name: SpecRanking CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Java 및 Gradle 설정
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 종속성 설치 및 빌드
+        run: ./gradlew clean build
+
+      - name: 정적 코드 분석 (SonarCloud)
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: 단위 및 통합 테스트 실행
+        run: ./gradlew test
+
+      - name: 아티팩트 저장
+        uses: actions/upload-artifact@v4
+        with:
+          name: mvp-build-artifact
+          path: build/libs/*.jar
+
+주요 설정 설명
+테스트 성공 기준: 모든 JUnit 테스트 통과
+
+정적 분석: SonarCloud로 코드 품질 관리
+
+산출물 경로: build/libs/*.jar 파일 GitHub Actions 아티팩트로 저장
 
 
 
