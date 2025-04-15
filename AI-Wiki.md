@@ -9,18 +9,18 @@ PDF 파일로 스펙을 입력받는 spec/portfolio
 요청 본문
 ```json
 {
-  "nickname": "임솔",                   // [필수] 사용자 닉네임
-  "final_edu": "고등학교",              // [필수] 최종학력
-  "final_status": "졸업",               // [필수] 최종학력 상태
-  "desired_job": "백엔드 개발자",        // [필수] 희망 직무
+  "nickname": "임솔",                  
+  "final_edu": "고등학교",             
+  "final_status": "졸업",               
+  "desired_job": "백엔드 개발자",       
   
-  // 선택 필드들
-  "universities": [ ... ],            // 대학 정보
-  "careers": [ ... ],                 // 경력 정보
-  "certificates": [ ... ],            // 자격증 목록
-  "languages": [ ... ],               // 언어 능력
-  "activities": [ ... ],              // 활동 정보
-  "portfolio": "kelly_portfolio.pdf"  // 포트폴리오 파일명
+  
+  "universities": [ ... ],            
+  "careers": [ ... ],                 
+  "certificates": [ ... ],            
+  "languages": [ ... ],               
+  "activities": [ ... ],              
+  "portfolio": "kelly_portfolio.pdf"  
 }
 ```
 응답 예시
