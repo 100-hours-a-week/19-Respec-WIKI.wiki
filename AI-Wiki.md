@@ -31,7 +31,12 @@ PDF 파일로 스펙을 입력받는 `spec/portfolio`
   "message": "predict_success",
   "data": {
     "nickname": "임솔",
-    "score": 87.3
+    "academicScore": 85,
+    "workExperienceScore": 75,
+    "certificationScore": 90,
+    "languageProficiencyScore": 80,
+    "extracurricularScore": 70,
+    "totalScore": 80
   }
 }
 ```
@@ -69,7 +74,12 @@ PDF 파일로 스펙을 입력받는 `spec/portfolio`
   "message": "PDF 파일이 성공적으로 업로드되었습니다.",
   "data": {
     "nickname": "임솔",
-    "score": 87.3
+    "academicScore": 85,
+    "workExperienceScore": 75,
+    "certificationScore": 90,
+    "languageProficiencyScore": 80,
+    "extracurricularScore": 70,
+    "totalScore": 80
   }
 }
 ```
