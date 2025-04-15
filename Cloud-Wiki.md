@@ -65,13 +65,13 @@
 <h2>4. 시스템 구성도 및 명세</h2>
 <ul>
 <li>
-<p><strong>웹서버:</strong> Nginx</p>
+<p><strong>프론트엔드:</strong> React</p>
 </li>
 <li>
-<p><strong>앱 서버:</strong> Node.js</p>
+<p><strong>백엔드:</strong> Spring Boot</p>
 </li>
 <li>
-<p><strong>DB:</strong> PostgreSQL</p>
+<p><strong>DB:</strong> MySQL</p>
 </li>
 <li>
 <p><strong>모두 하나의 서버에서 구동</strong></p>
