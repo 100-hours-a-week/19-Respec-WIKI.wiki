@@ -318,47 +318,129 @@ jobs:
 
 ## 3단계
 
-**필요성 (Why)**
+# 🚀 3단계 - CD(지속적 배포) 파이프라인 구축 설계
 
-**평가자 관점:** 이 단계에서는 CI 단계를 넘어 **실제 운영 환경으로의 자동 배포**를 통해 릴리즈 사이클을 가속화하는 방안을 평가합니다. 평가자는 배포 자동화 과정에서 발생할 수 있는 **위험 요소(배포 실패, 장애 전파)**에 대비한 설계와 안정성을 얼마나 고려했는지를 중점적으로 봅니다.
+---
 
-**실무 관점:** CD를 도입하면 코드 변경이 신속하게 사용자에게 전달되어 **제품 출시 주기**가 크게 단축됩니다. 팀은 왜 이제 지속적 배포가 서비스에 유의미한 가치를 제공하는지, 그리고 배포 전략(예: Blue-Green 배포, Canary Release, Rolling Update 등)을 선택한 이유를 실무 상황과 연계하여 설명해야 합니다. 또한 배포 실패 시 **자동 롤백** 또는 신속한 수동 대응 방안을 마련해야 합니다.
+## 🔧 CD 도구 선택 및 필요성
 
-**설계 과제**
+### 선택 도구: GitHub Actions + GCP Cloud Run or AWS EC2
 
-1. **CD 적용 범위 및 방식 결정:**
-    
-    자동 배포가 적용될 환경 범위와 방식(예: 스테이징 환경은 자동 배포하고, 운영 배포는 승인 후 실행하는 Continuous Delivery 방식 또는 전 과정을 자동화하는 Continuous Deployment 방식)을 결정합니다.
-    
-    또한, 선택한 배포 전략(예: Blue-Green, Canary, Rolling Update 등)과 그 선택 이유를 서비스 특성과 연계하여 설명합니다.
-    
-2. **CD 파이프라인 설계:**
-    
-    CI 단계의 산출물(예: 빌드 아티팩트)을 운영 서버나 스테이징 환경에 배포하기 위한 **CD 파이프라인의 흐름**을 설계합니다.
-    
-    예를 들어, 배포 전 단계에서 기존 버전과 신규 버전을 준비하고, 배포 단계에서 FTP나 SSH를 통한 스크립트 실행으로 배포를 진행하며, 검증 단계에서 헬스 체크나 테스트 트래픽 검증을 수행한 후 트래픽을 전환하는 절차를 정의합니다.
-    
-    또한, 배포 실패 시 자동 또는 수동 롤백 전략과 모니터링 방안을 함께 설계합니다.
-    
-3. **파이프라인 구성 명세:**
-    
-    설계한 CD 파이프라인의 구현 세부사항과 설정을 명세합니다. 예를 들어, 특정 브랜치나 태그에 따라 CD가 자동으로 트리거되는 조건, 배포 스크립트(FTP/SCP 또는 원격 실행 스크립트)와 환경 구성 파일의 주요 내용을 문서화합니다.
-    
-    또한, 배포 검증 및 모니터링, 보안(예: 배포 시 시크릿 관리) 등 필요한 고려사항을 포함합니다.
-    
+1. **프로젝트 특성과 환경 고려**  
+   - 4개월 단기 프로젝트로 초기에는 **비용을 고려해 단일 인스턴스(Big Bang 배포)**부터 시작합니다.  
+   - 점진적으로 **Blue-Green 배포**, **Rolling Update**, **오토스케일링**으로 확장합니다.  
 
-**제출 항목**
+2. **GitHub Actions 선택 이유**  
+   - CI와 동일한 환경에서 통합 관리 가능  
+   - GCP/AWS와 연동이 쉬우며, 설정이 간단한 YAML 기반 구성  
 
-- **CD 파이프라인 흐름도:** 지속적 배포 파이프라인의 전체 흐름을 순서도 또는 다이어그램으로 표현한 그림. (예: CI 완료 후 스테이징 자동 배포 → 운영 배포 승인 → 배포 검증 및 모니터링 → 문제 발생 시 롤백 등의 과정)
-- **CD 설계 설명서:** CD 도입에 따른 배포 프로세스 변화, 선택한 배포 전략(Continuous Delivery vs. Continuous Deployment)과 그 기대 효과를 설명한 문서.
-    
-    (예: “Blue-Green 전략 채택 – 배포 중에도 이전 버전 유지로 무중단 배포 실현, 오류 발생 시 즉시 이전 버전으로 전환 가능” 등)
-    
-- **설정 및 스크립트 명세:** CD 파이프라인 구현에 사용된 배포 스크립트나 설정 파일(예: FTP 배포 스크립트, 원격 SSH 실행 명령어 등)의 주요 부분과 역할, 검증/모니터링 단계의 설정, 롤백 조건 및 방법을 명시한 문서.
-- **추가 자료:** 배포 전후 응답시간 또는 오류율 변화 그래프, 한 번의 커밋으로 프로덕션까지 배포되는 과정을 설명한 시나리오 등.
+3. **도입 효과**  
+   - 빠른 배포 주기 확보 → 사용자 피드백 반영 속도 증가  
+   - **JMeter를 통한 자동 부하 테스트**로 안정성 확보  
+   - 무중단 배포 전략 도입 준비 및 확장 기반 마련
 
-각 단계의 수행 결과물은 팀의 서비스 특성에 맞는 **맞춤형 클라우드 아키텍처 제안서**가 될 것입니다. **일관된 논리와 근거**를 갖춰 단계를 거듭할수록 발전하는 설계를 제시하고, 무엇보다 **“왜 이 선택이 우리 서비스에 필요한가”**에 대한 답을 명확히 담아내십시오. 
-이를 통해 각 팀은 자신의 클라우드 배포 전략을 전문적으로 구상하고 실행하는 능력을 함양하게 될 것입니다.
+---
+
+## 🧩 CD 적용 범위 및 배포 전략
+
+### 적용 방식
+
+- **스테이징은 자동 배포**, 운영 환경은 승인 기반 수동 배포 (Continuous Delivery 방식)
+
+### 배포 전략: **Big Bang → Blue-Green 전환**
+
+| 단계     | 배포 방식      | 설명 |
+|----------|----------------|------|
+| 초기     | Big Bang 배포  | 단일 Cloud Run/EC2 인스턴스에 통합 배포 |
+| 중반     | Blue-Green     | 두 인스턴스 간 트래픽 스위칭 통한 무중단 배포 |
+| 확장     | Rolling/Canary | 사용자 그룹별 점진 배포, 부하 분산 |
+
+---
+
+## 🛠️ CD 파이프라인 설계
+
+### 파이프라인 흐름
+
+1. CI 완료 후 빌드 아티팩트 확보
+2. GCP Cloud Run 또는 AWS EC2에 Big Bang 방식 배포
+3. **JMeter 부하 테스트** 자동 실행
+4. 헬스 체크 및 오류 모니터링
+5. 승인 후 운영 배포 or 롤백
+
+### JMeter 부하 테스트 계획
+
+- `.jmx` 테스트 플랜으로 GitHub에 보관
+- **10 / 50 / 100 동시 사용자** 시나리오 실행
+- 기준:
+  - 오류율 < 1%
+  - 응답 시간 p95 < 500ms
+
+---
+
+## 📂 파이프라인 구성 명세
+
+**파일경로**
+.github/workflows/cd-pipeline.yml
+
+yaml
+복사
+편집
+
+**GitHub Actions 예시 (GCP 기준)**
+
+```yaml
+name: SpecRanking CD Pipeline
+
+on:
+  workflow_run:
+    workflows: ["SpecRanking CI Pipeline"]
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  deploy-to-cloud:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success'
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+          service_account_key: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Build Docker image
+        run: |
+          docker build -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/spec-ranking:$GITHUB_SHA .
+          docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/spec-ranking:$GITHUB_SHA
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy spec-ranking \
+            --image gcr.io/${{ secrets.GCP_PROJECT_ID }}/spec-ranking:$GITHUB_SHA \
+            --platform managed \
+            --region asia-northeast3 \
+            --allow-unauthenticated
+
+      - name: Run JMeter Load Test
+        run: |
+          sudo apt-get update && sudo apt-get install -y openjdk-17-jre-headless wget unzip
+          wget https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.5.zip
+          unzip apache-jmeter-5.5.zip
+          ./apache-jmeter-5.5/bin/jmeter -n -t test-plan/spec-ranking-loadtest.jmx -l result.jtl
+
+```
+
+🔐 보안 및 시크릿 관리
+GitHub Secrets를 이용한 GCP 서비스 계정 키 또는 AWS IAM 키 관리
+
+.env 또는 GitHub 환경변수로 환경 정보 주입
+
+
 
 ## 4단계
 
