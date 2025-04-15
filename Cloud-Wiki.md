@@ -324,7 +324,7 @@ jobs:
 ---
 ## CI/CD 아키텍쳐
 
-![아키텍쳐](images/SpecRanking_Arch_CI/CD.jpg)
+![아키텍쳐](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/SpecRanking_Arch_CI%3ACD.png)
 
 ## 🔧 CD 도구 선택 및 필요성
 
