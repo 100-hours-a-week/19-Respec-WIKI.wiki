@@ -306,7 +306,7 @@ jobs:
         with:
           name: mvp-build-artifact
           path: build/libs/*.jar
-
+```
 주요 설정 설명
 테스트 성공 기준: 모든 JUnit 테스트 통과
 
