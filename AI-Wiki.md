@@ -37,21 +37,21 @@ activities | Array of Object | 활동 정보 | X
   
 ## 응답 예시
 ## V1 성공 (200 OK)
-이름 | 타입 | 설명 | 필수
--- | -- | -- | --
-nickname | String | 사용자 닉네임 | O
-totalScore | Number | 총점 (가중치 또는 평균 기반 계산) | O
+이름 | 타입 | 설명 
+-- | -- | -- 
+nickname | String | 사용자 닉네임 
+totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
 
 ## V2 성공 (200 OK)
-이름 | 타입 | 설명 | 필수
--- | -- | -- | --
-nickname | String | 사용자 닉네임 | O
-academicScore | Number | 학업 성취 점수 | O
-workExperienceScore | Number | 경력 점수 | O
-certificationScore | Number | 자격증 점수 | O
-languageProficiencyScore | Number | 외국어 능력 점수 | O
-extracurricularScore | Number | 비교과 활동 점수 | O
-totalScore | Number | 총점 (가중치 또는 평균 기반 계산) | O
+이름 | 타입 | 설명 
+-- | -- | -- 
+nickname | String | 사용자 닉네임 
+academicScore | Number | 학업 성취 점수 
+workExperienceScore | Number | 경력 점수 
+certificationScore | Number | 자격증 점수 
+languageProficiencyScore | Number | 외국어 능력 점수 
+extracurricularScore | Number | 비교과 활동 점수 
+totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
 
 ## 실패 (400 Bad Request)
 필드 | 타입 | 설명
@@ -79,15 +79,15 @@ message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 filename | String | S3에 저장된 PDF 파일명 (예: resume_홍길동.pdf) | O
 
 ## 성공 (200 OK)
-이름 | 타입 | 설명 | 필수
--- | -- | -- | --
-nickname | String | 사용자 닉네임 | O
-academicScore | Number | 학업 성취 점수 | O
-workExperienceScore | Number | 경력 점수 | O
-certificationScore | Number | 자격증 점수 | O
-languageProficiencyScore | Number | 외국어 능력 점수 | O
-extracurricularScore | Number | 비교과 활동 점수 | O
-totalScore | Number | 총점 (가중치 또는 평균 기반 계산) | O
+이름 | 타입 | 설명 
+-- | -- | -- 
+nickname | String | 사용자 닉네임 
+academicScore | Number | 학업 성취 점수 
+workExperienceScore | Number | 경력 점수
+certificationScore | Number | 자격증 점수 
+languageProficiencyScore | Number | 외국어 능력 점수 
+extracurricularScore | Number | 비교과 활동 점수 
+totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
 
 ## 실패 (400 Bad Request)
 필드 | 타입 | 설명
