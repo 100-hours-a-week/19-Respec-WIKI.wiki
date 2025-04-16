@@ -4,131 +4,97 @@
 JSON 형식으로 스펙을 입력받는 `spec/post`   
 PDF 파일로 스펙을 입력받는 `spec/portfolio`   
 
-## 스펙 입력 (JSON)
-엔드포인트: `POST /spec/post`   
+# 스펙 입력 (JSON)
+엔드포인트: `POST /spec/v1/post`   
 용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.   
-요청 본문   
-```json
-{
-  "nickname": "임솔",                  
-  "final_edu": "고등학교",             
-  "final_status": "졸업",               
-  "desired_job": "백엔드 개발자",       
-  
-  
-  "universities": [
-    {
-      "school_name": "서울대학교",
-      "degree": "학사",
-      "major": "경영학과",
-      "gpa": 3.9,
-      "gpa_max": 4.3
-    }
-  ],
-  "careers": [
-    {
-      "company": "삼성 SDS",
-      "role": "인턴"
-    }
-  ],
-  "certificates": [
-    "AMA 마케팅 자격증",
-    "MS Office"
-  ],
-  "languages": [
-    {
-      "test": "TOEIC",
-      "score_or_grade": "950"
-    },
-    {
-      "test": "OPIC",
-      "score_or_grade": "IH"
-    }
-  ],
-  "activities": [
-    {
-      "name": "대학생 마케팅 동아리",
-      "role": "임원",
-      "award": ""
-    },
-    {
-      "name": "대학생 마케팅 공모전",
-      "role": "임원",
-      "award": "우수상"
-    }
-  ],           
-  "portfolio": "kelly_portfolio.pdf"  
-}
-```
-응답 예시
-성공 (200 OK)
-```json
-{
-  "message": "predict_success",
-  "data": {
-    "nickname": "임솔",
-    "academicScore": 85,
-    "workExperienceScore": 75,
-    "certificationScore": 90,
-    "languageProficiencyScore": 80,
-    "extracurricularScore": 70,
-    "totalScore": 80
-  }
-}
-```
-실패 (400 Bad Request)
-```json
-{
-  "status": 400,
-  "code": "INVALID_INPUT",
-  "message": "요청 데이터가 유효하지 않습니다",
-  "details": {
-    "field": "final_edu",
-    "issue": "필수 항목이 누락되었습니다",
-    "received": null,
-    "expected": "string"
-  },
-  "timestamp": "2025-04-15T12:34:56Z"
-}
-```
-## 스펙 PDF 입력
-엔드포인트: `POST /spec/portfolio`   
-용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
-요청 본문   
-```Content-Type: multipart/form-data
 
-{
-  "file": "<파일 업로드 - PDF 형식>", // [필수] PDF 파일
-  "nickname": "임솔"                // [필수] 사용자 닉네임
-}
-```
-응답 예시
-성공 (200 OK)
-```json
-{
-  "success": true,
-  "message": "PDF 파일이 성공적으로 업로드되었습니다.",
-  "data": {
-    "nickname": "임솔",
-    "academicScore": 85,
-    "workExperienceScore": 75,
-    "certificationScore": 90,
-    "languageProficiencyScore": 80,
-    "extracurricularScore": 70,
-    "totalScore": 80
-  }
-}
-```
-실패 (400 Bad Request)
-```json
-{
-  "success": false,
-  "message": "파일 업로드에 실패했습니다.",
-  "errors": [
-    {
-      "code": "INVALID_FILE_TYPE",
-      "message": "PDF 파일만 업로드할 수 있습니다."
-    }
-  ]
-}
-```
+## 요청
+
+이름 | 타입 | 설명 | 필수
+-- | -- | -- | --
+nickname | String | 사용자의 닉네임 | O
+final_edu | String | 사용자의 최종학력 | O
+final_status | String | 사용자의 최종학력의 상태 | O
+desired_job | String | 사용자가 지원한 직종 | O
+universities | Array of Object | 대학교 관련 정보 | X
+└ school_name | String | 학교 이름 | X
+└ degree | String | 학위 (예: 학사, 석사 등) | X
+└ major | String | 전공 | X
+└ gpa | Number | 학점 | X
+└ gpa_max | Number | 최대 학점 | X
+careers | Array of Object | 경력 정보 | X
+└ company | String | 근무한 회사 이름 | X
+└ role | String | 직무 또는 역할 | X
+certificates | Array of String | 자격증 목록 | X
+languages | Array of Object | 외국어 시험 정보 | X
+└ test | String | 시험명 (예: TOEIC, JLPT 등) | X
+└ score_or_grade | String | 점수 또는 등급 | X
+activities | Array of Object | 활동 정보 | X
+└ name | String | 활동 이름 또는 기관명 | X
+└ role | String | 역할 또는 직책 | X
+└ award | String | 수상 내역 (해당 시) | X
+
+  
+## 응답 예시
+## V1 성공 (200 OK)
+이름 | 타입 | 설명 | 필수
+-- | -- | -- | --
+nickname | String | 사용자 닉네임 | O
+totalScore | Number | 총점 (가중치 또는 평균 기반 계산) | O
+
+## V2 성공 (200 OK)
+이름 | 타입 | 설명 | 필수
+-- | -- | -- | --
+nickname | String | 사용자 닉네임 | O
+academicScore | Number | 학업 성취 점수 | O
+workExperienceScore | Number | 경력 점수 | O
+certificationScore | Number | 자격증 점수 | O
+languageProficiencyScore | Number | 외국어 능력 점수 | O
+extracurricularScore | Number | 비교과 활동 점수 | O
+totalScore | Number | 총점 (가중치 또는 평균 기반 계산) | O
+
+## 실패 (400 Bad Request)
+필드 | 타입 | 설명
+-- | -- | -- 
+message | String | 사용자에게 보여줄 수 있는 오류 메시지
+details | Object | (선택적) 오류의 상세 정보
+└ field | String | 문제가 발생한 필드명
+└ issue | String | 어떤 문제가 발생했는지에 대한 설명
+└ received | Any | 클라이언트가 보낸 값 (없다면 null)
+└ expected | String | 기대하는 값의 타입 또는 포맷
+timestamp | String | 오류 발생 시간 (ISO 8601 형식)
+
+## 실패 (500 Internal Server Error)
+필드 | 타입| 설명
+-- | -- | -- 
+message | String | 서버에서 예기치 못한 오류가 발생했습니다.
+
+## 스펙 PDF 입력
+엔드포인트: `POST /spec/v2/portfolio`   
+용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
+
+## 요청
+필드 | 타입 | 설명 | 필수
+-- | -- | -- | --
+filename | String | S3에 저장된 PDF 파일명 (예: resume_홍길동.pdf) | O
+
+## 성공 (200 OK)
+이름 | 타입 | 설명 | 필수
+-- | -- | -- | --
+nickname | String | 사용자 닉네임 | O
+academicScore | Number | 학업 성취 점수 | O
+workExperienceScore | Number | 경력 점수 | O
+certificationScore | Number | 자격증 점수 | O
+languageProficiencyScore | Number | 외국어 능력 점수 | O
+extracurricularScore | Number | 비교과 활동 점수 | O
+totalScore | Number | 총점 (가중치 또는 평균 기반 계산) | O
+
+## 실패 (400 Bad Request)
+필드 | 타입 | 설명
+-- | -- | -- 
+message | String | 사용자에게 보여줄 수 있는 오류 메시지
+
+## 실패 (500 Internal Server Error)
+필드 | 타입| 설명
+-- | -- | -- 
+message | String | 서버에서 예기치 못한 오류가 발생했습니다.
