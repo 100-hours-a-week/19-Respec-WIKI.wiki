@@ -69,7 +69,7 @@ timestamp | String | 오류 발생 시간 (ISO 8601 형식)
 -- | -- | -- 
 message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 
-## 스펙 PDF 입력
+# 스펙 PDF 입력
 엔드포인트: `POST /spec/v2/portfolio`   
 용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
 
