@@ -74,6 +74,9 @@
 <p><strong>DB:</strong> MySQL</p>
 </li>
 <li>
+<p><strong>AI:</strong> fastAPI</p>
+</li>
+<li>
 <p><strong>모두 하나의 서버에서 구동</strong></p>
 </li>
 </ul>
