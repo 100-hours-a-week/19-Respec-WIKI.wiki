@@ -50,19 +50,14 @@ academicScore | Number | 학업 성취 점수
 workExperienceScore | Number | 경력 점수 
 certificationScore | Number | 자격증 점수 
 languageProficiencyScore | Number | 외국어 능력 점수 
-extracurricularScore | Number | 비교과 활동 점수 
+extracurricularScore | Number | 대외활동 점수 
 totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
 
 ## 실패 (400 Bad Request)
 필드 | 타입 | 설명
 -- | -- | -- 
 message | String | 사용자에게 보여줄 수 있는 오류 메시지
-details | Object | (선택적) 오류의 상세 정보
-└ field | String | 문제가 발생한 필드명
-└ issue | String | 어떤 문제가 발생했는지에 대한 설명
-└ received | Any | 클라이언트가 보낸 값 (없다면 null)
-└ expected | String | 기대하는 값의 타입 또는 포맷
-timestamp | String | 오류 발생 시간 (ISO 8601 형식)
+
 
 ## 실패 (500 Internal Server Error)
 필드 | 타입| 설명
