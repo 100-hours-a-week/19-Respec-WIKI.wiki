@@ -1,8 +1,8 @@
 # 모델 API 설계
 스펙 API는 두 가지 주요 엔드포인트를 제공합니다:
 
-JSON 형식으로 스펙을 입력받는 `spec/post`   
-PDF 파일로 스펙을 입력받는 `spec/portfolio`   
+JSON 형식으로 스펙을 입력받는 `POST /spec/{버전}/post`   
+PDF 파일을 통해 스펙을 입력받는 `POST /spec/portfolio`   
 
 # 스펙 입력 (JSON)
 엔드포인트: `POST /spec/v1/post`   
@@ -65,7 +65,7 @@ message | String | 사용자에게 보여줄 수 있는 오류 메시지
 message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 
 # 스펙 PDF 입력
-엔드포인트: `POST /spec/v2/portfolio`   
+엔드포인트: `POST /spec/portfolio`   
 용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
 
 ## 요청
@@ -81,7 +81,7 @@ academicScore | Number | 학업 성취 점수
 workExperienceScore | Number | 경력 점수
 certificationScore | Number | 자격증 점수 
 languageProficiencyScore | Number | 외국어 능력 점수 
-extracurricularScore | Number | 비교과 활동 점수 
+extracurricularScore | Number | 대외활동 점수 
 totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
 
 ## 실패 (400 Bad Request)
