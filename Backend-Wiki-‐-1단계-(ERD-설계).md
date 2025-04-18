@@ -157,7 +157,7 @@ isread 반영을 하지 않은 이유
 |--------|------------|---------|------|
 | id | BIGINT UNSIGNED | PK, NOT NULL | 직무 경험 고유 식별자 |
 | spec_id | BIGINT UNSIGNED | FK, NOT NULL | 스펙 ID |
-| company_name | VARCHAR(20) | NOT NULL | 회사명 |
+| company_name | VARCHAR(50) | NOT NULL | 회사명 |
 | position | VARCHAR(20) | NOT NULL | 직위 |
 | work_month | SMALLINT UNSIGNED | NOT NULL | 직무 개월 수 |
 | analysis_score | DOUBLE | NOT NULL | 분석 점수 |
@@ -167,7 +167,7 @@ isread 반영을 하지 않은 이유
 
 회사명은 최대 20자 입력 가능합니다.
 직책은 최대 3자 입력가능합니다.
-확장성을 위해 50,3자로 설정하였습니다.
+확장성을 위해 50,20자로 설정하였습니다.
 
 직무개월수는 0~999까지 입력가능합니다.
 따라서 SMALLINT로 선언하고
