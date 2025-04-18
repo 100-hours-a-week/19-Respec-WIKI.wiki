@@ -1,14 +1,17 @@
 # 모델 API 설계
-스펙 API는 두 가지 주요 엔드포인트를 제공합니다:
+스펙 API는 다음의 엔드포인트를 제공합니다:
 
-JSON 형식으로 스펙을 입력받는 `POST /spec/v1/post`   
-PDF 파일을 통해 스펙을 입력받는 `POST /spec/v2/portfolio`   
+JSON 형식으로 스펙을 입력받는 `POST /spec/v1/post`, `POST /spec/v2/post`   
+PDF 파일을 통해 포트폴리오를 입력받는 `POST /spec/portfolio` 
 
 # 스펙 입력 (JSON)
-엔드포인트: `POST /spec/v1/post`   
+엔드포인트: `POST /spec/v1/post`, `POST /spec/v2/post`   
 용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.   
 
-## 요청
+## V1,V2 요청
+
+V1과 V2의 요청은 동일합니다 다만 반환값이 달라 버전을 분리하였습니다
+
 
 이름 | 타입 | 설명 | 필수
 -- | -- | -- | --
@@ -18,7 +21,7 @@ final_status | String | 사용자의 최종학력의 상태 | O
 desired_job | String | 사용자가 지원한 직종 | O
 universities | Array of Object | 대학교 관련 정보 | X
 └ school_name | String | 학교 이름 | X
-└ degree | String | 학위 (예: '학사', '석사', '박사', '전문학사', '수료') | X
+└ degree | String | 학위 (선택: 수료, 전문학사, 학사, 석사, 박사) | X
 └ major | String | 전공 | X
 └ gpa | Number | 학점 | X
 └ gpa_max | Number | 최대 학점 | X
@@ -27,7 +30,7 @@ careers | Array of Object | 경력 정보 | X
 └ role | String | 직무 또는 역할 | X
 certificates | Array of String | 자격증 목록 | X
 languages | Array of Object | 외국어 시험 정보 | X
-└ test | String | 시험명 (예: TOEIC, JLPT 등) | X
+└ test | String | 시험명 (선택: 토익(TOEIC), 토플(TOEFL), 텝스(TEPS), 지텔프(G-TELP), 플렉스(FLEX) 오픽(OPIc), 토익스피킹(TOEIC Speaking), 텝스스피킹(TEPS Speaking), 지텔프스피킹(G-TELP Speaking), 아이엘츠(IELTS) SNULT(독어, 불어, 러시아어, 중국어, 일본어, 스페인어), 신HSK(중국어), JPT(일본어), FLEX(독어, 불어, 스페인어, 러시아어, 일본어, 중국어) OPIc(중국어, 러시아어, 스페인어, 일본어, 베트남어)) | X
 └ score_or_grade | String | 점수 또는 등급 | X
 activities | Array of Object | 활동 정보 | X
 └ name | String | 활동 이름 또는 기관명 | X
@@ -42,6 +45,7 @@ activities | Array of Object | 활동 정보 | X
   "nickname": "임솔",
   "final_edu": "고등학교",
   "final_status": "졸업",
+  "desired_job": "백엔드 개발자",
   "universities": [
     {
       "school_name": "서울대학교",
@@ -101,7 +105,7 @@ totalScore | Number | 총점 (가중치 또는 평균 기반 계산)
 ```json
 {
   "nickname": "임솔",
-  "totalScore": "89"
+  "totalScore": "78"
 }
 ```
 </details>
@@ -146,20 +150,20 @@ message | String | 사용자에게 보여줄 수 있는 오류 메시지
 message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 
 # 포트폴리오 PDF 입력
-엔드포인트: `POST /spec/v2/portfolio`   
-용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
+엔드포인트: `POST /spec/portfolio`   
+용도: 사용자의 포트폴리오 정보가 담긴 PDF 파일을 URL로 접근한다.   
 
 ## 요청
 필드 | 타입 | 설명 | 필수
 -- | -- | -- | --
-filename | String | S3에 저장된 PDF 파일명 (예: resume_홍길동.pdf) | O
+filename | String | S3에 저장된 PDF URL | X
 
 <details>
 <summary>요청 예시</summary>   
 
 ```json
 {
-  "filename": "임솔_포트폴리오",
+  "filename": "S3 URL/임솔_포트폴리오",
 }
 ```
 </details>
