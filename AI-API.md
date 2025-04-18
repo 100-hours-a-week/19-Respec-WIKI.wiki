@@ -191,7 +191,7 @@ filelink | String | 포트폴리오 URL | X
       "award": "우수상"
     }
   ],
-  "fileink": "S3 URL/임솔_포트폴리오"
+  "filelink": "S3 URL/임솔_포트폴리오"
 }
 ```
 </details>
@@ -218,7 +218,7 @@ totalScore | Number | 총점 (가중치 또는 평균 기반 계산)
   "certificationScore": "75",
   "languageProficiencyScore": "85",
   "extracurricularScore": "80",
-  "extracurricularScore": "78",
+  "totalScore": "78",
 }
 ```
 </details>
@@ -250,7 +250,7 @@ filelink | String | S3에 저장된 PDF URL | O
 ```json
 {
   "nickname": "임솔",
-  "fileink": "S3 URL/임솔_포트폴리오"
+  "filelink": "S3 URL/임솔_포트폴리오"
 }
 ```
 </details>
