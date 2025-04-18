@@ -34,13 +34,80 @@ activities | Array of Object | 활동 정보 | X
 └ role | String | 역할 또는 직책 | X
 └ award | String | 수상 내역 (해당 시) | X
 
-  
+<details>
+<summary>요청 예시</summary>   
+
+```json
+{
+  "nickname": "임솔",
+  "final_edu": "고등학교",
+  "final_status": "졸업",
+  "universities": [
+    {
+      "school_name": "서울대학교",
+      "degree": "학사",
+      "major": "경영학과",
+      "gpa": 3.9,
+      "gpa_max": 4.3
+    }
+  ],
+  "careers": [
+    {
+      "company": "삼성 SDS",
+      "role": "인턴"
+    }
+  ],
+  "certificates": [
+    "AMA 마케팅 자격증",
+    "MS Office"
+  ],
+  "languages": [
+    {
+      "test": "TOEIC",
+      "score_or_grade": "950"
+    },
+    {
+      "test": "OPIC",
+      "score_or_grade": "IH"
+    }
+  ],
+  "activities": [
+    {
+      "name": "대학생 마케팅 동아리",
+      "role": "임원",
+      "award": ""
+    },
+    {
+      "name": "대학생 마케팅 공모전",
+      "role": "임원",
+      "award": "우수상"
+    }
+  ],
+  "portfolio_url": "kelly_portfolio.pdf",
+  "desired_job": "백엔드 개발자"
+}
+```
+</details>
+
+
 ## 응답 예시
 ## V1 성공 (200 OK)
 이름 | 타입 | 설명 
 -- | -- | -- 
 nickname | String | 사용자 닉네임 
 totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
+
+<details>
+<summary>응답 예시</summary>   
+
+```json
+{
+  "nickname": "임솔",
+  "totalScore": "89"
+}
+```
+</details>
+
 
 ## V2 성공 (200 OK)
 이름 | 타입 | 설명 
@@ -53,6 +120,22 @@ languageProficiencyScore | Number | 외국어 능력 점수
 extracurricularScore | Number | 대외활동 점수 
 totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
 
+<details>
+<summary>응답 예시</summary>   
+
+```json
+{
+  "nickname": "임솔",
+  "academicScore": "85",
+  "workExperienceScore": "60",
+  "certificationScore": "75",
+  "languageProficiencyScore": "85",
+  "extracurricularScore": "80",
+  "extracurricularScore": "78",
+}
+```
+</details>
+
 ## 실패 (400 Bad Request)
 필드 | 타입 | 설명
 -- | -- | -- 
@@ -64,7 +147,7 @@ message | String | 사용자에게 보여줄 수 있는 오류 메시지
 -- | -- | -- 
 message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 
-# 스펙 PDF 입력
+# 포트폴리오 PDF 입력
 엔드포인트: `POST /spec/portfolio`   
 용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
 
@@ -73,16 +156,33 @@ message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 -- | -- | -- | --
 filename | String | S3에 저장된 PDF 파일명 (예: resume_홍길동.pdf) | O
 
+<details>
+<summary>요청 예시</summary>   
+
+```json
+{
+  "filename": "임솔_포트폴리오",
+}
+```
+</details>
+
+
 ## 성공 (200 OK)
 이름 | 타입 | 설명 
 -- | -- | -- 
 nickname | String | 사용자 닉네임 
-academicScore | Number | 학업 성취 점수 
-workExperienceScore | Number | 경력 점수
-certificationScore | Number | 자격증 점수 
-languageProficiencyScore | Number | 외국어 능력 점수 
-extracurricularScore | Number | 대외활동 점수 
-totalScore | Number | 총점 (가중치 또는 평균 기반 계산) 
+detail | string | 포트폴리오 내용 
+
+
+<details>
+<summary>응답 예시</summary>   
+```json
+{
+  "nickname": "임솔",
+  "detail": "가나다라마바사"
+}
+```
+</details>
 
 ## 실패 (400 Bad Request)
 필드 | 타입 | 설명
