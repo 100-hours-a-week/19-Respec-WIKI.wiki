@@ -4,6 +4,13 @@
 JSON 형식으로 스펙을 입력받는 `POST /spec/v1/post`, `POST /spec/v2/post`   
 JSON 형식으로 포트폴리오의 텍스트 값을 불러오는 `POST /spec/portfolio`  
 
+V1: WEB <-> LLM   
+- 웹페이지의 입력데이터를 LLM에 전송하여 점수를 측정합니다   
+
+V2: web <-> llm <-> ocr   
+- pdf파일이 없는경우: 웹페이지의 입력데이터를 V1과 동일한 처리를 하지만 V1보다 상세한 점수를 반환합니다.
+- pdf 포트폴리오를 등록한경우: pdf파일을 ocr모델에 전송하는 API를 호출하여 pdf파일내 텍스트를 받아 사용자의 입력데이터와 포트폴리오를 같이 처리하여 점수를 측정합니다 
+
 # 스펙 입력 (JSON)
 엔드포인트: `POST /spec/v1/post`, `POST /spec/v2/post`   
 용도: 사용자의 학력, 경력, 자격증 등의 스펙 정보를 JSON 형식으로 입력받아 처리합니다.   
@@ -35,7 +42,7 @@ activities | Array of Object | 활동 정보 | X
 └ award | String | 수상 내역 (해당 시) | X
 
 <details>
-<summary>요청 예시</summary>   
+<summary>V1 요청 예시</summary>   
 
 ```json
 {
@@ -134,6 +141,60 @@ activities | Array of Object | 활동 정보 | X
 └ award | String | 수상 내역 (해당 시) | X
 filelink | String | 포트폴리오 URL | X
 
+<details>
+<summary>V2 요청 예시</summary>   
+
+```json
+{
+  "nickname": "임솔",
+  "final_edu": "고등학교",
+  "final_status": "졸업",
+  "desired_job": "백엔드 개발자",
+  "universities": [
+    {
+      "school_name": "서울대학교",
+      "degree": "학사",
+      "major": "경영학과",
+      "gpa": 3.9,
+      "gpa_max": 4.3
+    }
+  ],
+  "careers": [
+    {
+      "company": "삼성 SDS",
+      "role": "인턴"
+    }
+  ],
+  "certificates": [
+    "AMA 마케팅 자격증",
+    "MS Office"
+  ],
+  "languages": [
+    {
+      "test": "TOEIC",
+      "score_or_grade": "950"
+    },
+    {
+      "test": "OPIC",
+      "score_or_grade": "IH"
+    }
+  ],
+  "activities": [
+    {
+      "name": "대학생 마케팅 동아리",
+      "role": "임원",
+      "award": ""
+    },
+    {
+      "name": "대학생 마케팅 공모전",
+      "role": "임원",
+      "award": "우수상"
+    }
+  ],
+  "filekink": "S3 URL/임솔_포트폴리오"
+}
+```
+</details>
 
 ## V2 성공 (200 OK)
 이름 | 타입 | 설명 
@@ -180,14 +241,16 @@ message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 ## 요청
 필드 | 타입 | 설명 | 필수
 -- | -- | -- | --
-filelink | String | S3에 저장된 PDF URL | X
+nickname | String | 사용자 닉네임 | O
+filelink | String | S3에 저장된 PDF URL | O
 
 <details>
 <summary>요청 예시</summary>   
 
 ```json
 {
-  "filename": "S3 URL/임솔_포트폴리오",
+  "nickname": "임솔",
+  "filekink": "S3 URL/임솔_포트폴리오"
 }
 ```
 </details>
@@ -197,7 +260,7 @@ filelink | String | S3에 저장된 PDF URL | X
 이름 | 타입 | 설명 
 -- | -- | -- 
 nickname | String | 사용자 닉네임 
-detail | string | 포트폴리오 내용 
+detail | String | 포트폴리오 내용 
 
 
 <details>
