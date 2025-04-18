@@ -191,7 +191,7 @@ filelink | String | 포트폴리오 URL | X
       "award": "우수상"
     }
   ],
-  "filekink": "S3 URL/임솔_포트폴리오"
+  "fileink": "S3 URL/임솔_포트폴리오"
 }
 ```
 </details>
@@ -250,7 +250,7 @@ filelink | String | S3에 저장된 PDF URL | O
 ```json
 {
   "nickname": "임솔",
-  "filekink": "S3 URL/임솔_포트폴리오"
+  "fileink": "S3 URL/임솔_포트폴리오"
 }
 ```
 </details>
