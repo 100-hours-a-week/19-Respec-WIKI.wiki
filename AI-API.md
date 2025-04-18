@@ -25,7 +25,7 @@ final_status | String | 사용자의 최종학력의 상태 | O
 desired_job | String | 사용자가 지원한 직종 | O
 universities | Array of Object | 대학교 관련 정보 | X
 └ school_name | String | 학교 이름 | X
-└ degree | String | 학위 (선택: 수료, 전문학사, 학사, 석사, 박사) | X
+└ degree | String | 학위 (아래 선택 목록 확인) | X
 └ major | String | 전공 | X
 └ gpa | Number | 학점 | X
 └ gpa_max | Number | 최대 학점 | X
@@ -34,12 +34,43 @@ careers | Array of Object | 경력 정보 | X
 └ role | String | 직무 또는 역할 | X
 certificates | Array of String | 자격증 목록 | X
 languages | Array of Object | 외국어 시험 정보 | X
-└ test | String | 시험명 (선택: 토익(TOEIC), 토플(TOEFL), 텝스(TEPS), 지텔프(G-TELP), 플렉스(FLEX) 오픽(OPIc), 토익스피킹(TOEIC Speaking), 텝스스피킹(TEPS Speaking), 지텔프스피킹(G-TELP Speaking), 아이엘츠(IELTS) SNULT(독어, 불어, 러시아어, 중국어, 일본어, 스페인어), 신HSK(중국어), JPT(일본어), FLEX(독어, 불어, 스페인어, 러시아어, 일본어, 중국어) OPIc(중국어, 러시아어, 스페인어, 일본어, 베트남어)) | X
+└ test | String | 시험명 (아래 선택 목록 확인) | X
 └ score_or_grade | String | 점수 또는 등급 | X
 activities | Array of Object | 활동 정보 | X
 └ name | String | 활동 이름 또는 기관명 | X
 └ role | String | 역할 또는 직책 | X
 └ award | String | 수상 내역 (해당 시) | X
+
+
+<details>
+<summary>학위 선택 목록</summary>
+
+- 수료
+- 전문학사
+- 학사
+- 석사
+- 박사
+</details>
+
+<details>
+<summary>외국어 시험명 선택 목록</summary>
+
+- TOEIC
+- TOEFL 
+- TEPS 
+- G-TELP 
+- FLEX 
+- OPIc 
+- TOEIC Speaking
+- TEPS Speaking 
+- G-TELP Speaking 
+- IELTS
+- SNULT (독어, 불어, 러시아어, 중국어, 일본어, 스페인어)
+- HSK (중국어)
+- JPT (일본어)
+- FLEX (독어, 불어, 스페인어, 러시아어, 일본어, 중국어)
+- OPIc (중국어, 러시아어, 스페인어, 일본어, 베트남어)
+</details>
 
 <details>
 <summary>V1 요청 예시</summary>   
@@ -124,7 +155,7 @@ final_status | String | 사용자의 최종학력의 상태 | O
 desired_job | String | 사용자가 지원한 직종 | O
 universities | Array of Object | 대학교 관련 정보 | X
 └ school_name | String | 학교 이름 | X
-└ degree | String | 학위 (선택: 수료, 전문학사, 학사, 석사, 박사) | X
+└ degree | String | 학위 (아래 선택 목록 확인) | X
 └ major | String | 전공 | X
 └ gpa | Number | 학점 | X
 └ gpa_max | Number | 최대 학점 | X
@@ -133,13 +164,44 @@ careers | Array of Object | 경력 정보 | X
 └ role | String | 직무 또는 역할 | X
 certificates | Array of String | 자격증 목록 | X
 languages | Array of Object | 외국어 시험 정보 | X
-└ test | String | 시험명 (선택: 토익(TOEIC), 토플(TOEFL), 텝스(TEPS), 지텔프(G-TELP), 플렉스(FLEX) 오픽(OPIc), 토익스피킹(TOEIC Speaking), 텝스스피킹(TEPS Speaking), 지텔프스피킹(G-TELP Speaking), 아이엘츠(IELTS) SNULT(독어, 불어, 러시아어, 중국어, 일본어, 스페인어), 신HSK(중국어), JPT(일본어), FLEX(독어, 불어, 스페인어, 러시아어, 일본어, 중국어) OPIc(중국어, 러시아어, 스페인어, 일본어, 베트남어)) | X
+└ test | String | 시험명 (아래 선택 목록 확인) | X
 └ score_or_grade | String | 점수 또는 등급 | X
 activities | Array of Object | 활동 정보 | X
 └ name | String | 활동 이름 또는 기관명 | X
 └ role | String | 역할 또는 직책 | X
 └ award | String | 수상 내역 (해당 시) | X
 filelink | String | 포트폴리오 URL | X
+
+
+<details>
+<summary>학위 선택 목록</summary>
+
+- 수료
+- 전문학사
+- 학사
+- 석사
+- 박사
+</details>
+
+<details>
+<summary>외국어 시험명 선택 목록</summary>
+
+- TOEIC
+- TOEFL 
+- TEPS 
+- G-TELP 
+- FLEX 
+- OPIc 
+- TOEIC Speaking
+- TEPS Speaking 
+- G-TELP Speaking 
+- IELTS
+- SNULT (독어, 불어, 러시아어, 중국어, 일본어, 스페인어)
+- HSK (중국어)
+- JPT (일본어)
+- FLEX (독어, 불어, 스페인어, 러시아어, 일본어, 중국어)
+- OPIc (중국어, 러시아어, 스페인어, 일본어, 베트남어)
+</details>
 
 <details>
 <summary>V2 요청 예시</summary>   
