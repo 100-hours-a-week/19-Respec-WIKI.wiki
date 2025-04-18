@@ -109,7 +109,7 @@ totalScore | Number | 총점 (가중치 또는 평균 기반 계산)
 ```json
 {
   "nickname": "임솔",
-  "totalScore": "78"
+  "totalScore": 78
 }
 ```
 </details>
@@ -213,12 +213,12 @@ totalScore | Number | 총점 (가중치 또는 평균 기반 계산)
 ```json
 {
   "nickname": "임솔",
-  "academicScore": "85",
-  "workExperienceScore": "60",
-  "certificationScore": "75",
-  "languageProficiencyScore": "85",
-  "extracurricularScore": "80",
-  "totalScore": "78",
+  "academicScore": 85,
+  "workExperienceScore": 60,
+  "certificationScore": 75,
+  "languageProficiencyScore": 85,
+  "extracurricularScore": 80,
+  "totalScore": 78
 }
 ```
 </details>
