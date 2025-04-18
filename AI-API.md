@@ -1,8 +1,8 @@
 # 모델 API 설계
 스펙 API는 두 가지 주요 엔드포인트를 제공합니다:
 
-JSON 형식으로 스펙을 입력받는 `POST /spec/{버전}/post`   
-PDF 파일을 통해 스펙을 입력받는 `POST /spec/portfolio`   
+JSON 형식으로 스펙을 입력받는 `POST /spec/v1/post`   
+PDF 파일을 통해 스펙을 입력받는 `POST /spec/v2/portfolio`   
 
 # 스펙 입력 (JSON)
 엔드포인트: `POST /spec/v1/post`   
@@ -18,7 +18,7 @@ final_status | String | 사용자의 최종학력의 상태 | O
 desired_job | String | 사용자가 지원한 직종 | O
 universities | Array of Object | 대학교 관련 정보 | X
 └ school_name | String | 학교 이름 | X
-└ degree | String | 학위 (예: 학사, 석사 등) | X
+└ degree | String | 학위 (예: '학사', '석사', '박사', '전문학사', '수료') | X
 └ major | String | 전공 | X
 └ gpa | Number | 학점 | X
 └ gpa_max | Number | 최대 학점 | X
@@ -82,9 +82,7 @@ activities | Array of Object | 활동 정보 | X
       "role": "임원",
       "award": "우수상"
     }
-  ],
-  "portfolio_url": "kelly_portfolio.pdf",
-  "desired_job": "백엔드 개발자"
+  ]
 }
 ```
 </details>
@@ -148,7 +146,7 @@ message | String | 사용자에게 보여줄 수 있는 오류 메시지
 message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 
 # 포트폴리오 PDF 입력
-엔드포인트: `POST /spec/portfolio`   
+엔드포인트: `POST /spec/v2/portfolio`   
 용도: 사용자의 스펙 정보가 담긴 PDF 파일을 업로드하여 처리합니다.   
 
 ## 요청
