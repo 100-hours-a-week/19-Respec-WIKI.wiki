@@ -154,4 +154,6 @@ jobs:
 
 산출물 경로: build/libs/*.jar 파일 GitHub Actions 아티팩트로 저장
 
+## CI 구성도 그리기 
+
 
