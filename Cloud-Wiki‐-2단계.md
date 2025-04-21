@@ -61,9 +61,11 @@
 
 ---
 
-## CI 구성도 
+## CI 구성도 및 전략
 
 ![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/CI_flow_chart.png)
+
+
 
 ## 📝 커밋 메시지 양식
 
