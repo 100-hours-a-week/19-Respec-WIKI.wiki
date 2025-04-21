@@ -1,6 +1,6 @@
 # Backend Wiki - 1단계 (ERD 설계)
 
-링크: [ERD Cloud](https://www.erdcloud.com/d/ocvLC8YsPBG6AT2So)
+링크: [ERD Cloud](https://www.erdcloud.com/d/4xxcrLbDnLu4ZyEoJ)
 
 ## 개요
 이 문서는 개발자 커뮤니티 플랫폼의 데이터베이스 설계에 대한 설명입니다. ERD를 통해 각 테이블의 관계와 구조를 정의하고, 테이블별 상세 정의 및 설계 근거를 제공합니다.
