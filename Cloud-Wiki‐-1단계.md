@@ -28,7 +28,7 @@
 <h3>새로운 버전 배포 시 시나리오</h3>
 <ul>
 <li>
-<p><strong>시점:</strong> 오후 1시</p>
+<p><strong>시점:</strong> 오후 7시</p>
 </li>
 <li>
 <p><strong>담당자:</strong> 클라우드 팀</p>
