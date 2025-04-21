@@ -61,9 +61,13 @@
 
 ---
 
-## CI 구성도 및 전략
+## CI 구성도
 
 ![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/CI_flow_chart.png)
+
+
+
+## Unit Test / Lint Test 
 
 
 
