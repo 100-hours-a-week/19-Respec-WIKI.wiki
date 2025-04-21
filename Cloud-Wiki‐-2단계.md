@@ -61,7 +61,7 @@
 
 ---
 
-##📃 CI 구성도
+## 📃 CI 구성도
 
 ![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Ci%20Flow_Chart.png)
 
