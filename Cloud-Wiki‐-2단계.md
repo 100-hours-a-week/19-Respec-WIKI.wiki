@@ -101,7 +101,7 @@ devise 기반 인증 로직 구현 및 단위 테스트 완료
 
 ---
 
-## 📂 파이프라인 구성 명세
+## 📂 프론트엔드 파이프라인 구성 명세
 
 **파일 경로**
 .github/workflows/FrontEnd/ci-pipeline.yml
@@ -120,4 +120,224 @@ CI가 성공하면 디스코드로 알람이 가게 설정
 
 Unit Test와 Lint Test를 진행하여 코드 오류 검증 
 
+## 📂 프론트엔드 파이프라인 구성 명세
 
+**파일 경로**
+.github/workflows/FrontEnd/ci-pipeline.yml
+
+
+**YAML 구성**
+
+```yaml
+
+name: Frontend CI
+
+on:
+  push:
+    paths:
+      - 'frontend/**'
+    branches: [main, dev, hotfix, feature]
+  pull_request:
+    paths:
+      - 'frontend/**'
+    branches: [main, dev, hotfix, feature]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+jobs:
+  react-test:
+    name: React Lint & Build Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Build
+        run: npm run build
+
+  discord-notify:
+    name: Notify Discord - Frontend
+    needs: [react-test]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            🟩 **[프론트엔드 CI 결과]**
+            ✅ 워크플로우: `${{ github.workflow }}`
+            📦 브랜치: `${{ github.ref_name }}`
+            📝 커밋: `${{ github.event.head_commit.message }}`
+            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+
+```
+주요 설정 설명
+
+React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
+CI가 성공하면 디스코드로 알람이 가게 설정 
+
+Unit Test와 Lint Test를 진행하여 코드 오류 검증
+
+
+## 📂 백엔드 파이프라인 구성 명세
+
+**파일 경로**
+.github/workflows/FrontEnd/ci-pipeline.yml
+
+
+**YAML 구성**
+
+```yaml
+
+name: SpecRanking Backend CI
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+    branches: [main, dev, hotfix, feature]
+  pull_request:
+    paths:
+      - 'backend/**'
+    branches: [main, dev, hotfix, feature]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+jobs:
+  springboot-test:
+    name: Spring Boot Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build with Gradle
+        run: ./gradlew build
+
+  discord-notify:
+    name: Notify Discord - Backend
+    needs: [springboot-test]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            🟦 **[백엔드 CI 결과]**
+            ✅ 워크플로우: `${{ github.workflow }}`
+            📦 브랜치: `${{ github.ref_name }}`
+            📝 커밋: `${{ github.event.head_commit.message }}`
+            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+
+```
+주요 설정 설명
+
+React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
+CI가 성공하면 디스코드로 알람이 가게 설정 
+
+Unit Test와 Lint Test를 진행하여 코드 오류 검증
+
+## 📂 AI 파이프라인 구성 명세
+
+**파일 경로**
+.github/workflows/FrontEnd/ci-pipeline.yml
+
+
+**YAML 구성**
+
+```yaml
+name: AI (FastAPI) CI
+
+on:
+  push:
+    paths:
+      - 'fastapi/**'
+    branches: [main, dev, hotfix, feature]
+  pull_request:
+    paths:
+      - 'fastapi/**'
+    branches: [main, dev, hotfix, feature]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+jobs:
+  fastapi-test:
+    name: FastAPI Lint & Unit Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fastapi
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install flake8 pytest
+
+      - name: Run Lint
+        run: flake8 .
+
+      - name: Run Unit Tests
+        run: pytest
+
+  discord-notify:
+    name: Notify Discord - AI
+    needs: [fastapi-test]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            🟨 **[AI (FastAPI) CI 결과]**
+            ✅ 워크플로우: `${{ github.workflow }}`
+            📦 브랜치: `${{ github.ref_name }}`
+            📝 커밋: `${{ github.event.head_commit.message }}`
+            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+
+```
+주요 설정 설명
+
+React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
+CI가 성공하면 디스코드로 알람이 가게 설정 
+
+Unit Test와 Lint Test를 진행하여 코드 오류 검증
