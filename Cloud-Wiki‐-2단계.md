@@ -70,7 +70,15 @@
 ## 브랜치별 테스트 유무
 
 
+<html><head></head><body>
+브랜치 | Lint | Unit Test | 설명
+-- | -- | -- | --
+feature/* | ✅ 필수 | ✅ 빠른 테스트만 (예: tests/unit_only/) |  
+dev | ✅ 필수 | ✅ 전체 테스트 | 통합 단계
+hotfix/* | ✅ 더 엄격하게 (ex: --max-line-length=80) | ✅ 전체 + DB 모킹 포함 테스트 | 릴리즈 검증
+main | ✅ 전체 린트 | ✅ 전체 테스트 | 운영 전 최종 확인
 
+</body></html>
 
 
 ## 📝 커밋 메시지 양식
