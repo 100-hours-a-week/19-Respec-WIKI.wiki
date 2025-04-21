@@ -63,7 +63,7 @@
 
 ## CI 구성도 
 
-[!구성도]()
+[!구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/CI_flow_chart.png)
 
 ## 📝 커밋 메시지 양식
 
