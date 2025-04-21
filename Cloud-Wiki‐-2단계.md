@@ -104,33 +104,14 @@ devise 기반 인증 로직 구현 및 단위 테스트 완료
 ## 📂 프론트엔드 파이프라인 구성 명세
 
 **파일 경로**
-.github/workflows/FrontEnd/ci-pipeline.yml
+.github/workflows/Frontend/ci-pipeline.yml
 
 
 **YAML 구성**
 
 ```yaml
 
-
-```
-주요 설정 설명
-
-React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
-CI가 성공하면 디스코드로 알람이 가게 설정 
-
-Unit Test와 Lint Test를 진행하여 코드 오류 검증 
-
-## 📂 프론트엔드 파이프라인 구성 명세
-
-**파일 경로**
-.github/workflows/FrontEnd/ci-pipeline.yml
-
-
-**YAML 구성**
-
-```yaml
-
-name: Frontend CI
+name: SpecRanking Frontend CI
 
 on:
   push:
@@ -190,16 +171,13 @@ jobs:
 ```
 주요 설정 설명
 
-React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
-CI가 성공하면 디스코드로 알람이 가게 설정 
 
-Unit Test와 Lint Test를 진행하여 코드 오류 검증
 
 
 ## 📂 백엔드 파이프라인 구성 명세
 
 **파일 경로**
-.github/workflows/FrontEnd/ci-pipeline.yml
+.github/workflows/Backend/ci-pipeline.yml
 
 
 **YAML 구성**
@@ -261,21 +239,17 @@ jobs:
 ```
 주요 설정 설명
 
-React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
-CI가 성공하면 디스코드로 알람이 가게 설정 
-
-Unit Test와 Lint Test를 진행하여 코드 오류 검증
 
 ## 📂 AI 파이프라인 구성 명세
 
 **파일 경로**
-.github/workflows/FrontEnd/ci-pipeline.yml
+.github/workflows/AI/ci-pipeline.yml
 
 
 **YAML 구성**
 
 ```yaml
-name: AI (FastAPI) CI
+name: SpecRanking AI (FastAPI) CI
 
 on:
   push:
@@ -337,7 +311,4 @@ jobs:
 ```
 주요 설정 설명
 
-React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
-CI가 성공하면 디스코드로 알람이 가게 설정 
 
-Unit Test와 Lint Test를 진행하여 코드 오류 검증
