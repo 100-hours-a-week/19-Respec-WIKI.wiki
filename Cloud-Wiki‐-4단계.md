@@ -41,7 +41,30 @@ Docker를 도입한 핵심 목적은 **환경 일관성 확보**와 **CI/CD 자�
 
 ***차후 구현 예정***
 
-### Docker CI/CD 전략 
+### 🐳 Docker compose 배포 스크립트
+
+```
+
+# 1. EC2 접속
+ssh -i your-key.pem ec2-user@your-ec2-public-ip
+
+# 2. 시스템 업데이트
+sudo yum update -y
+
+# 3. Docker 설치
+sudo yum install docker -y
+sudo service docker start
+sudo usermod -aG docker ec2-user
+
+# 4. Docker Compose 설치
+sudo curl -L "https://github.com/docker/compose/releases/download/v2.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+
+# 5. 버전 확인
+docker -v
+docker-compose -v
+
+```
 
 
 
