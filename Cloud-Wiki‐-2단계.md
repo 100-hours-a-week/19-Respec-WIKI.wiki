@@ -59,22 +59,21 @@
 - **feature**: 기능 개발 브랜치 (develop에서 생성, 병합)
 - **hotfix**: 긴급 수정사항 처리 (main에서 생성, develop과 main에 병합)
 
----
-
-## 📃 CI 구성도
-
-![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Ci%20Flow_Chart.png)
-
-
-
-## 🔀 브랜치 전략 - Lint & Unit Test 기준
-
+### Unit/Lint Test
 | 브랜치        | Lint 설정                             | Unit Test 범위                            | 설명                         |
 |---------------|----------------------------------------|-------------------------------------------|------------------------------|
 | `feature/*`   | ✅ 기본 룰 (일반적인 Lint만)           | ✅ **빠른 단위 테스트만** (ex. `tests/unit_only/`) | 기능 개발 중, 빠른 피드백 중심 |
 | `dev`         | ✅ 전체 룰 적용                        | ✅ **전체 유닛 테스트 실행**               | 통합 테스트 전 단계             |
 | `hotfix/*`   | ✅ **더 엄격하게** (ex. max-len 제한 강화) | ✅ **전체 테스트 + 통합 테스트**           | 급한 오류 수정 배포 검증 단계             |
 | `main`        | ✅ 전체 린트                           | ✅ 전체 테스트                             | 운영 환경으로 진입 전 최종 검증  |
+
+
+---
+
+## 📃 CI 구성도
+
+![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Ci%20Flow_Chart.png)
+
 
 
 
