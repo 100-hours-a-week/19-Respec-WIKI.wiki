@@ -117,52 +117,108 @@ yaml
 **YAML 구성**
 
 ```yaml
-name: SpecRanking CI Pipeline
+name: SpecRanking CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main, dev, hotfix, feature]
   pull_request:
-    branches:
-      - main
+    branches: [main, dev, hotfix, feature]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
 
 jobs:
-  build-and-test:
+  springboot-test:
+    name: Spring Boot Test
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
-      - name: 코드 체크아웃
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v3
 
-      - name: Java 및 Gradle 설정
-        uses: actions/setup-java@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: 종속성 설치 및 빌드
-        run: ./gradlew clean build
+      - name: Build with Gradle
+        run: ./gradlew build
 
-      - name: 정적 코드 분석 (SonarCloud)
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  react-test:
+    name: React Lint & Build Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v3
 
-      - name: 단위 및 통합 테스트 실행
-        run: ./gradlew test
-
-      - name: 아티팩트 저장
-        uses: actions/upload-artifact@v4
+      - name: Set up Node
+        uses: actions/setup-node@v3
         with:
-          name: mvp-build-artifact
-          path: build/libs/*.jar
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Build
+        run: npm run build
+
+  fastapi-test:
+    name: FastAPI Lint & Unit Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fastapi
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Lint
+        run: |
+          pip install flake8
+          flake8 .
+
+      - name: Run Unit Tests
+        run: |
+          pip install pytest
+          pytest
+
+  discord-notify:
+    name: Send Discord Notification
+    needs: [springboot-test, react-test, fastapi-test]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            ✅ CI 완료: ${{ github.workflow }}  
+            📦 브랜치: `${{ github.ref_name }}`  
+            🔁 커밋: `${{ github.event.head_commit.message }}`
+            🔗 PR/Push: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
 ```
 주요 설정 설명
-테스트 성공 기준: 모든 JUnit 테스트 통과
 
-정적 분석: SonarCloud로 코드 품질 관리
-
-산출물 경로: build/libs/*.jar 파일 GitHub Actions 아티팩트로 저장
+React, Spring boot, FastAPI의 단위 테스트가 통과해야 다음으로 넘어가는 설정
+CI가 성공하면 디스코드로 알람이 가게 설정 
 
 
 
