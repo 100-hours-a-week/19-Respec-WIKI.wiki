@@ -67,9 +67,6 @@
 
 
 
-## 브랜치별 테스트 유무
-
-
 ## 🔀 브랜치 전략 - Lint & Unit Test 기준
 
 | 브랜치        | Lint 설정                             | Unit Test 범위                            | 설명                         |
