@@ -63,7 +63,7 @@
 
 ## CI 구성도
 
-![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/CI_Flow_Chart.png)
+![구성도](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Ci%20Flow_Chart.png)
 
 
 
