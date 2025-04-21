@@ -67,7 +67,7 @@
 
 
 
-## Unit Test / Lint Test 
+## 브랜치별 테스트 유무
 
 
 
@@ -81,9 +81,6 @@
 
 [꼬리말(선택사항)]
 
-markdown
-복사
-편집
 
 ### 타입 종류
 
@@ -101,120 +98,19 @@ feat: 사용자 로그인 기능 추가
 
 devise 기반 인증 로직 구현 및 단위 테스트 완료
 
-yaml
-복사
-편집
 
 ---
 
 ## 📂 파이프라인 구성 명세
 
 **파일 경로**
-.github/workflows/ci-pipeline.yml
+.github/workflows/FrontEnd/ci-pipeline.yml
 
-yaml
-복사
-편집
 
 **YAML 구성**
 
 ```yaml
-name: SpecRanking CI
 
-on:
-  push:
-    branches: [main, dev, hotfix, feature]
-  pull_request:
-    branches: [main, dev, hotfix, feature]
-
-env:
-  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-
-jobs:
-  springboot-test:
-    name: Spring Boot Test
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Build with Gradle
-        run: ./gradlew build
-
-  react-test:
-    name: React Lint & Build Test
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run Lint
-        run: npm run lint
-
-      - name: Run Build
-        run: npm run build
-
-  fastapi-test:
-    name: FastAPI Lint & Unit Test
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: fastapi
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-
-      - name: Run Lint
-        run: |
-          pip install flake8
-          flake8 .
-
-      - name: Run Unit Tests
-        run: |
-          pip install pytest
-          pytest
-
-  discord-notify:
-    name: Send Discord Notification
-    needs: [springboot-test, react-test, fastapi-test]
-    runs-on: ubuntu-latest
-    if: always()
-    steps:
-      - name: Send Discord Notification
-        uses: Ilshidur/action-discord@master
-        with:
-          webhook: ${{ env.DISCORD_WEBHOOK }}
-          message: |
-            ✅ CI 완료: ${{ github.workflow }}  
-            📦 브랜치: `${{ github.ref_name }}`  
-            🔁 커밋: `${{ github.event.head_commit.message }}`
-            🔗 PR/Push: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 ```
 주요 설정 설명
