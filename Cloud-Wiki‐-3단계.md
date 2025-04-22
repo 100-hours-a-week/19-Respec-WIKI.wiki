@@ -74,7 +74,7 @@
 
 **GitHub Actions 예시 (GCP 기준)**
 
-```
+```yaml
 <h2>✅ 프론트엔드 EC2 배포용 <code inline="">CI/CD</code> 파이프라인</h2>
 <p><strong>파일 경로</strong>: <code inline="">.github/workflows/Frontend/cicd-pipeline.yml</code></p>
 <pre><code class="language-yaml">name: SpecRanking Frontend CI/CD
@@ -168,7 +168,6 @@ jobs:
             ✅ 브랜치: `${{ github.ref_name }}`
             📝 커밋: `${{ github.event.head_commit.message }}`
             🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
-</code></pre>
 
 ```
 
@@ -275,7 +274,6 @@ jobs:
             ✅ 브랜치: `${{ github.ref_name }}`
             📝 커밋: `${{ github.event.head_commit.message }}`
             🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
-</code></pre>
 
 ```
 <hr>
