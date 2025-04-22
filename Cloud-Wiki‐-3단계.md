@@ -288,12 +288,6 @@ BE_EC2_HOST | 백엔드 EC2 퍼블릭 IP 또는 도메인
 BE_EC2_USER | EC2 로그인 계정 (예: ubuntu)
 BE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
 
-
-<hr>
-<p>이제 프론트와 백 모두 테스트에 성공했을 때만 CD가 수행돼.<br>
-필요하다면, <strong><code inline="">dev</code> 브랜치에선 스테이징 서버로 배포</strong>하는 것도 조건 추가로 도와줄 수 있어!</p>
-<p>혹시 더 다듬고 싶은 부분 있으면 말해줘 😊</p></body></html>
-
 ## 📂 AI 파이프라인 구성 명세
 
 **파일 경로**
