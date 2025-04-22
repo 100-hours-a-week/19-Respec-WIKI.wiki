@@ -8,7 +8,7 @@
 
 ## 🔧 CD 도구 선택 및 필요성
 
-### 선택 도구: GitHub Actions + GCP Cloud Run or AWS EC2
+### 선택 도구: GitHub Actions
 
 1. **프로젝트 특성과 환경 고려**  
    - 4개월 단기 프로젝트로 초기에는 **비용을 고려해 단일 인스턴스(Big Bang 배포)**부터 시작한다.  
@@ -32,7 +32,7 @@
 - main branch에 commit시, prod EC2에 배포
 - dev branch에 commit시, stage EC2에 배포
 
-### 배포 전략: **Big Bang → Blue-Green 전환**
+### 추후 배포 전략: **Big Bang → Blue-Green 전환**
 
 | 단계     | 배포 방식      | 설명 |
 |----------|----------------|------|
@@ -61,12 +61,6 @@
   - 응답 시간 p95 < 500ms
 
 ---
-
-## GCP와 AWS 요금 차이 및 전략 
-
-
-## AI GPU 사용 전력 및 방안 
-
 
 ## 📂 프론트엔드 파이프라인 구성 명세
 
