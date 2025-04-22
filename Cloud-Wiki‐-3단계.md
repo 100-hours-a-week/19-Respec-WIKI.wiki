@@ -66,13 +66,12 @@
 ## AI GPU 사용 전력 및 방안 
 
 
-## 📂 파이프라인 구성 명세
+## 📂 프론트엔드 파이프라인 구성 명세
 
 **파일경로**
-.github/workflows/cd-pipeline.yml
+.github/workflows/Frontend/cicd-pipeline.yml
 
-
-**GitHub Actions 예시 (GCP 기준)**
+**YAML 구성**
 
 ```yaml
 name: SpecRanking Frontend CI/CD
@@ -169,25 +168,21 @@ jobs:
 
 ```
 
-🔐 보안 및 시크릿 관리
-GitHub Secrets를 이용한 GCP 서비스 계정 키 또는 AWS IAM 키 관리
-
-.env 또는 GitHub 환경변수로 환경 정보 주입
 
 <h3>🔐 필요한 Secrets 목록</h3>
 
 Secret 이름 | 설명
 -- | --
 DISCORD_WEBHOOK | 디스코드 웹훅 URL
-FE_EC2_HOST | 프론트엔드 EC2 퍼블릭 IP 또는 도메인
-FE_EC2_USER | EC2 로그인 계정 (예: ubuntu)
+FE_EC2_HOST | 프론트엔드 EC2 퍼블릭 IP
+FE_EC2_USER | EC2 로그인 계정
 FE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
 
 
 ## 📂 백엔드 파이프라인 구성 명세
 
 **파일 경로**
-.github/workflows/Backend/ci-pipeline.yml
+.github/workflows/Backend/cicd-pipeline.yml
 
 
 **YAML 구성**
@@ -275,8 +270,8 @@ jobs:
 Secret 이름 | 설명
 -- | --
 DISCORD_WEBHOOK | 디스코드 알림용 웹훅
-BE_EC2_HOST | 백엔드 EC2 퍼블릭 IP 또는 도메인
-BE_EC2_USER | EC2 로그인 계정 (예: ubuntu)
+BE_EC2_HOST | 백엔드 EC2 퍼블릭 IP
+BE_EC2_USER | EC2 로그인 계정
 BE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
 
 ## 📂 AI 파이프라인 구성 명세
