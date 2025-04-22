@@ -151,7 +151,7 @@ Easy OCR | 3.86초
 Tesseract | 7.77초 
 
 ## 병목현상 분석
-![이미지]((https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/bottleneck_analysis.png)
+![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/bottleneck_analysis.png)
 ### EasyOCR 처리 단계별 분석
 총 처리 시간: 3.3001초
   - 이미지 전처리 및 텍스트 감지: 3.2810초 (99.42%)
