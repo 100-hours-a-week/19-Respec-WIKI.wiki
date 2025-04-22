@@ -1,4 +1,4 @@
-# Kubeadm 오케스트레이션
+# 📂 Kubeadm 오케스트레이션
 ---
 ## 1. Kubeadm 도입 필요성 평가
 
