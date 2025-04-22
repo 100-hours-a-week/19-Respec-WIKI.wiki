@@ -71,56 +71,104 @@
 **파일경로**
 .github/workflows/cd-pipeline.yml
 
-yaml
-복사
-편집
 
 **GitHub Actions 예시 (GCP 기준)**
 
-```yaml
-name: SpecRanking CD Pipeline
+```
+<h2>✅ 프론트엔드 EC2 배포용 <code inline="">CI/CD</code> 파이프라인</h2>
+<p><strong>파일 경로</strong>: <code inline="">.github/workflows/Frontend/cicd-pipeline.yml</code></p>
+<pre><code class="language-yaml">name: SpecRanking Frontend CI/CD
 
 on:
-  workflow_run:
-    workflows: ["SpecRanking CI Pipeline"]
-    types:
-      - completed
-    branches:
-      - main
+  push:
+    paths: ['frontend/**']
+    branches: [main, dev]
+  pull_request:
+    paths: ['frontend/**']
+    branches: [main, dev]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
 
 jobs:
-  deploy-to-cloud:
+  react-ci:
+    name: React Lint &amp; Build Test
     runs-on: ubuntu-latest
-    if: github.event.workflow_run.conclusion == 'success'
+    defaults:
+      run:
+        working-directory: frontend
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v3
 
-      - name: Set up Cloud SDK
-        uses: google-github-actions/setup-gcloud@v1
+      - name: Set up Node
+        uses: actions/setup-node@v3
         with:
-          project_id: ${{ secrets.GCP_PROJECT_ID }}
-          service_account_key: ${{ secrets.GCP_SA_KEY }}
+          node-version: '18'
 
-      - name: Build Docker image
-        run: |
-          docker build -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/spec-ranking:$GITHUB_SHA .
-          docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/spec-ranking:$GITHUB_SHA
+      - name: Install dependencies
+        run: npm install
 
-      - name: Deploy to Cloud Run
-        run: |
-          gcloud run deploy spec-ranking \
-            --image gcr.io/${{ secrets.GCP_PROJECT_ID }}/spec-ranking:$GITHUB_SHA \
-            --platform managed \
-            --region asia-northeast3 \
-            --allow-unauthenticated
+      - name: Run Lint
+        run: npm run lint
 
-      - name: Run JMeter Load Test
+      - name: Run Build
+        run: npm run build
+
+  deploy-to-ec2:
+    name: Deploy to AWS EC2
+    runs-on: ubuntu-latest
+    needs: react-ci
+    if: ${{ success() &amp;&amp; github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Build frontend again
         run: |
-          sudo apt-get update && sudo apt-get install -y openjdk-17-jre-headless wget unzip
-          wget https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.5.zip
-          unzip apache-jmeter-5.5.zip
-          ./apache-jmeter-5.5/bin/jmeter -n -t test-plan/spec-ranking-loadtest.jmx -l result.jtl
+          npm install
+          npm run build
+        working-directory: frontend
+
+      - name: Copy build files to EC2
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.FE_EC2_HOST }}
+          username: ${{ secrets.FE_EC2_USER }}
+          key: ${{ secrets.FE_EC2_SSH_KEY }}
+          source: "frontend/build/*"
+          target: "/home/${{ secrets.FE_EC2_USER }}/frontend/build/"
+
+      - name: Reload frontend on EC2 (if needed)
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.FE_EC2_HOST }}
+          username: ${{ secrets.FE_EC2_USER }}
+          key: ${{ secrets.FE_EC2_SSH_KEY }}
+          script: |
+            echo "✅ 배포 완료 - 프론트엔드 빌드 파일 반영됨"
+            # 예: Nginx 재시작 등 필요 시 여기에 추가
+            # sudo systemctl reload nginx
+
+  discord-notify:
+    name: Notify Discord
+    runs-on: ubuntu-latest
+    needs: [deploy-to-ec2]
+    if: always()
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            🟩 **[프론트엔드 CI/CD 결과]**
+            ✅ 브랜치: `${{ github.ref_name }}`
+            📝 커밋: `${{ github.event.head_commit.message }}`
+            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+</code></pre>
 
 ```
 
@@ -128,3 +176,12 @@ jobs:
 GitHub Secrets를 이용한 GCP 서비스 계정 키 또는 AWS IAM 키 관리
 
 .env 또는 GitHub 환경변수로 환경 정보 주입
+
+<h3>🔐 필요한 Secrets 목록</h3>
+
+Secret 이름 | 설명
+-- | --
+DISCORD_WEBHOOK | 디스코드 웹훅 URL
+FE_EC2_HOST | 프론트엔드 EC2 퍼블릭 IP 또는 도메인
+FE_EC2_USER | EC2 로그인 계정 (예: ubuntu)
+FE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
