@@ -264,7 +264,7 @@ jobs:
             🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
 ```
-<hr>
+
 <h3>🔐 필요한 Secrets 목록 (백엔드용)</h3>
 
 Secret 이름 | 설명
@@ -372,8 +372,6 @@ jobs:
 
 ```
 
-
-<hr>
 <h3>🔐 필요한 Secrets 목록</h3>
 
 Secret 이름 | 설명
