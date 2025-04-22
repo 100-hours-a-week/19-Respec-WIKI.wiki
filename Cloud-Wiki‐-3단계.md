@@ -4,6 +4,7 @@
 ## CI/CD 아키텍쳐
 
 ![아키텍쳐](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/SpecRanking_Arch_CI%3ACD.png)
+![ChatGPT Image 2025년 4월 22일 오후 02_32_41](https://github.com/user-attachments/assets/a9d7a822-9e75-4d64-bf0e-9d4dfc32ec0a)
 
 ## 🔧 CD 도구 선택 및 필요성
 
