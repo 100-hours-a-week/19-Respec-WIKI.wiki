@@ -45,12 +45,28 @@
 ## 🛠️ CD 파이프라인 설계
 
 ### 파이프라인 흐름
+1. 개발자가 dev 브랜치에 커밋
+2. GitHub Actions가 다음을 수행
+   - Lint + Build + Test 수행
+   - 성공 시 Stage EC2에 배포
 
-1. CI 완료 후 빌드 아티팩트 확보
-2. GCP Cloud Run 또는 AWS EC2에 Big Bang 방식 배포
-3. **JMeter 부하 테스트** 자동 실행
-4. 헬스 체크 및 오류 모니터링
-5. 승인 후 운영 배포 or 롤백
+3. Stage EC2에서 기능 테스트 진행
+   ✅ 기본 smoke test 또는 수동 QA
+
+4. 문제가 없다면 개발자가 main 브랜치에 머지(또는 커밋)
+
+5. GitHub Actions가 다음을 수행
+   - 다시 Lint + Build + Test 수행
+   - 성공 시 Prod EC2 또는 GCP Cloud Run에 배포
+
+6. Prod 환경에서 다음 테스트 수행
+   ✅ 정상 기동 여부 확인
+   ✅ **JMeter로 부하 테스트 실행**
+      - 동시 사용자 10 / 50 / 100명
+      - 오류율 < 1%, p95 < 500ms 조건 만족 여부 확인
+
+7. 모든 항목 통과 시 완료
+
 
 ### JMeter 부하 테스트 계획
 
