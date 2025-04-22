@@ -185,3 +185,184 @@ DISCORD_WEBHOOK | 디스코드 웹훅 URL
 FE_EC2_HOST | 프론트엔드 EC2 퍼블릭 IP 또는 도메인
 FE_EC2_USER | EC2 로그인 계정 (예: ubuntu)
 FE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
+
+
+## 📂 백엔드 파이프라인 구성 명세
+
+**파일 경로**
+.github/workflows/Backend/ci-pipeline.yml
+
+
+**YAML 구성**
+
+```yaml
+
+<html><head></head><body><p>좋아, 백엔드도 프론트엔드처럼 <strong>테스트(Lint 또는 Build)가 성공했을 때만 CD(배포)를 실행</strong>하도록 수정해줄게.</p>
+<hr>
+<h2>✅ 백엔드 <code inline="">CI/CD</code> 파이프라인 (테스트 통과 시에만 EC2 배포)</h2>
+<p><strong>파일 경로</strong>: <code inline="">.github/workflows/Backend/cicd-pipeline.yml</code></p>
+<pre><code class="language-yaml">name: SpecRanking Backend CI/CD
+
+on:
+  push:
+    paths: ['backend/**']
+    branches: [main, dev]
+  pull_request:
+    paths: ['backend/**']
+    branches: [main, dev]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+jobs:
+  spring-ci:
+    name: Spring Boot Build &amp; Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build &amp; Test
+        run: ./gradlew build
+
+  deploy-to-ec2:
+    name: Deploy to AWS EC2
+    runs-on: ubuntu-latest
+    needs: spring-ci
+    if: ${{ success() &amp;&amp; github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Copy jar to EC2
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.BE_EC2_HOST }}
+          username: ${{ secrets.BE_EC2_USER }}
+          key: ${{ secrets.BE_EC2_SSH_KEY }}
+          source: "backend/build/libs/*.jar"
+          target: "/home/${{ secrets.BE_EC2_USER }}/backend/"
+
+      - name: Restart Spring Boot app on EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.BE_EC2_HOST }}
+          username: ${{ secrets.BE_EC2_USER }}
+          key: ${{ secrets.BE_EC2_SSH_KEY }}
+          script: |
+            pkill -f 'java.*\.jar' || true
+            nohup java -jar /home/${{ secrets.BE_EC2_USER }}/backend/*.jar &gt; backend.log 2&gt;&amp;1 &amp;
+
+  discord-notify:
+    name: Notify Discord
+    needs: [deploy-to-ec2]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            🟦 **[백엔드 CI/CD 결과]**
+            ✅ 브랜치: `${{ github.ref_name }}`
+            📝 커밋: `${{ github.event.head_commit.message }}`
+            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+</code></pre>
+
+```
+<hr>
+<h3>🔐 필요한 Secrets 목록 (백엔드용)</h3>
+
+Secret 이름 | 설명
+-- | --
+DISCORD_WEBHOOK | 디스코드 알림용 웹훅
+BE_EC2_HOST | 백엔드 EC2 퍼블릭 IP 또는 도메인
+BE_EC2_USER | EC2 로그인 계정 (예: ubuntu)
+BE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
+
+
+<hr>
+<p>이제 프론트와 백 모두 테스트에 성공했을 때만 CD가 수행돼.<br>
+필요하다면, <strong><code inline="">dev</code> 브랜치에선 스테이징 서버로 배포</strong>하는 것도 조건 추가로 도와줄 수 있어!</p>
+<p>혹시 더 다듬고 싶은 부분 있으면 말해줘 😊</p></body></html>
+
+## 📂 AI 파이프라인 구성 명세
+
+**파일 경로**
+.github/workflows/AI/ci-pipeline.yml
+
+
+**YAML 구성**
+
+```yaml
+name: SpecRanking AI (FastAPI) CI
+
+on:
+  push:
+    paths:
+      - 'fastapi/**'
+    branches: [main, dev, hotfix, feature]
+  pull_request:
+    paths:
+      - 'fastapi/**'
+    branches: [main, dev, hotfix, feature]
+
+env:
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+jobs:
+  fastapi-test:
+    name: FastAPI Lint & Unit Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fastapi
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install flake8 pytest
+
+      - name: Run Lint
+        run: flake8 .
+
+      - name: Run Unit Tests
+        run: pytest
+
+  discord-notify:
+    name: Notify Discord - AI
+    needs: [fastapi-test]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send Discord Notification
+        uses: Ilshidur/action-discord@master
+        with:
+          webhook: ${{ env.DISCORD_WEBHOOK }}
+          message: |
+            🟨 **[AI (FastAPI) CI 결과]**
+            ✅ 워크플로우: `${{ github.workflow }}`
+            📦 브랜치: `${{ github.ref_name }}`
+            📝 커밋: `${{ github.event.head_commit.message }}`
+            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
+
+```
+
+
+
