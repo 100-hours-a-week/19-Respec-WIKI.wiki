@@ -25,6 +25,108 @@
 
 ## 🔧 배포 프로세스 설계
 
+
+수작업으로 코드를 EC2에 배포해야 하는 환경에서, 안정적이고 반복 가능한 배포를 위한 전략을 정리합니다.
+
+---
+
+## 🎯 전략 목표
+
+- Git 없이도 안정적으로 버전/상태 관리
+- 수작업 배포 중 실수 최소화
+- 모든 구성요소에 대해 롤백 가능성 확보
+- 추후 CI/CD로 확장 가능하도록 구성
+
+---
+
+## 🏗️ 기본 구성
+
+| 구성요소 | 방식 |
+|----------|------|
+| 배포 대상 | React, Spring Boot, FastAPI, MySQL |
+| 인프라 | 단일 EC2 (Amazon Linux 2) |
+| 코드 이동 | FileZilla, SCP 등 수동 전송 |
+| 실행 | `setup_and_deploy.sh`, `redeploy_all.sh` 스크립트 |
+| 버전 추적 | 디렉토리/파일명으로 직접 관리 |
+
+---
+
+## 📦 버전 관리 전략 (Git 없이)
+
+### React (정적 파일)
+- `build_YYYYMMDD/` 형식으로 보관
+- `/usr/share/nginx/html`에 최신 빌드 덮어쓰기
+- 이전 버전 보관용 디렉토리 유지
+
+### Spring Boot (JAR)
+- `app-v1.0.0.jar`, `app-v1.0.1.jar` 파일로 저장
+- 현재 사용 중인 JAR은 `app.jar`로 symlink 또는 복사
+- `/home/ec2-user/spring-app/` 아래 버전별로 보관
+
+### FastAPI
+- `fastapi-v1.0.0/`, `fastapi-v1.0.1/` 등 버전 디렉토리로 관리
+- 현재 실행 중인 폴더를 symlink (`~/fastapi-app`)로 연결
+
+---
+
+## 🔁 코드 배포 플로우
+
+### 📤 업로드
+
+- 변경된 파일 또는 디렉토리 수동 업로드
+- 버전 디렉토리로 정리 (`spring-app-v1.0.2/`, `build_20250422/` 등)
+
+### 🛠 배포 실행
+
+```bash
+ssh -i "your-key.pem" ec2-user@<EC2-IP>
+chmod +x setup_and_deploy.sh
+./setup_and_deploy.sh
+```
+
+> 또는 업데이트 시 `redeploy_all.sh` 실행
+
+---
+
+## 📁 버전 디렉토리 예시 구조
+
+```
+/home/ec2-user/
+├── react-builds/
+│   ├── build_20250422/
+│   └── build_20250419/
+├── spring-app/
+│   ├── app-v1.0.0.jar
+│   ├── app-v1.0.1.jar
+│   └── app.jar -> app-v1.0.1.jar
+├── fastapi-versions/
+│   ├── fastapi-v1.0.0/
+│   └── fastapi-v1.0.1/
+└── fastapi-app -> fastapi-v1.0.1/
+```
+
+---
+
+## 🔁 롤백 전략 (파일/폴더 교체로 수행)
+
+- React: `/usr/share/nginx/html/`에 이전 빌드 복사
+- Spring Boot: `app.jar` → 이전 버전 JAR로 덮어쓰기
+- FastAPI: symlink를 이전 버전 폴더로 전환
+- MySQL: `mysqldump`로 수동 복원
+
+---
+
+## 📋 배포 이력 관리 (수동)
+
+```bash
+echo "[2025-04-22] Spring Boot v1.0.1, React 20250422, FastAPI v1.0.1 배포 완료" >> ~/deploy-history.log
+```
+
+> 또는 Notion, Excel, 텍스트 파일로 수동 관리
+
+---
+
+
 ### 🚀 1단계 수동 빅뱅 배포 프로세스
 
 ---
