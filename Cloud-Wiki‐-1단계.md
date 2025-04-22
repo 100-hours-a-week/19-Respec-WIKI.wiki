@@ -50,27 +50,21 @@
 | 버전 추적 | 디렉토리/파일명으로 직접 관리 |
 
 ---
+# EC2 인스턴스 선택 및 비용 분석 보고서
 
-<p>### EC2 인스턴스 선택 및 비용 분석 보서</p>
-<p><strong>1. 시스템 요구사항</strong></p>
-<p>최대 동시 접속자 수: 15명
-구성 요소: MySQL, Spring, Reat
-운영 환경: 단일 EC2 인스스</p>
-<p><strong>2. 추천 인스턴스 유형</strong></p>
-인스턴스 유형 | vCPU | 메모리 | 네트워크 성능 | 시간당 요금 (서울 리전) | 월간 요금 (약 730시간 기준)
--- | -- | -- | -- | -- | --
-t3.medium | 2 | 4 GiB | 최대 5 Gbps | 약 $0.0416 | 약 $30.37
-t3.large | 2 | 8 GiB | 최대 5 Gbps | 약 $0.0832 | 약 $60.74
-t3.xlarge | 4 | 16 GiB | 최대 5 Gbps | 약 $0.1664 | 약 $121.47
-<p><strong>3. 비용 최적화 방안</strong></p>
-<p><strong>Reserved Instances</strong>: 1년 또는 3년 약정으로 최대 30% 비용 절감 능
-<strong>Auto Scaling</strong>: 트래픽 변화에 따라 인스턴스 수 자동 절
-<strong>CloudFront</strong>: 정적 콘텐츠 캐싱을 통해 서버 부하 소</p>
-<p><strong>4. 결론</strong>
-t3.xlarge 인스턴스는 요구사항을 충분히 충족하며, 예산이 제한된 경우 t3.large 또는 t3.medium을 고려할 수 있습니. 추가적인 비용 절감을 위해 Reserved Instances 및 Auto Scaling 등의 기능을 활용하는 것을 권장합니.</p>
-<hr>
-<p>추가로, Spring-Boot, MySQL, React를 AWS에 배포하는 방법에 대한 자세한 가이드는 아래 영상을 참고하시기 바랍니다:</p>
-<p>video배포 가이드: Spring-Boot, MySQL, React를 AWS에 배포하는 방법turn0search10</p></body></html>
+## 1. 시스템 요구사항
+
+- **최대 동시 접속자 수**: 150명
+- **구성 요소**: MySQL, Spring, React
+- **운영 환경**: 단일 EC2 인스턴스
+
+## 2. 추천 인스턴스 유형
+
+| 인스턴스 유형 | vCPU | 메모리 | 네트워크 성능 | 시간당 요금 (서울 리전) | 월간 요금 (약 730시간 기준) |
+|---------------|------|--------|----------------|---------------------------|------------------------------|
+| t3.medium     | 2    | 4 GiB  | 최대 5 Gbps    | 약 $0.0416                | 약 $30.37                    |
+| t3.large      | 2    | 8 GiB  | 최대 5 Gbps    | 약 $0.0832                | 약 $60.74                    |
+| t3.xlarge     | 4    | 16 GiB | 최대 5 Gbps    | 약 $0.1664                | 약 $121.47                   |
 
 ---
 
@@ -479,9 +473,3 @@ echo "✅ Big bang deployment completed successfully!"
 </li>
 </ul>
 <hr></body></html>
-
-
-
-
-
-
