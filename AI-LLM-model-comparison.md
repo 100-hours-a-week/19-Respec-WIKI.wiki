@@ -27,7 +27,7 @@
 
 <img width="1391" alt="jenn " src="https://github.com/user-attachments/assets/4d23167e-be46-49ac-a6f8-aa72598593e2" />
 
-* ONNX 양자화 적용 시 평균적으로 추론 시간은 **30~60%**, 메모리 사용량은**40~60%**감소하였다
+* ONNX 양자화 적용 시 평균적으로 추론 시간은 **30~60%**, 메모리 사용량은 **40~60%** 감소하였다
 
 ## 📌 5.병목 요소 분석
 * pythia-160m : 높은 GPU 메모리 소모로 인해 Colab 환경에서 사용 어려움
