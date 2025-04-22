@@ -9,7 +9,7 @@
 - [AI API](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-API)
 - [AI Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
 - [AI LLM model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-LLM-model-comparison)
-- [AI ocr model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
+- [AI OCR model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
 
 💻 백엔드
 
