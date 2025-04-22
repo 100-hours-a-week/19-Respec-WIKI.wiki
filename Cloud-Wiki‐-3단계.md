@@ -75,9 +75,7 @@
 **GitHub Actions 예시 (GCP 기준)**
 
 ```yaml
-<h2>✅ 프론트엔드 EC2 배포용 <code inline="">CI/CD</code> 파이프라인</h2>
-<p><strong>파일 경로</strong>: <code inline="">.github/workflows/Frontend/cicd-pipeline.yml</code></p>
-<pre><code class="language-yaml">name: SpecRanking Frontend CI/CD
+name: SpecRanking Frontend CI/CD
 
 on:
   push:
@@ -195,12 +193,7 @@ FE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
 **YAML 구성**
 
 ```yaml
-
-<html><head></head><body><p>좋아, 백엔드도 프론트엔드처럼 <strong>테스트(Lint 또는 Build)가 성공했을 때만 CD(배포)를 실행</strong>하도록 수정해줄게.</p>
-<hr>
-<h2>✅ 백엔드 <code inline="">CI/CD</code> 파이프라인 (테스트 통과 시에만 EC2 배포)</h2>
-<p><strong>파일 경로</strong>: <code inline="">.github/workflows/Backend/cicd-pipeline.yml</code></p>
-<pre><code class="language-yaml">name: SpecRanking Backend CI/CD
+name: SpecRanking Backend CI/CD
 
 on:
   push:
