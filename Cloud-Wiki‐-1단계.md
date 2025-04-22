@@ -25,6 +25,131 @@
 </ul>
 <hr>
 <h2>3. 배포 프로세스 설계</h2>
+
+<h3>🚀 1단계 수동 빅뱅 배포 프로세스<h3>
+
+---
+
+## 🧱 환경 구성 요약
+
+- **배포 대상**: Amazon EC2 (Amazon Linux 2)
+- **배포 방식**: 수동 파일 업로드 → EC2에서 스크립트 실행
+- **프로젝트 구성요소**:
+  - Frontend: React
+  - Backend: Spring Boot
+  - AI: FastAPI
+  - DB: MySQL 8.0
+  - Web Server: Nginx
+
+---
+
+## 📦 EC2 준비 작업
+
+1. Amazon Linux 2 EC2 인스턴스 생성
+2. 보안 그룹 인바운드 규칙 설정:
+
+   | 포트 | 설명 |
+   |------|------|
+   | 22   | SSH 접속 |
+   | 80   | Nginx (React 앱) |
+   | 8080 | Spring Boot |
+   | 8000 | FastAPI |
+   | 3306 | MySQL (선택: 외부 접속용) |
+
+3. `.pem` 키 파일로 SSH 접속 가능해야 함
+4. FTP 툴 (예: FileZilla) 준비
+
+---
+
+## 📁 디렉토리 구조 (EC2 내부 기준)
+
+```
+/home/ec2-user/
+├── setup_and_deploy.sh         # 초기 설치 및 실행 스크립트
+├── react-app/                  # React 앱 소스
+├── spring-app/                 # Spring Boot JAR
+│   └── app.jar
+├── fastapi-app/                # FastAPI 소스코드
+│   ├── main.py
+│   ├── requirements.txt
+│   └── venv/ (스크립트에서 자동 생성)
+```
+
+---
+
+## 🔄 배포 프로세스
+
+### 1️⃣ 코드 업로드
+
+1. 로컬에서 React, Spring Boot, FastAPI 프로젝트 준비
+2. `FileZilla` 등으로 EC2 `/home/ec2-user/`에 다음 업로드:
+   - `react-app/` 폴더
+   - `spring-app/app.jar`
+   - `fastapi-app/` 폴더
+   - `setup_and_deploy.sh` 스크립트
+
+---
+
+### 2️⃣ EC2 접속 및 배포 실행
+
+<pre><code>
+ssh -i "your-key.pem" ec2-user@&lt;EC2-IP&gt;
+
+chmod +x setup_and_deploy.sh
+./setup_and_deploy.sh
+</code></pre>
+
+스크립트 실행 시 수행 작업:
+
+| 항목 | 작업 내용 |
+|------|-----------|
+| 패키지 | Node.js, Java, Python, Nginx, MySQL 설치 |
+| DB | MySQL 설치 및 `myapp_db`, `myuser` 생성 |
+| React | 빌드 후 Nginx에 배포 |
+| Spring Boot | 기존 종료 → 새 jar 실행 |
+| FastAPI | venv 생성 → 실행 (uvicorn) |
+
+---
+
+### 3️⃣ 배포 결과 확인
+
+| 서비스 | 주소 예시 |
+|--------|-----------|
+| React | `http://<EC2-IP>` |
+| Spring Boot | `http://<EC2-IP>:8080` |
+| FastAPI | `http://<EC2-IP>:8000` |
+| MySQL | `localhost:3306` (EC2 내부 또는 보안 그룹 허용 시 외부 가능) |
+
+---
+
+## 🔁 코드 업데이트 및 재배포
+
+1. 변경된 코드만 FileZilla로 업로드하여 덮어쓰기
+2. EC2 접속 후 `redeploy_all.sh` 실행
+
+<pre><code>
+chmod +x redeploy_all.sh
+./redeploy_all.sh
+</code></pre>
+
+- **MySQL 데이터는 삭제되지 않음**
+- React, Spring Boot, FastAPI 앱만 재시작됨
+
+---
+
+## 🔐 기본 설정 요약
+
+| 항목 | 값 |
+|------|----|
+| MySQL DB | `myapp_db` |
+| DB 사용자 | `myuser` |
+| DB 비밀번호 | `mypassword123` |
+| FastAPI DB URI | `mysql+pymysql://myuser:mypassword123@localhost:3306/myapp_db` |
+| Spring Boot JDBC | `jdbc:mysql://localhost:3306/myapp_db` |
+
+---
+
+
 <h3>새로운 버전 배포 시 시나리오</h3>
 <ul>
 <li>
@@ -245,37 +370,7 @@ echo "✅ Big bang deployment completed successfully!"
 
 ```
 
-<h2>4. 시스템 구성도 및 명세</h2>
-<ul>
-<li>
-<p><strong>프론트엔드:</strong> React</p>
-</li>
-<li>
-<p><strong>백엔드:</strong> Spring Boot</p>
-</li>
-<li>
-<p><strong>DB:</strong> MySQL</p>
-</li>
-<li>
-<p><strong>AI:</strong> fastAPI</p>
-</li>
-<li>
-<p><strong>모두 하나의 서버에서 구동</strong></p>
-</li>
-</ul>
-<h3>배포 전/중/후 상태</h3>
-<ul>
-<li>
-<p>배포 전: 앱 서버 정상, 트래픽 유입</p>
-</li>
-<li>
-<p>배포 중: 전체 중단 발생 가능</p>
-</li>
-<li>
-<p>배포 후: 최신 코드 반영된 앱이 실행 중</p>
-</li>
-</ul>
-<hr>
+
 <h2>5. 제출 항목</h2>
 <h3>✅ 수작업 배포 아키텍처 다이어그램</h3>
 
