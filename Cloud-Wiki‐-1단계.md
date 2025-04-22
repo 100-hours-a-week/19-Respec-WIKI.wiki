@@ -62,6 +62,189 @@
 </ul>
 <p>✔ 수동 체크리스트와 명령어 스크립트 포함하여 배포 절차 정리</p>
 <hr>
+<h2>3.1 배포 스크립트</h2>
+<h3>초기 배포 시 스크립트</h3>
+# 🚀 EC2 초기 설정 및 React + Spring Boot + FastAPI 앱 실행 스크립트
+
+이 스크립트는 Amazon Linux 2 기반의 EC2 인스턴스에 다음 환경을 자동으로 설정하고 실행합니다:
+
+- ✅ Node.js 및 React 앱 빌드 (Nginx로 서빙)
+- ✅ Java 17 (Spring Boot `.jar` 실행)
+- ✅ Python 3 + FastAPI (`uvicorn`으로 실행)
+- ✅ Nginx 설치 및 구성
+- ✅ 모든 앱 실행 로그 저장
+
+---
+
+## 📜 스크립트 내용
+
+```bash
+#!/bin/bash
+
+set -e  # 실패 시 중단
+echo "🔧 Starting full environment setup..."
+
+# 변수 설정
+REACT_DIR="/home/ec2-user/react-app"
+SPRING_JAR="/home/ec2-user/spring-app/app.jar"
+FASTAPI_DIR="/home/ec2-user/fastapi-app"
+NGINX_WEBROOT="/usr/share/nginx/html"
+
+# 1. 시스템 업데이트 및 유틸리티 설치
+sudo yum update -y
+sudo yum install -y git unzip gcc gcc-c++ make
+
+# 2. Node.js 설치 (Amazon Linux 2용 Node 18.x)
+curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -
+sudo yum install -y nodejs
+
+# 3. Java 설치 (Amazon Corretto 17)
+sudo yum install -y java-17-amazon-corretto
+
+# 4. Python 3.9 설치
+sudo amazon-linux-extras enable python3.9
+sudo yum install -y python3 python3-pip python3-venv
+
+# 5. Nginx 설치 및 시작
+sudo amazon-linux-extras enable nginx1
+sudo yum install -y nginx
+sudo systemctl enable nginx
+sudo systemctl start nginx
+
+# 6. React 앱 빌드 및 Nginx 배포
+echo "⚙️ Installing and building React app..."
+cd "$REACT_DIR"
+npm install
+npm run build
+sudo rm -rf "$NGINX_WEBROOT"/*
+sudo cp -r build/* "$NGINX_WEBROOT"/
+
+# 7. Spring Boot 앱 실행
+echo "🚀 Running Spring Boot app..."
+SPRING_PID=$(pgrep -f 'app.jar')
+if [ -n "$SPRING_PID" ]; then
+  kill -9 "$SPRING_PID"
+fi
+nohup java -jar "$SPRING_JAR" > /home/ec2-user/spring.log 2>&1 &
+
+# 8. FastAPI 실행
+echo "🧬 Running FastAPI app..."
+cd "$FASTAPI_DIR"
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt  # requirements.txt 파일 필요
+FASTAPI_PID=$(pgrep -f 'uvicorn')
+if [ -n "$FASTAPI_PID" ]; then
+  kill -9 "$FASTAPI_PID"
+fi
+nohup uvicorn main:app --host 0.0.0.0 --port 8000 > /home/ec2-user/fastapi.log 2>&1 &
+
+echo "✅ Environment setup and app deployment complete!"
+
+
+```
+
+## 📜 MySQL 설치
+
+```bash
+
+# MySQL 설치
+echo "🐬 Installing MySQL..."
+sudo yum install -y https://dev.mysql.com/get/mysql80-community-release-el7-5.noarch.rpm
+sudo yum install -y mysql-server
+sudo systemctl enable mysqld
+sudo systemctl start mysqld
+
+# 초기 루트 비밀번호 가져오기
+TEMP_PASSWORD=$(sudo grep 'temporary password' /var/log/mysqld.log | awk '{print $NF}')
+echo "⏳ Waiting 10s for MySQL to stabilize..."
+sleep 10
+
+# 루트 비번 자동 변경
+NEW_ROOT_PASSWORD="StrongRootPass123!"  # 👉 수정 가능
+echo "🔐 Updating MySQL root password..."
+
+mysql --connect-expired-password -u root -p"$TEMP_PASSWORD" <<EOF
+ALTER USER 'root'@'localhost' IDENTIFIED BY '$NEW_ROOT_PASSWORD';
+UNINSTALL COMPONENT 'file://component_validate_password';
+EOF
+
+# 애플리케이션용 DB/사용자 생성
+APP_DB_NAME="myapp_db"
+APP_DB_USER="myuser"
+APP_DB_PASS="mypassword123"
+
+echo "🛠 Creating application DB and user..."
+mysql -u root -p"$NEW_ROOT_PASSWORD" <<EOF
+CREATE DATABASE IF NOT EXISTS $APP_DB_NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS '$APP_DB_USER'@'%' IDENTIFIED BY '$APP_DB_PASS';
+GRANT ALL PRIVILEGES ON $APP_DB_NAME.* TO '$APP_DB_USER'@'%';
+FLUSH PRIVILEGES;
+EOF
+
+# 외부 접속 허용 (bind-address 설정)
+echo "🌍 Enabling external access to MySQL..."
+sudo sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/my.cnf || echo "bind-address = 0.0.0.0" | sudo tee -a /etc/my.cnf
+sudo systemctl restart mysqld
+
+
+```
+<h3>재배포 시 스크립트</h3>
+
+```bash
+
+#!/bin/bash
+
+set -e
+echo "🧨 Starting full redeploy (big bang)..."
+
+# 디렉토리 변수
+REACT_DIR="/home/ec2-user/react-app"
+SPRING_JAR="/home/ec2-user/spring-app/app.jar"
+FASTAPI_DIR="/home/ec2-user/fastapi-app"
+NGINX_WEBROOT="/usr/share/nginx/html"
+
+# 1. 모든 앱 중단
+echo "🛑 Stopping existing apps..."
+
+SPRING_PID=$(pgrep -f 'app.jar')
+if [ -n "$SPRING_PID" ]; then
+  echo "🔌 Killing Spring Boot (PID: $SPRING_PID)"
+  kill -9 "$SPRING_PID"
+fi
+
+FASTAPI_PID=$(pgrep -f 'uvicorn')
+if [ -n "$FASTAPI_PID" ]; then
+  echo "🔌 Killing FastAPI (PID: $FASTAPI_PID)"
+  kill -9 "$FASTAPI_PID"
+fi
+
+echo "🧹 Cleaning Nginx webroot..."
+sudo rm -rf "$NGINX_WEBROOT"/*
+
+# 2. React 앱 빌드 및 배포
+echo "🚧 Building and deploying React app..."
+cd "$REACT_DIR"
+npm install
+npm run build
+sudo cp -r build/* "$NGINX_WEBROOT"/
+
+# 3. Spring Boot 재시작
+echo "🚀 Starting Spring Boot..."
+nohup java -jar "$SPRING_JAR" > /home/ec2-user/spring.log 2>&1 &
+
+# 4. FastAPI 재시작
+echo "🔥 Starting FastAPI..."
+cd "$FASTAPI_DIR"
+source venv/bin/activate
+pip install -r requirements.txt
+nohup uvicorn main:app --host 0.0.0.0 --port 8000 > /home/ec2-user/fastapi.log 2>&1 &
+
+echo "✅ Big bang deployment completed successfully!"
+
+```
+
 <h2>4. 시스템 구성도 및 명세</h2>
 <ul>
 <li>
