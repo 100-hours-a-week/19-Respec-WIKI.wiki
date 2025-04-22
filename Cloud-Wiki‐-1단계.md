@@ -266,7 +266,7 @@ sudo yum install -y git unzip gcc gcc-c++ make
 curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -
 sudo yum install -y nodejs
 
-# 3. Java 설치 (Amazon Corretto 17)
+# 3. Java 설치 (Amazon Corretto 21)
 sudo yum install -y java-17-amazon-corretto
 
 # 4. Python 3.9 설치
