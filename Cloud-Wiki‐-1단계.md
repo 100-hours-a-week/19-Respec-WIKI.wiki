@@ -142,21 +142,7 @@ echo "[2025-04-22] Spring Boot v1.0.1, React 20250422, FastAPI v1.0.1 배포 완
   - MySQL (DB)
   - Nginx (정적 파일 서빙)
 
----
 
-### 📁 EC2 디렉토리 구조
-
-```
-/home/ec2-user/
-├── setup_and_deploy.sh         
-├── react-app/
-├── spring-app/
-│   └── app.jar
-├── fastapi-app/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── venv/
-```
 
 ---
 
