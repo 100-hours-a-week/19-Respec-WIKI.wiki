@@ -25,20 +25,23 @@
 
 ---
 
-## 🧩 CD 적용 범위 및 배포 전략
+<h2>🧩 CD 적용 범위 및 배포 전략</h2>
+<h3>🎯 적용 방식</h3>
+<ul>
+<li>
+<p><strong>Stage EC2</strong>와 <strong>Prod EC2</strong> 두 인스턴스를 활용한 환경 분리 배포</p>
+</li>
+<li>
+<p><code inline="">dev</code> 브랜치 커밋 시: <strong>Stage EC2</strong>에 배포 후, 다른 인스턴스와의 통합 테스트 진행</p>
+</li>
+<li>
+<p><code inline="">main</code> 브랜치 커밋 시: <strong>Prod EC2</strong>에 자동 배포</p>
+</li>
+<li>
+<p><strong>GPU 서버</strong>의 경우, 비용 문제로 인해 <code inline="">main</code> 브랜치에서 바로 테스트 및 배포 진행</p>
+</li>
+</ul>
 
-### 적용 방식
-
-- main branch에 commit시, prod EC2에 배포
-- dev branch에 commit시, stage EC2에 배포
-
-### 추후 배포 전략: **Big Bang → Blue-Green 전환**
-
-| 단계     | 배포 방식      | 설명 |
-|----------|----------------|------|
-| 초기     | Big Bang 배포  | 단일 Cloud Run/EC2 인스턴스에 통합 배포 |
-| 중반     | Blue-Green     | 두 인스턴스 간 트래픽 스위칭 통한 무중단 배포 |
-| 확장     | Rolling/Canary | 사용자 그룹별 점진 배포, 부하 분산 |
 
 ---
 
