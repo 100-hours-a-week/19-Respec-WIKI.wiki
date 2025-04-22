@@ -29,7 +29,8 @@
 
 ### 적용 방식
 
-- main branch에 commit시, 바로 배포되게 구현
+- main branch에 commit시, prod EC2에 배포
+- dev branch에 commit시, stage EC2에 배포
 
 ### 배포 전략: **Big Bang → Blue-Green 전환**
 
