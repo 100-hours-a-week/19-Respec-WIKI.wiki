@@ -28,7 +28,7 @@
 
 ### 적용 방식
 
-- **스테이징은 자동 배포**, 운영 환경은 승인 기반 수동 배포 (Continuous Delivery 방식)
+- main branch에 commit시, 바로 배포되게 구현
 
 ### 배포 전략: **Big Bang → Blue-Green 전환**
 
