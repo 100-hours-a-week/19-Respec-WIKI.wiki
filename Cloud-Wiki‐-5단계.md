@@ -48,11 +48,8 @@
 
 ### 아키텍처 다이어그램
 
-┌────────────┐ ┌────────────┐ ┌────────────┐ │ Master Node│◀──────▶│ Worker #1 │◀──────▶│ Worker #2 │ └─────┬──────┘ └────┬───────┘ └────┬───────┘ │ │ │ ▼ ▼ ▼ API Server backend / ai frontend / db Scheduler pod(HPA 적용) pod(고정 리플리카) Controller etcd
 
-yaml
-복사
-편집
+
 
 ### 주요 설정 명세
 
@@ -116,7 +113,5 @@ readinessProbe로 헬스 체크 완료 후 다음 파드 교체 진행
 
 이 설계는 kubeadm 기반 멀티노드 Kubernetes 클러스터를 구성하여, 너희 프로젝트의 안정성, 확장성, 운영 자동화를 달성하는 데 목적이 있다. Argo CD + Helm 연동으로 기존 Docker 배포를 고도화하고, 서비스 장애에 강한 구조로 발전시킨다.
 
-yaml
-복사
-편집
+
 
