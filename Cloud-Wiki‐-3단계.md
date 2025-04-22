@@ -282,30 +282,31 @@ BE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
 ## 📂 AI 파이프라인 구성 명세
 
 **파일 경로**
-.github/workflows/AI/ci-pipeline.yml
+.github/workflows/AI/cicd-pipeline.yml
 
 
 **YAML 구성**
 
 ```yaml
-name: SpecRanking AI (FastAPI) CI
+name: SpecRanking AI (FastAPI) CI/CD
 
 on:
   push:
-    paths:
-      - 'fastapi/**'
+    paths: ['fastapi/**']
     branches: [main, dev, hotfix, feature]
   pull_request:
-    paths:
-      - 'fastapi/**'
+    paths: ['fastapi/**']
     branches: [main, dev, hotfix, feature]
 
 env:
   DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+  GCP_PROJECT: specranking
+  GCP_REGION: asia-northeast3
+  SERVICE_NAME: specranking-ai
 
 jobs:
   fastapi-test:
-    name: FastAPI Lint & Unit Test
+    name: FastAPI Lint &amp; Unit Test
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -329,9 +330,36 @@ jobs:
       - name: Run Unit Tests
         run: pytest
 
+  deploy-cloud-run:
+    name: Deploy to GCP Cloud Run
+    runs-on: ubuntu-latest
+    needs: fastapi-test
+    if: ${{ success() &amp;&amp; github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Set up gcloud CLI
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          project_id: ${{ env.GCP_PROJECT }}
+
+      - name: Build &amp; Deploy to Cloud Run
+        run: |
+          gcloud builds submit --tag gcr.io/${{ env.GCP_PROJECT }}/${{ env.SERVICE_NAME }} ./fastapi
+          gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --image gcr.io/${{ env.GCP_PROJECT }}/${{ env.SERVICE_NAME }} \
+            --platform managed \
+            --region ${{ env.GCP_REGION }} \
+            --allow-unauthenticated
+
   discord-notify:
     name: Notify Discord - AI
-    needs: [fastapi-test]
+    needs: [deploy-cloud-run]
     runs-on: ubuntu-latest
     if: always()
     steps:
@@ -340,14 +368,21 @@ jobs:
         with:
           webhook: ${{ env.DISCORD_WEBHOOK }}
           message: |
-            🟨 **[AI (FastAPI) CI 결과]**
-            ✅ 워크플로우: `${{ github.workflow }}`
-            📦 브랜치: `${{ github.ref_name }}`
+            🟨 **[AI (FastAPI) CI/CD 결과]**
+            ✅ 브랜치: `${{ github.ref_name }}`
             📝 커밋: `${{ github.event.head_commit.message }}`
             🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+
 
 
 ```
 
 
+<hr>
+<h3>🔐 필요한 Secrets 목록</h3>
+
+Secret 이름 | 설명
+-- | --
+DISCORD_WEBHOOK | 디스코드 알림 웹훅
+GCP_SA_KEY | GCP 서비스 계정의 JSON 키 (Cloud Run 배포 권한 포함)
 
