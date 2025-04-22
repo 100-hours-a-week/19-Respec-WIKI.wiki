@@ -93,6 +93,8 @@ spec:
             port: 8080
           initialDelaySeconds: 5
           periodSeconds: 10
+
+```
 4. 추가 시나리오 예시
 노드 장애 시
 Worker #1 다운 → backend/ai 파드 소멸
