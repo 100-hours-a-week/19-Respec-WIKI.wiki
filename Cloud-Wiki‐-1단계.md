@@ -383,27 +383,71 @@ echo "✅ Big bang deployment completed successfully!"
 <p>모든 구성 요소 단일 서버에 탑재</p>
 </li>
 </ul>
-<h3>✅ 배포 절차 설명서 (체크리스트 포함)</h3>
 
-단계 | 담당자 | 작업 내용 | 사용 도구 | 예상 소요 시간
--- | -- | -- | -- | --
-1 | 클라우드 팀 | 최신 커밋 확인 | GitHub | 1분
-2 | 클라우드 팀 | 서버 접속 | SSH | 1분
-3 | 클라우드 팀 | 앱 중지 | systemctl stop app | 1분
-4 | 클라우드 팀 | 코드 업데이트 | git pull origin main | 2분
-5 | 클라우드 팀 | 의존성 설치 | npm install | 2분
-6 | 클라우드 팀 | 마이그레이션/빌드 | npm run build | 2분
-7 | 클라우드 팀 | 앱 시작 | systemctl start app | 1분
+# ✅ 수동 빅뱅 배포 체크리스트
+
+---
+
+## 📦 사전 준비
+
+- [ ] EC2 인스턴스 상태 확인 (정상 실행 중인지)
+- [ ] EC2 보안 그룹 인바운드 규칙 확인
+  - [ ] 포트 22 (SSH)
+  - [ ] 포트 80 (Nginx / React)
+  - [ ] 포트 8080 (Spring Boot)
+  - [ ] 포트 8000 (FastAPI)
+  - [ ] 포트 3306 (MySQL, 외부 접속 필요 시)
+- [ ] `.pem` 키 파일 준비 및 SSH 접속 테스트
+- [ ] `setup_and_deploy.sh` 최신 버전 준비
+- [ ] `redeploy_all.sh` 스크립트도 준비되어 있는지 확인
+
+---
+
+## 🧳 파일 업로드
+
+- [ ] `react-app/` 폴더 업로드
+- [ ] `spring-app/app.jar` 업로드
+- [ ] `fastapi-app/` 폴더 업로드
+- [ ] `setup_and_deploy.sh` 업로드
+- [ ] 모든 파일이 `/home/ec2-user/` 경로에 잘 위치해 있는지 확인
+
+---
+
+## 🖥️ EC2 내부에서 확인할 것
+
+- [ ] SSH 접속 성공 (`ssh -i your-key.pem ec2-user@<EC2-IP>`)
+- [ ] 스크립트에 실행 권한 부여 (`chmod +x setup_and_deploy.sh`)
+- [ ] 스크립트 실행 성공 (`./setup_and_deploy.sh`)
+- [ ] 에러 없이 모든 서비스 실행 완료 메시지 확인
+
+---
+
+## 🧪 배포 후 테스트
+
+- [ ] React 프론트엔드 페이지 접속 (`http://<EC2-IP>`)
+- [ ] Spring Boot API 정상 작동 여부 확인 (`http://<EC2-IP>:8080/health`, 또는 API 경로)
+- [ ] FastAPI 엔드포인트 확인 (`http://<EC2-IP>:8000/docs`)
+- [ ] MySQL 접속 가능 여부 (`mysql -u myuser -p -h localhost`)
+- [ ] 로그 확인 (`tail -f ~/spring.log`, `fastapi.log` 등)
+
+---
+
+## 🛡️ 보안 확인
+
+- [ ] EC2에 불필요한 포트가 열려 있지 않은지 재확인
+- [ ] MySQL 외부 접속 허용 여부 검토 (`bind-address = 0.0.0.0`)
+- [ ] 필요한 경우 ufw/firewalld 적용 검토
+
+---
+
+## 📌 기타
+
+- [ ] 필요 시 `redeploy_all.sh`를 사용한 코드 업데이트 가능 여부 확인
+- [ ] 초기 비밀번호 및 설정은 `.env` 파일 등으로 백업 또는 별도 관리
+
+---
 
 
-<ul>
-<li>
-<p><strong>총 소요 시간:</strong> 약 10분</p>
-</li>
-<li>
-<p><strong>다운타임:</strong> 약 5~7분 예상</p>
-</li>
-</ul>
 <h3>✅ 도입 배경 및 한계 분석</h3>
 <ul>
 <li>
