@@ -6,10 +6,10 @@
 
 🤖 AI
 
-- [AI API](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-API)
-- [AI Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
-- [AI LLM model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-LLM-model-comparison)
-- [AI OCR model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
+- [1단계 API](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-API)
+- [2단계 LLM model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-LLM-model-comparison)
+- [2단계 OCR model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
+- [3단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
 
 💻 백엔드
 
