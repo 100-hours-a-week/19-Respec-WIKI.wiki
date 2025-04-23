@@ -10,6 +10,11 @@
 - [2단계 LLM model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-LLM-model-comparison)
 - [2단계 OCR model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
 - [3단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
+- [4단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI- LangChain Multi-Step AI Review)
+- [5단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI- RAG(Retrieval-Augmented Generation)Design)
+- [6단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI- MCP(Model Context Protocol)Utilization Design)
+- [7단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI- Service Infrastructure Scalability and Monitoring Design)
+- [8단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI- Final Integration Design and Retrospective)
 
 💻 백엔드
 
