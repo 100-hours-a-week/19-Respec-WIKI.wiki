@@ -3,8 +3,34 @@
 ## 아키텍처
 ![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture.png)
 
-### 윗부분
-![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture_top.png)
+### 아랫부분
+![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture_right.png)
 
 ### 아랫부분
-![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture_bottom.png)
+![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture_left.png)
+
+## 모듈화된 아키텍처 설명
+
+1. 계층별 서브그룹 구성
+- 클라이언트 레이어: 사용자와의 상호작용 담당
+- API 게이트웨이 레이어: 모든 요청의 진입점, 인증 및 라우팅
+- 핵심 서비스 레이어: 비즈니스 로직 처리 및 데이터 관리
+- AI 모듈 레이어: 모델 기반 처리를 담당하는 핵심 모듈화 영역
+- 데이터 저장 레이어: 영구 및 임시 데이터 저장소
+- 메시지 브로커 레이어: 비동기 이벤트 처리 시스템
+- 모니터링 레이어: 시스템 상태 및 성능 관찰
+
+2. AI 모듈 레이어의 세부 모듈
+- OCR 모듈: PDF 포트폴리오를 텍스트로 변환
+- 전처리 모듈: 텍스트 정규화 및 구조화
+- 평가 모듈: 전체 평가 조정 및 세부 평가 서비스 관리
+- 모델 관리 모듈: 모델 배포, 버전 관리, 피처 저장소 관리
+
+3. 세부 평가 서비스
+각 평가 영역별로 독립된 서비스를 구성하여 담당 영역에 집중:
+- 학업 평가: 학력, 학점 등 학업 성취 분석
+- 경력 평가: 직무 경험, 업무 역할 분석
+- 자격증 평가: 자격증의 관련성 및 가치 분석
+- 어학능력 평가: 언어 시험 점수 및 등급 분석
+- 활동 평가: 대외활동, 수상 경력 분석
+- 포트폴리오 평가: 제출된 포트폴리오 내용 분석
