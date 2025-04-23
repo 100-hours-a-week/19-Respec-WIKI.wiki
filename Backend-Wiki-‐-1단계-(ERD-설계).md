@@ -330,3 +330,7 @@ isread 반영을 하지 않은 이유
 이 데이터베이스 설계는 개발자 커뮤니티 플랫폼의 기본 요구사항을 충족하면서도, 향후 서비스 확장과 기능 추가에 유연하게 대응할 수 있도록 구성되었습니다.
 
 ![v1](https://github.com/user-attachments/assets/a899d543-db95-4132-a6f0-acf67d861d51)
+
+### v2
+
+![image](https://github.com/user-attachments/assets/7819bd6c-96fa-43cd-b425-a0ee44afbff4)
