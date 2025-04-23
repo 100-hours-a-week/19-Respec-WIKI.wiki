@@ -1,12 +1,12 @@
 # AI 아키텍처 설계하기
 
-## 아키텍처
+## 전체 아키텍처
 ![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture.png)
 
-### 아랫부분
+### 클라이언트, API 게이트웨이, 핵심서비스 아키텍처
 ![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture_right.png)
 
-### 아랫부분
+### AI 아키텍처
 ![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/AI_Architecture_left.png)
 
 ## 모듈화된 아키텍처 설명
