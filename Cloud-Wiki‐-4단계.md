@@ -43,7 +43,7 @@ Docker를 도입한 핵심 목적은 **환경 일관성 확보**와 **CI/CD 자�
 
 ### 배포 아키텍쳐 
 
-![arch](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/SpecRanking_step4.png)
+![arch](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/SpecRanking_step4.png){width: 50%}
 
 ### 🐳 Docker compose 배포 스크립트
 
