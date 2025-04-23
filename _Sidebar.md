@@ -11,7 +11,7 @@
 - [2단계 OCR model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
 - [3단계 Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
 - [4단계 LangChain Multi-Step AI Review](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/)
-- [5단계 RAG Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/)
+- [5단계 RAG Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/LangChain-Multi%E2%80%90Step-AI-Review)
 - [6단계 MCP Utilization Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/)
 - [7단계 Service Infrastructure Scalability and Monitoring Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/)
 - [8단계 Final Integration Design and Retrospective](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/)
