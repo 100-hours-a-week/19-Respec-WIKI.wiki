@@ -20,8 +20,7 @@
 <p>각 AZ마다 EC2 기반 EKS NodeGroup 또는 Fargate로 워커 노드 구성</p>
 </li>
 
-<img width="768" alt="스크린샷 2025-04-24 오전 10 10 36" src="https://github.com/user-attachments/assets/034e5c89-b682-4fb9-85a2-4ed02b643c0a" />
-<li>
+<img width="768" alt="스크린샷 2025-04-24 오전 10 10 36" src="https://github.com/user-attachments/assets/a1d2c577-1af2-4298-a33a-19086f5b157b" /><li>
 <p>주요 컴포넌트:</p>
 <ul>
 <li>
