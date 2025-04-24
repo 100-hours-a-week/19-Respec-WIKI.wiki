@@ -121,7 +121,11 @@ jobs:
 ✅ 배포 체크리스트
 
 항목	완료 여부
+
 Terraform으로 ECR/EC2 인프라 구성	☐
+
 GitHub Actions로 Docker 빌드/푸시	☐
+
 EC2에서 docker-compose로 이미지 실행	☐
+
 HTTPS, 도메인, 로깅 등 설정 완료	☐
