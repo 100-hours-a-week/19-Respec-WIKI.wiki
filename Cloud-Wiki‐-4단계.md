@@ -1,82 +1,124 @@
-# 🐳 Docker 컨테이너화 배포
+# 🐳 Docker 컨테이너화 배포 전략 (Terraform + AWS ECR)
+
 ---
-### ✅ 도입 배경
 
-기존 수작업 배포 방식에서는 다음과 같은 문제가 반복적으로 발생
+## ✅ 도입 배경
 
-- **개발 환경과 운영 환경 불일치**
-  - "내 로컬에서는 되는데 서버에서는 안 돼요" 문제 빈번
-- **배포 자동화 미비**
-  - 매 배포마다 빌드 → 전송 → 실행 과정을 수동으로 수행
+기존의 수작업 배포 방식에서는 다음과 같은 문제들이 발생했습니다:
+
+- **환경 불일치**  
+  - "내 로컬에서는 되는데 서버에서는 안 돼요" 문제가 자주 발생
+- **수동 빌드/배포 반복**
+  - 빌드 → 전송 → 실행 과정을 사람이 직접 수행해야 함
 - **의존성 충돌**
-  - 동일 서버 내 여러 서비스 간 라이브러리 충돌 가능성
+  - 서버 내 여러 프로젝트 간 종속성 충돌 우려
 
 ---
 
-### ✅ Docker 도입 목적
+## ✅ Docker 도입 목적
 
-Docker를 도입한 핵심 목적은 **환경 일관성 확보**와 **CI/CD 자동화 기반 배포 효율화
+Docker는 다음과 같은 목표를 위해 도입되었습니다:
 
-| 목적 | 설명 |
-|------|------|
-| 환경 일관성 | 컨테이너 내부 환경을 코드로 정의하여, 어디서든 동일한 실행 환경 제공 |
-| 배포 자동화 연계 | GitHub Actions와 연동하여 빌드 → 이미지화 → 배포를 자동화 |
-| 빠른 확장성 | 컨테이너 수평 복제만으로 서비스 확장이 용이 |
-| 테스트 효율화 | 테스트 환경도 Docker 기반으로 빠르게 구성 가능 |
-
----
-
-### ✅ 서비스 맥락에서의 필요성
-
-스펙랭킹 서비스는 **웹 서버(AWS)**와 **AI 서버(GCP GPU)**로 분리되어 있으며, 각 컴포넌트는 서로 다른 기술 스택(Spring Boot, React, Python 등)을 사용 
-따라서 Docker는 다음과 같은 문제 해결에 뛰어난 성능을 보임
-
-- 다양한 언어/런타임 환경을 가진 구성요소를 독립 실행 가능하게 분리
-- AI 추론 서버의 복잡한 의존성(Python 라이브러리 등)을 하나의 이미지로 관리
-- AWS, GCP 등 서로 다른 클라우드 환경에서도 동일한 이미지로 재사용 가능
+| 목적             | 설명 |
+|------------------|------|
+| **환경 일관성**   | Dockerfile로 환경을 코드화 → 어디서나 동일 실행 |
+| **배포 자동화**   | GitHub Actions + Terraform으로 CI/CD 구성 |
+| **확장성**       | 수평 스케일링이 쉬움 (컨테이너 복제만으로 가능) |
+| **이식성**       | AWS/GCP/Local 환경 간 동일 이미지 재사용 가능 |
 
 ---
 
-### ✅ 도입 효과 (정량적 지표)
+## ✅ 서비스 맥락에서의 필요성
 
-***차후 구현 예정***
+> 스펙랭킹 서비스는 웹(Spring Boot/React)과 AI(FastAPI/GPU) 서버로 분리되어 있고, 기술 스택과 클라우드 환경도 다름
+
+- 이질적인 환경들을 Docker로 통일 → 독립 컨테이너 운영
+- Python 기반 AI 서버의 라이브러리 복잡도 → Docker로 해결
+- AWS와 GCP에서 동일 이미지로 실행 가능 → 이식성 확보
 
 ---
 
-### 🖼️ 배포 아키텍쳐 
+## 🧱 Terraform 기반 배포 구조
 
-![arch](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/SpecRanking_step4.png)
-
---- 
-
-### 도커를 이용한 배포 전략
-
-EC2에 도커 이미지 생성 후 배포 
----
-### 🐳 Docker compose 설치 
+```text
+Terraform으로 ECR, EC2, VPC 구성
+        ↓
+GitHub Actions → Docker 이미지 빌드 및 푸시
+        ↓
+EC2에서 docker-compose로 이미지 실행
+```
+📦 Terraform 코드 예시: ECR
+```
+resource "aws_ecr_repository" "spec_ranking" {
+  name = "spec-ranking"
+}
+```
+🧰 EC2 인스턴스: Docker 설치 명령어
 
 ```
-
 # 1. EC2 접속
-ssh -i your-key.pem ec2-user@your-ec2-public-ip
+ssh -i your-key.pem ec2-user@your-ec2-ip
 
-# 2. 시스템 업데이트
+# 2. 시스템 업데이트 및 Docker 설치
 sudo yum update -y
-
-# 3. Docker 설치
 sudo yum install docker -y
 sudo service docker start
 sudo usermod -aG docker ec2-user
 
-# 4. Docker Compose 설치
+# 3. Docker Compose 설치
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
 
-# 5. 버전 확인
+# 4. 버전 확인
 docker -v
 docker-compose -v
+위 설치 스크립트는 Terraform EC2 인스턴스 user_data로 자동 실행 가능
+```
+🔁 GitHub Actions 예시: Terraform + Docker ECR 연동
+
+```
+name: Docker to ECR with Terraform
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v2
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ap-northeast-2
+
+    - name: Terraform Init & Apply
+      run: |
+        terraform init
+        terraform apply -auto-approve
+
+    - name: Login to Amazon ECR
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Build & Push Docker image
+      run: |
+        docker build -t ${{ secrets.ECR_REGISTRY }}/spec-ranking:${{ github.sha }} .
+        docker push ${{ secrets.ECR_REGISTRY }}/spec-ranking:${{ github.sha }}
 
 ```
 
+![arch]()
 
 
+✅ 배포 체크리스트
+
+항목	완료 여부
+Terraform으로 ECR/EC2 인프라 구성	☐
+GitHub Actions로 Docker 빌드/푸시	☐
+EC2에서 docker-compose로 이미지 실행	☐
+HTTPS, 도메인, 로깅 등 설정 완료	☐
