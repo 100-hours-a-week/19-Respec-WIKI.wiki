@@ -36,10 +36,10 @@
 
 🔄 애자일 프로세스
 
-- [Product‐Backlog](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Product-Backlog)
-- [Release‐Planning](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Release-Planning)
-- [Sprint‐Planning](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Sprint-Planning)
-- [Sprint‐Backlog](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Sprint-Backlog)
+- [Product‐Backlog](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Product%E2%80%90Backlog)
+- [Release‐Planning](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Release%E2%80%90Planning)
+- [Sprint‐Planning](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Sprint%E2%80%90Planning)
+- [Sprint‐Backlog](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Sprint%E2%80%90Backlog)
 - [Review](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Review)
 - [Retrospective](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Retrospective)
 - [프로젝트 스토리텔링 및 정리](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%85%94%EB%A7%81--%EB%B0%8F-%EC%A0%95%EB%A6%AC)
