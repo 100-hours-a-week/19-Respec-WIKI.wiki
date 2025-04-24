@@ -81,7 +81,7 @@ docker-compose -v
 🔁 GitHub Actions 예시: Terraform + Docker ECR 연동
 
 ```
-name: Docker to ECR with Terraform
+name: Specranking-docker-Terraform
 
 on:
   push:
