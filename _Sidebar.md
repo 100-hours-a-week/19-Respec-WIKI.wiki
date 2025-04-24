@@ -29,7 +29,6 @@
 - [Cloud Wiki‐ 4단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-4단계)
 - [Cloud Wiki‐ 5단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-5단계)
 - [Cloud Wiki‐ 6단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-6단계)
-- [Cloud Wiki‐ 7단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-7단계)
 
 🎨 프론트엔드
 
