@@ -1,4 +1,4 @@
-# 🐳 Docker 컨테이너화 배포 전략 (Terraform + AWS ECR)
+# 🐳 Docker 컨테이너화 배포 전략
 
 ---
 
