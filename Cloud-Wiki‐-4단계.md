@@ -45,9 +45,9 @@ Docker는 다음과 같은 목표를 위해 도입되었습니다:
 ## 🧱 Terraform 기반 배포 구조
 
 ```text
-Terraform으로 ECR, EC2, VPC 구성
+Terraform으로 아키텍쳐(ECR, EC2, VPC, ALB 등) 구성
         ↓
-GitHub Actions → Docker 이미지 빌드 및 푸시
+GitHub Actions CI/CD → Docker 이미지 빌드 및 푸시
         ↓
 EC2에서 docker-compose로 이미지 실행
 ```
