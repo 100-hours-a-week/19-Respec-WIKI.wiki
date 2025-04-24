@@ -53,7 +53,7 @@ Docker를 도입한 핵심 목적은 **환경 일관성 확보**와 **CI/CD 자�
 
 EC2에 도커 이미지 생성 후 배포 
 ---
-### 🐳 Docker compose 배포 스크립트
+### 🐳 Docker compose 설치 
 
 ```
 
