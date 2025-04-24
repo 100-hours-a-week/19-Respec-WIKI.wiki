@@ -38,6 +38,10 @@ Docker는 다음과 같은 목표를 위해 도입되었습니다:
 
 ---
 
+## 🖼️ 배포 아키텍쳐
+
+![arch](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/SpecRanking_step4.png)
+
 ## 🧱 Terraform 기반 배포 구조
 
 ```text
@@ -112,7 +116,6 @@ jobs:
 
 ```
 
-![arch]()
 
 
 ✅ 배포 체크리스트
