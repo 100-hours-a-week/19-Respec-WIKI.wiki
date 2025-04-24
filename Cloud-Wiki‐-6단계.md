@@ -139,10 +139,4 @@ spec:
 <li>
 <p>Prometheus + Grafana, CloudWatch Container Insights 사용</p>
 </li>
-<li>
-<p>Fluentd/FluentBit 통해 로그 수집 및 CloudWatch 전송</p>
-</li>
 </ul>
-
-<h3>🔚 결론</h3>
-<p>EKS는 랭킹닷컴 서비스처럼 다양한 구성 요소(Spring, React, AI, DB)를 <strong>통합 운영</strong>하면서도 AWS 기반의 <strong>고가용성 인프라</strong>를 유지할 수 있는 강력한 선택지입니다. Kubernetes의 자동화, AWS의 관리형 서비스, GitOps 등의 도구들을 조합하여 <strong>대규모 확장성</strong>과 <strong>운영 효율성</strong>을 모두 확보할 수 있습니다.</p></body></html>
