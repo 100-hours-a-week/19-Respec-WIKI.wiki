@@ -79,6 +79,19 @@
 **플래닝 포인트: 154**
 
 
+### 스프린트 플래닝 포커 카드 - 클라우드 - 전체
+스프린트 | 단계 | 업무명 | 플래닝 포인트 | 담당자 | 이유
+-- | -- | -- | -- | -- | --
+3 | 1단계 (FTP 수동배포) | GCP 환경 FTP 수동배포 구축 및 초기 배포 테스트 | 5 | Elton, Kevin, Tony | 실서버 최초 배포를 위한 수동 환경 구축, 안정성 확보
+4 | 2/3단계 (CI/CD) | GitHub Actions 기반 CI/CD 파이프라인 구축 (Build + Deploy) | 8 | Elton, Kevin, Tony | 코드 Push → 자동 Build/Deploy, 운영 자동화 첫걸음
+5 | 4단계 (Docker) | Dockerfile 작성 및 Cloud Run 컨테이너화 배포 | 6 | Elton, Kevin, Tony | 서비스 이식성, 버전관리, 배포 속도 개선
+6 | 4단계 유지보수 | Docker 이미지 최적화 및 kubeadm 준비 | 4 | Elton, Kevin, Tony | 빌드 용량/속도 개선 및 K8s 환경 전환 준비
+7 | 5단계 (kubeadm) | kubeadm 기반 Kubernetes 클러스터 구축 및 서비스 이관 | 8 | Elton, Kevin, Tony | 자가 운영 클러스터 환경, Pod/Service 구성
+8 | 6단계 설계 및 유지보수 |  AWS EKS 전환 설계, kubeadm 클러스터 튜닝 및 HPA/모니터링 세팅 | 5 | Elton, Kevin, Tony |  Managed K8s 전환 설계 및 비용/구성, 부하분산(HPA), 로그 수집, 운영 모니터링 강화
+9 | 6단계 마무리 및 발표준비 |최종 인프라 정리 및 발표 준비 | 6 | Elton, Kevin, Tony | 정리 발표
+
+
+
 ### ✅ 스프린트 플래닝 포커 카드 - 클라우드 **Elton**
 
 | 스프린트 | 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
