@@ -1,6 +1,66 @@
-# Backend Wiki - 1단계 (ERD 설계)
+<html><head></head><body><h1>Backend Wiki - ERD 설계</h1>
+<p>링크: <a href="https://www.erdcloud.com/d/4xxcrLbDnLu4ZyEoJ">ERD Cloud</a></p>
+<h2>개요</h2>
+<p>이 문서는 개발자 커뮤니티 플랫폼의 데이터베이스 설계에 대한 설명입니다. ERD를 통해 각 테이블의 관계와 구조를 정의하고, 테이블별 상세 정의 및 설계 근거를 제공합니다.</p>
+<h2>ERD 다이어그램 설계 근거</h2>
+<h3>1. 기본 설계 원칙</h3>
+<ol>
+<li>id 식별자의 경우, BIGINT UNSIGNED로 통일하였습니다.</li>
+</ol>
+<p>-&gt; 음수가 나올 수 없기 때문, INT로 선언시 31억을 넘어가면 컬럼 속성을 바꾸어 주어야하기 때문입니다.</p>
+<p>-&gt; 사유: 31억이 넘어간 타 회사의 사례가 있습니다. (출처 : 김영한 CTO)</p>
+<ol start="2">
+<li>
+<p>생성일, 수정일
+-&gt; DEFAULT 값을 넣어주었습니다.
+어플리케이션 단에서 자동으로 넣어 줄 수 있지만 데이터베이스 계층에서도 반영하였습니다.</p>
+</li>
+<li>
+<p>삭제일
+-&gt; 예외적으로 소프트 딜리트의 경우 null을 허용하였습니다.</p>
+</li>
+</ol>
+<h2>테이블 정의서</h2>
+<h3>1. user 테이블</h3>
+<p><strong>설명</strong>: 사용자 정보를 저장하는 기본 테이블입니다.</p>
 
-링크: [ERD Cloud](https://www.erdcloud.com/d/4xxcrLbDnLu4ZyEoJ)
+컬럼명 | 데이터 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | BIGINT UNSIGNED | PK, NOT NULL | 사용자 고유 식별자
+kakao_id | VARCHAR(255) | NULL | 카카오 로그인 연동 ID
+user_profile_url | TEXT | NOT NULL | 프로필 이미지 URL
+nickname | VARCHAR(50) | NOT NULL, UNIQUE | 사용자 닉네임
+role | VARCHAR(50) | NOT NULL, ROLE_USER | 사용자 권한
+create_at | DATETIME | NOT NULL, CURRENT_TIMESTAMP | 계정 생성 시간
+update_at | DATETIME | NOT NULL, CURRENT_TIMESTAMP | 계정 정보 수정 시간
+delete_at | DATETIME | NULL | 계정 삭제 시간
+
+
+<p><strong>설계 근거</strong>:
+자격증을 여러개 입력할 수 있으므로 일대다관계입니다.</p>
+<p>활동명 최대 20자, 역할 최대 15자, 수상내역 최대 20자 입력 가능합니다.</p>
+<p>확장성을 위해 VARCHAR(50)으로 설정하였습니다.</p>
+<p>수상내역은 선택이라 null을 허용하였습니다.</p>
+<h2>설계 근거 및 향후 확장성</h2>
+<ol>
+<li>
+<p>유저가 제출한 스펙 별로 점수를 확인할 수 있도록 확장할 계획입니다. 따라서 일대다 관계로 매핑하였습니다.</p>
+</li>
+<li>
+<p><strong>VARCHAR 사용</strong></p>
+<ul>
+<li>서비스내에서 부여되는 최대 글자 제한 보다 많이 허용하였습니다.</li>
+<li>VARCHAR(255)를 많이 사용한 이유: VARCHAR(255)까지는 mysql에서 메모리를 1바이트 사용합니다.</li>
+</ul>
+</li>
+</ol>
+<h3>소프트 삭제(Soft Delete) 패턴 적용</h3>
+<p>대부분의 테이블에 <code>delete_at</code> 필드를 추가하여 소프트 삭제 방식을 적용했습니다. 이는 데이터 복구 가능성을 유지하고, 삭제된 데이터와 관련된 분석이나 감사가 필요할 때 유용합니다.</p>
+<h3>타임스탬프 필드 표준화</h3>
+<p>모든 주요 테이블에 <code>create_at</code>, <code>update_at</code> 필드를 일관되게 적용했습니다. 이를 통해 데이터 변경 이력을 추적하고, 최신성을 판단할 수 있습니다.</p>
+<h3>유연한 알림 시스템</h3>
+<p><code>notification</code> 테이블은 다양한 이벤트 유형(채팅, 댓글 등)에 대한 알림을 통합적으로 관리할 수 있도록 설계되었습니다.</p>
+<p>이 데이터베이스 설계는 개발자 커뮤니티 플랫폼의 기본 요구사항을 충족하면서도, 향후 서비스 확장과 기능 추가에 유연하게 대응할 수 있도록 구성되었습니다.</p>
 
 ## 개요
 이 문서는 개발자 커뮤니티 플랫폼의 데이터베이스 설계에 대한 설명입니다. ERD를 통해 각 테이블의 관계와 구조를 정의하고, 테이블별 상세 정의 및 설계 근거를 제공합니다.
@@ -329,11 +389,58 @@ isread 반영을 하지 않은 이유
 
 이 데이터베이스 설계는 개발자 커뮤니티 플랫폼의 기본 요구사항을 충족하면서도, 향후 서비스 확장과 기능 추가에 유연하게 대응할 수 있도록 구성되었습니다.
 
-![v1](https://github.com/user-attachments/assets/a899d543-db95-4132-a6f0-acf67d861d51)
+
+### 채팅방 삭제에 대한 고찰
+
+유저A, 유저B가 있을 경우, 유저 A가 채팅방을 삭제한다.
+
+채팅방 자체가 삭제되는 것이 아닌 유저 A 인터페이스에서만 보여주지 않는다.
+
+![image](https://github.com/user-attachments/assets/ee7c52da-c41b-4d26-a10d-1e731baa51e7)
+
+
+수정 전 채팅방 erd다. 어떤 유저가 삭제를 했는지 알수가 없다.
+
+채팅방 자체를 삭제하는 방법 밖에 존재하지 않아 위의 요구사항을 만족할 수 없다.
+
+해결 방안으로는 두가지를 떠올렸다.
+
+1. 채팅참여 관련 테이블 추가
+2. 유저 마다 삭제 관련 필드 추가
+
+채팅 참여 관련 테이블을 추가하게 된다면 다대다 매핑을 추가하게 되는 것과 마찬가지다.
+
+테이블 관계가 복잡해 지는 문제를 낳는다.
+
+물론 채팅방에 여러 유저가 들어간다면 이렇게 해결을 해야하지만 우리의 서비스는 1:1 채팅만 지원한다.
+
+또한 다대다 채팅방의 경우 서비스 특성상 확장 가능성이 존재하지 않는다.
+
+스펙이 궁금하면 그 사람에게 쪽지를 보내는 서비스이기 때문이다.
+
+따라서 유저 마다 삭제 관련 필드를 추가하는 방법을 선택했다.
+
+1:1 채팅이기 때문에 삭제 관련 필드 하나만 추가하면 되기 때문이다.
+
+![image](https://github.com/user-attachments/assets/de37bb6c-bfad-45c0-aed3-c8f6e12a0604)
+
+
+<정리>
+
+단점: NULL 값 허용하는 필드가 하나 추가, 삭제일 관련 필드가 2개
+
+→ 일대일 채팅만 지원하므로 많은 필드가 생성되지 않음
+
+장점: 테이블을 추가하지 않으므로 erd가 단순해짐 조인도 발생하지 않음.
+
+일대일 채팅 외 서비스 확장 가능성이 없으므로 삭제 관련 필드로 해결
+
+## ERD 다이어그램
+
+![ERD v3](https://github.com/user-attachments/assets/c1b37ce5-9605-4bda-b3db-91588c4cfbee)
 
 ### v2
+![v2](https://github.com/user-attachments/assets/7819bd6c-96fa-43cd-b425-a0ee44afbff4)
 
-![image](https://github.com/user-attachments/assets/7819bd6c-96fa-43cd-b425-a0ee44afbff4)
-
-### v3
-<img width="1517" alt="image" src="https://github.com/user-attachments/assets/c1b37ce5-9605-4bda-b3db-91588c4cfbee" />
+### v1
+![v1](https://github.com/user-attachments/assets/a899d543-db95-4132-a6f0-acf67d861d51)
