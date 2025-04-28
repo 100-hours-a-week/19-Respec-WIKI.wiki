@@ -14,7 +14,7 @@
 - [5단계 RAG Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/RAG-Design)
 - [6단계 MCP Utilization Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/MCP-Utilization-Design)
 - [7단계 Service Infrastructure Scalability and Monitoring Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Service-Infrastructure-Scalability-and-Monitoring-Design)
-- [8단계 Final Integration Design and Retrospective](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/)
+- [8단계 Final Integration Design and Retrospective](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki//AI-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
 
 💻 백엔드
 
