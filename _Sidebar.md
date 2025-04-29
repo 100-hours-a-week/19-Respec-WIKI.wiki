@@ -25,13 +25,13 @@
 
 ☁️ 클라우드
 
-- [Cloud Wiki‐ 1단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-1단계)
-- [Cloud Wiki‐ 2단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-2단계)
-- [Cloud Wiki‐ 3단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-3단계)
-- [Cloud Wiki‐ 4단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-4단계)
-- [Cloud Wiki‐ 5단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-5단계)
-- [Cloud Wiki‐ 6단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-6단계)
-- [Cloud Wiki‐ IAM 정책](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-IAM-%EC%A0%95%EC%B1%85-%EC%84%A4%EC%A0%95)
+- [Cloud Wiki ‐ 1단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-1단계)
+- [Cloud Wiki ‐ 2단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-2단계)
+- [Cloud Wiki ‐ 3단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-3단계)
+- [Cloud Wiki ‐ 4단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-4단계)
+- [Cloud Wiki ‐ 5단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-5단계)
+- [Cloud Wiki ‐ 6단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-6단계)
+- [Cloud Wiki ‐ IAM 정책](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-IAM-%EC%A0%95%EC%B1%85-%EC%84%A4%EC%A0%95)
 
 🎨 프론트엔드
 
