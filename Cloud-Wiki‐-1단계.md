@@ -470,7 +470,7 @@ echo "✅ Big bang deployment completed successfully!"
 <h2> 제출 항목</h2>
 <h3>✅ 수작업 배포 아키텍처 다이어그램</h3>
 
-![빅뱅배포 drawio](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/SpecRanking_step_1.png)
+![빅뱅배포 drawio](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/SpecRanking_step1.png)
 
 
 </code></pre>
