@@ -21,7 +21,7 @@ AI 서버(GCP)
 ----|----|-------------
 메트릭 수집 | Prometheus | 시계열 데이터 수집 및 저장
 시각화  | Grafana | 모니터링 대시보드 구성
-로그 수집  | | | |
+로그 수집  | CloudWatch Container Insights |  컨테이너 환경의 로그 데이터를 수집
 알림  | Discord | 레밸별 채널 구성하여 알람
 
 ## 모니터링 대상 
