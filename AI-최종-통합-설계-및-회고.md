@@ -52,6 +52,7 @@
 * 웹 서버:AWS에 Java Spring 백엔드 서비스 배포
 * AI 서버: GCP에 FastAPI 기반 AI 모델 서비스 배포
 * 로드밸러싱: 각 클라우드에서 트래픽 분산 처리
+
 5.2 모니터링
 * 메트릭 수집: Prometheus
 * 시각화:Grafana 대시 보드
