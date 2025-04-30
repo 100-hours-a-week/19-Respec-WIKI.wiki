@@ -33,6 +33,7 @@
 - [Cloud Wiki ‐ 6단계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-6단계)
 - [Cloud Wiki ‐ IAM 정책](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-IAM-%EC%A0%95%EC%B1%85)
 - [Cloud Wiki - 요금 정책](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EC%9A%94%EA%B8%88-%EC%A0%84%EB%9E%B5-%EC%A0%95%EB%A6%AC)
+- [Cloud Wiki - 부하테스트 시나리오](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud--Wiki%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
 
 🎨 프론트엔드
 
