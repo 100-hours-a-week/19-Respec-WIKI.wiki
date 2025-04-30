@@ -1,6 +1,7 @@
 # 서비스 인프라 확장성과 모니터링 설계
 
 ## 확장성 계획
+![이미지](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/scalability_diagram.png)
 AI 서버(GCP)
 - 최소 인스턴스 1개, 최대 4개로 설정
 - CPU 사용률 60% 이상일 때 자동 확장
