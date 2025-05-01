@@ -113,5 +113,165 @@ readinessProbe로 헬스 체크 완료 후 다음 파드 교체 진행
 
 이 설계는 kubeadm 기반 멀티노드 Kubernetes 클러스터를 구성하여, 너희 프로젝트의 안정성, 확장성, 운영 자동화를 달성하는 데 목적이 있다. Argo CD + Helm 연동으로 기존 Docker 배포를 고도화하고, 서비스 장애에 강한 구조로 발전시킨다.
 
+# kubeadm 설치 및 워커노드 설정
 
+## 📌 마스터 노드 인스턴스 사양 (GCP 기준)
 
+| 항목 | 설정값 |
+| --- | --- |
+| 머신 유형 | e2-medium (2 vCPU, 4 GB RAM) |
+| 디스크 | 30 GB (표준 영구 디스크) |
+| 부팅 이미지 | **Ubuntu 22.04 LTS** (권장) |
+| 외부 IP | 고정 IP 할당 권장 |
+| 방화벽 설정 | 포트 22, 6443, 10250 열기 |
+
+❗ **Ubuntu 24.04 LTS**는 아직 kubeadm 저장소 호환 문제가 있으므로 **22.04 LTS** 사용 권장
+
+🚀 마스터 노드 초기화 스크립트 (부팅 후 실행)
+
+```hcl
+#!/bin/bash
+
+set -e
+
+echo "[1/9] 스왑 비활성화 중..."
+sudo swapoff -a
+sudo sed -i '/ swap / s/^/#/' /etc/fstab
+
+echo "[2/9] 커널 모듈 설정..."
+cat <<EOF | sudo tee /etc/modules-load.d/containerd.conf
+overlay
+br_netfilter
+EOF
+
+sudo modprobe overlay
+sudo modprobe br_netfilter
+
+echo "[3/9] sysctl 파라미터 설정..."
+cat <<EOF | sudo tee /etc/sysctl.d/99-kubernetes-cri.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+
+sudo sysctl --system
+
+echo "[4/9] containerd 설치 중..."
+sudo apt-get update
+sudo apt-get install -y containerd
+
+echo "[5/9] containerd 설정 및 systemd cgroup 적용..."
+sudo mkdir -p /etc/containerd
+sudo containerd config default | sudo tee /etc/containerd/config.toml
+sudo sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
+sudo systemctl restart containerd
+sudo systemctl enable containerd
+
+echo "[6/9] 기존 Kubernetes 저장소 제거..."
+sudo rm -f /etc/apt/sources.list.d/kubernetes.list
+
+echo "[7/9] 새로운 Kubernetes GPG 키 및 저장소 등록..."
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+  https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" | \
+  sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+echo "[8/9] Kubernetes 구성 요소 설치 중..."
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+echo "[9/9] 설치 완료 ✅"
+kubeadm version
+kubectl version --client
+
+```
+
+```hcl
+kubeadm token create --print-join-command
+```
+
+출력예시
+
+```hcl
+kubeadm join 10.128.0.7:6443 --token 8dk19t.3p0jh980uonurmv2 \
+        --discovery-token-ca-cert-hash sha256:e6ca16f03a705f9d237a863d808e8bca8498c0f3601814a05aae945c24671208 
+```
+
+토큰 재생성
+
+```hcl
+# 토큰 재생성
+kubeadm token create --print-join-command
+
+```
+
+CA 인증서 해시가 필요한 경우 (수동 구성 시):
+
+```hcl
+openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | \
+    openssl rsa -pubin -outform der 2>/dev/null | \
+    sha256sum | awk '{print $1}'
+
+```
+
+## 워커노드
+
+```hcl
+#!/bin/bash
+
+# 1. Swap 비활성화
+sudo swapoff -a
+sudo sed -i '/ swap / s/^/#/' /etc/fstab
+
+# 2. 네트워크 관련 커널 파라미터 설정
+cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+
+sudo modprobe overlay
+sudo modprobe br_netfilter
+
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+
+sudo sysctl --system
+
+# 3. Containerd 설치 및 설정
+sudo apt-get update && sudo apt-get install -y containerd
+sudo mkdir -p /etc/containerd
+containerd config default | sudo tee /etc/containerd/config.toml >/dev/null
+sudo systemctl restart containerd
+sudo systemctl enable containerd
+
+# 4. Kubernetes 설치
+sudo apt-get update && sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+
+sudo curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/kubernetes-apt-keyring.gpg
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+# 5. 시스템 재시작 (선택)
+# sudo reboot
+
+# 6. → 아래 명령어는 마스터 노드에서 복사한 join 명령어로 대체해야 합니다
+# 예시:
+# sudo kubeadm join 10.128.0.2:6443 --token abcdef.0123456789abcdef \
+#   --discovery-token-ca-cert-hash sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+워커노드 등록 확인 (마스터 노드에서 실행 )
+
+```hcl
+kubectl get nodes
+```
