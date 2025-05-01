@@ -275,3 +275,167 @@ sudo apt-mark hold kubelet kubeadm kubectl
 ```hcl
 kubectl get nodes
 ```
+
+
+
+# 📊 Kubernetes Horizontal Pod Autoscaler(HPA)
+
+---
+
+
+- **목표**: Kubernetes에서 HPA를 활용하여 `nginx` Deployment가 CPU 부하에 따라 자동으로 스케일되도록 구성
+- **환경**:
+  - 클러스터: GCP Compute Engine + kubeadm
+  - CNI: Calico
+  - 메트릭 수집: metrics-server
+  - 대상 리소스: `nginx-deploy` (CPU 요청 명시)
+
+---
+
+## 🔧 구성 및 설정
+
+### ✅ 1. metrics-server 설치 및 패치
+
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+```
+
+#### 📌 커스터마이징 패치:
+
+```bash
+kubectl patch deployment metrics-server -n kube-system --type='json' -p='[
+  {
+    "op": "add",
+    "path": "/spec/template/spec/hostNetwork",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/spec/template/spec/containers/0/args",
+    "value": [
+      "--cert-dir=/tmp",
+      "--secure-port=4443",
+      "--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname",
+      "--kubelet-use-node-status-port",
+      "--metric-resolution=15s",
+      "--kubelet-insecure-tls"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/spec/template/spec/containers/0/ports/0/containerPort",
+    "value": 4443
+  }
+]'
+```
+
+---
+
+### ✅ 2. nginx Deployment에 CPU 리소스 요청 추가
+
+```yaml
+resources:
+  requests:
+    cpu: 100m
+  limits:
+    cpu: 200m
+```
+
+📌 적용 방법:
+
+```bash
+kubectl edit deployment nginx-deploy
+```
+
+→ 해당 컨테이너의 `resources:` 블럭에 위 YAML 추가
+
+---
+
+### ✅ 3. HPA 리소스 생성
+
+```bash
+kubectl autoscale deployment nginx-deploy   --cpu-percent=50   --min=1   --max=5
+```
+
+HPA 확인:
+
+```bash
+kubectl get hpa
+```
+
+---
+
+## 🧪 테스트 및 검증
+
+### 🔸 부하 생성 Pod 실행 (curl 기반)
+
+```bash
+kubectl run -i --tty load-generator --rm --image=appropriate/curl --namespace=default -- sh
+```
+
+### 🔸 셸 내부에서 부하 루프 실행
+
+```sh
+for i in {1..10}; do while true; do curl -s http://nginx-svc > /dev/null; done & done
+```
+
+---
+
+## 🔍 상태 확인 명령어
+
+```bash
+watch kubectl get hpa
+kubectl top pod
+kubectl get pods -l app=nginx
+```
+
+---
+
+## ✅ 기대 결과 예시
+
+```text
+NAME           REFERENCE                 TARGETS     MINPODS   MAXPODS   REPLICAS   AGE
+nginx-deploy   Deployment/nginx-deploy   74%/50%     1         5         3          18m
+```
+
+→ `TARGETS` 값이 올라가고 `REPLICAS`가 늘어나야 정상 작동 중
+
+---
+
+## 🛠 트러블슈팅 정리
+
+| 문제 | 원인 | 해결 방법 |
+|------|------|------------|
+| `cpu: <unknown>/50%` | metrics-server가 kubelet과 통신 불가 | insecure-tls, hostNetwork 설정 추가 |
+| `Metrics API not available` | metrics-server 미작동 or TLS 설정 오류 | 로그 확인 + 패치 적용 |
+| `wget: bad address 'nginx-svc'` | BusyBox Pod의 DNS 실패 | default 네임스페이스에서 실행 or FQDN 사용 |
+| `cpu: 0%` 상태 지속 | 부하가 너무 약함 | `curl` 병렬 실행 또는 load-generator Pod 여러 개 생성 |
+
+---
+
+## ✅ 최종 요약
+
+- HPA는 설정 외에도 아래 요건이 반드시 충족되어야 함:
+  - metrics-server 정상 작동
+  - 대상 Pod에 `cpu` 요청량 설정
+  - 실제 CPU 부하가 들어와야 반응함
+- 실습을 통해 K8s 운영에서 자주 마주칠 수 있는:
+  - 리소스 요청 설정 누락
+  - metrics-server 통신 이슈
+  - Pod 간 DNS 문제
+  - 부하 측정 오차
+  까지 직접 경험하며 해결할 수 있었음
+
+---
+
+## 🔗 부가 참고 명령어
+
+```bash
+kubectl get svc
+kubectl logs <pod-name>
+kubectl get endpoints nginx-svc
+kubectl describe deployment nginx-deploy
+kubectl describe hpa
+```
+
+---
