@@ -32,6 +32,7 @@ universities | Array of Object | 대학교 관련 정보 | X
 careers | Array of Object | 경력 정보 | X
 └ company | String | 근무한 회사 이름 | X
 └ role | String | 직무 또는 역할 | X
+└ work_month | Number | 근무 개월 | X
 certificates | Array of String | 자격증 목록 | X
 languages | Array of Object | 외국어 시험 정보 | X
 └ test | String | 시험명 (아래 선택 목록 확인) | X
