@@ -116,4 +116,93 @@ jobs:
 
 ```
 
+## 디렉토리 구조
+```
+SpecRanking/
+├── frontend/           # React
+│   └── Dockerfile
+├── backend/            # Spring Boot
+│   └── Dockerfile
+├── ai/                 # FastAPI
+│   └── Dockerfile
+└── docker-compose.yml
+
+
+
+```
+## 프론트엔드 Docker File
+```
+FROM node:18 as builder
+WORKDIR /app
+COPY . .
+RUN npm install && npm run build
+
+FROM nginx:alpine
+COPY --from=builder /app/build /usr/share/nginx/html
+
+
+```
+
+## 백엔드 Docker File
+```
+
+FROM openjdk:17
+ARG JAR_FILE=target/*.jar
+COPY ${JAR_FILE} app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+```
+
+## AI Docker File
+
+```
+FROM python:3.10
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+```
+## Docker compose.yml
+
+version: "3.8"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:80"  # React 개발서버가 아닌 빌드된 정적 파일을 Nginx로 서비스한다면 80
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - ai
+    environment:
+      - AI_SERVICE_URL=http://ai:8500
+    networks:
+      - app-network
+
+  ai:
+    build:
+      context: ./ai
+    container_name: ai-service
+    ports:
+      - "8500:8500"
+    networks:
+      - app-network
+
+networks:
+  app-network:
 
