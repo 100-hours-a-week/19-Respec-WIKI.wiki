@@ -175,7 +175,7 @@ services:
       context: ./frontend
     container_name: frontend
     ports:
-      - "3000:80"  # React 개발서버가 아닌 빌드된 정적 파일을 Nginx로 서비스한다면 80
+      - "3000:80"
     depends_on:
       - backend
     networks:
@@ -186,11 +186,11 @@ services:
       context: ./backend
     container_name: backend
     ports:
-      - "8000:8000"
+      - "8080:8080"
+    environment:
+      - AI_SERVICE_URL=http://ai:8000
     depends_on:
       - ai
-    environment:
-      - AI_SERVICE_URL=http://ai:8500
     networks:
       - app-network
 
@@ -199,11 +199,12 @@ services:
       context: ./ai
     container_name: ai-service
     ports:
-      - "8500:8500"
+      - "8000:8000"
     networks:
       - app-network
 
 networks:
   app-network:
+
 
 ```
