@@ -146,7 +146,7 @@ COPY --from=builder /app/build /usr/share/nginx/html
 ## 백엔드 Docker File
 ```
 
-FROM openjdk:17
+FROM openjdk:21
 ARG JAR_FILE=target/*.jar
 COPY ${JAR_FILE} app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
