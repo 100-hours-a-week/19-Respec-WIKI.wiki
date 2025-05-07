@@ -94,7 +94,7 @@ activities | Array of Object | 활동 정보 | X
   "careers": [
     {
       "company": "삼성 SDS",
-      "role": "인턴"
+      "role": "인턴",
       "work_month": 6
     }
   ],
@@ -227,7 +227,7 @@ filelink | String | 포트폴리오 URL | X
   "careers": [
     {
       "company": "삼성 SDS",
-      "role": "인턴"
+      "role": "인턴",
       "work_month": 6
     }
   ],
