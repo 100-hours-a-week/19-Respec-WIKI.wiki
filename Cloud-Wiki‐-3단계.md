@@ -153,14 +153,6 @@ on:
   push:
     branches:
       - stage
-# on:
-#   workflow_dispatch:
-#     inputs: 
-#       tags:
-#         description: 'Set Tags Name'
-#         required: true
-#         type: string
-#         default: master
           
 jobs:
   deploy:
@@ -229,91 +221,178 @@ FE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
 **YAML 구성**
 
 ```yaml
-name: SpecRanking Backend CI/CD
+name: Deploy Backend to EC2
 
 on:
   push:
-    paths: ['backend/**']
-    branches: [main, dev]
-  pull_request:
-    paths: ['backend/**']
-    branches: [main, dev]
-
-env:
-  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+    branches:
+      - stage
 
 jobs:
-  spring-ci:
-    name: Spring Boot Build &amp; Test
+  deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
+
+    env:
+      SPRING_DATASOURCE_URL: ${{ secrets.DB_URL }}
+      SPRING_DATASOURCE_USERNAME: ${{ secrets.DB_USERNAME }}
+      SPRING_DATASOURCE_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      SPRING_JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      KAKAO_CLIENT_ID: ${{ secrets.KAKAO_CLIENT_ID }}
+      KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+      BACKEND_BASE_URL: ${{ secrets.BACKEND_BASE_URL }}
+      FRONTEND_BASE_URL: ${{ secrets.FRONTEND_BASE_URL }}
+      AI_SERVER_URL: ${{ secrets.AI_SERVER_URL }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
 
-      - name: Build &amp; Test
-        run: ./gradlew build
-
-  deploy-to-ec2:
-    name: Deploy to AWS EC2
-    runs-on: ubuntu-latest
-    needs: spring-ci
-    if: ${{ success() &amp;&amp; github.ref == 'refs/heads/main' }}
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Copy jar to EC2
-        uses: appleboy/scp-action@master
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v0.1.6
         with:
-          host: ${{ secrets.BE_EC2_HOST }}
-          username: ${{ secrets.BE_EC2_USER }}
-          key: ${{ secrets.BE_EC2_SSH_KEY }}
-          source: "backend/build/libs/*.jar"
-          target: "/home/${{ secrets.BE_EC2_USER }}/backend/"
-
-      - name: Restart Spring Boot app on EC2
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.BE_EC2_HOST }}
-          username: ${{ secrets.BE_EC2_USER }}
-          key: ${{ secrets.BE_EC2_SSH_KEY }}
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          envs: SPRING_DATASOURCE_URL,SPRING_DATASOURCE_USERNAME,SPRING_DATASOURCE_PASSWORD,SPRING_JWT_SECRET,KAKAO_CLIENT_ID,KAKAO_CLIENT_SECRET,BACKEND_BASE_URL,FRONTEND_BASE_URL,AI_SERVER_URL,AWS_S3_BUCKET,AWS_REGION,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY
           script: |
-            pkill -f 'java.*\.jar' || true
-            nohup java -jar /home/${{ secrets.BE_EC2_USER }}/backend/*.jar &gt; backend.log 2&gt;&amp;1 &amp;
+            REPO_DIR=19-Respec-BE
+            LOG_FILE=/home/ec2-user/backend.log
+            CONFIG_PATH=src/main/resources/application.properties
 
-  discord-notify:
-    name: Notify Discord
-    needs: [deploy-to-ec2]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Send Discord Notification
-        uses: Ilshidur/action-discord@master
-        with:
-          webhook: ${{ env.DISCORD_WEBHOOK }}
-          message: |
-            🟦 **[백엔드 CI/CD 결과]**
-            ✅ 브랜치: `${{ github.ref_name }}`
-            📝 커밋: `${{ github.event.head_commit.message }}`
-            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            echo "📁 코드 클론 또는 진입"
+            if [ ! -d "$REPO_DIR" ]; then
+              git clone https://github.com/100-hours-a-week/19-Respec-BE.git
+            fi
+            cd $REPO_DIR
+            git fetch origin
+            git checkout stage
+            git reset --hard origin/stage
+
+            echo "📦 application.properties 생성 시작..."
+            cat <<EOF > $CONFIG_PATH
+            spring.datasource.url=$SPRING_DATASOURCE_URL
+            spring.datasource.username=$SPRING_DATASOURCE_USERNAME
+            spring.datasource.password=$SPRING_DATASOURCE_PASSWORD
+            spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+            spring.jpa.hibernate.ddl-auto=create
+            spring.jpa.show-sql=false
+            spring.jpa.properties.hibernate.format_sql=false
+            server.port=8080
+            spring.profiles.active=auth, ai, no-spec-initialize, no-user-initialize, s3
+
+            spring.jwt.secret=$SPRING_JWT_SECRET
+
+            spring.security.oauth2.client.registration.kakao.client-name=kakao
+            spring.security.oauth2.client.registration.kakao.client-id=$KAKAO_CLIENT_ID
+            spring.security.oauth2.client.registration.kakao.client-secret=$KAKAO_CLIENT_SECRET
+            spring.security.oauth2.client.registration.kakao.redirect-uri=\${backend.base-url}/login/oauth2/code/kakao
+            spring.security.oauth2.client.registration.kakao.authorization-grant-type=authorization_code
+            spring.security.oauth2.client.registration.kakao.client-authentication-method=client_secret_post
+
+            spring.security.oauth2.client.provider.kakao.authorization-uri=https://kauth.kakao.com/oauth/authorize
+            spring.security.oauth2.client.provider.kakao.token-uri=https://kauth.kakao.com/oauth/token
+            spring.security.oauth2.client.provider.kakao.user-info-uri=https://kapi.kakao.com/v2/user/me
+            spring.security.oauth2.client.provider.kakao.user-name-attribute=id
+
+            spring.cloud.aws.s3.enabled=true
+            spring.cloud.aws.stack.auto=false
+            cloud.aws.s3.bucket=$AWS_S3_BUCKET
+            cloud.aws.region.static=$AWS_REGION
+            cloud.aws.credentials.access-key=$AWS_ACCESS_KEY_ID
+            cloud.aws.credentials.secret-key=$AWS_SECRET_ACCESS_KEY
+
+            logging.level.org.springframework.security.oauth2.client=DEBUG
+            logging.level.org.springframework.web.client.RestTemplate=DEBUG
+            mock.login.user=false
+
+            backend.base-url=$BACKEND_BASE_URL
+            frontend.base-url=$FRONTEND_BASE_URL
+            frontend.redirect-url=\${frontend.base-url}/oauth-redirect
+            spring.graphql.cors.allowed-origins=\${frontend.base-url}
+            ai.server.url=http://34.22.82.133:8000
+            ai.server.url.path=/spec/v1/post
+            EOF
+
+            echo "✅ application.properties 생성 완료"
+
+            export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))
+            export PATH=$JAVA_HOME/bin:$PATH
+
+            echo "🚀 Spring Boot 빌드 시작..."
+            ./gradlew clean build -x test || { echo "❌ 빌드 실패"; exit 1; }
+
+            echo "📦 실행 가능한 JAR 선택 중..."
+            JAR_FILE=$(find build/libs -name "*.jar" ! -name "*plain*" | head -n 1)
+            if [ -z "$JAR_FILE" ]; then
+              echo "❌ 실행 가능한 JAR 파일을 찾을 수 없습니다."
+              exit 1
+            fi
+
+            echo "🛑 기존 프로세스 종료 (있다면)..."
+            sudo fuser -k -n tcp 8080 || true
+            sleep 2
+
+            echo "🚀 새로운 백엔드 실행 (nohup)..."
+            echo "START: $(date)" >> "$LOG_FILE"
+            nohup java -jar "$JAR_FILE" --server.port=8080 >> "$LOG_FILE" 2>&1 &
+
+
+            echo "⏳ 실행 대기 중..."
+            for i in {1..10}; do
+              BACKEND_PID=$(pgrep -f 'java -jar')
+              if [ -n "$BACKEND_PID" ]; then
+                echo "✅ 백엔드 실행 성공 (PID: $BACKEND_PID)"
+                echo "📄 로그 미리보기:"
+                [ -f "$LOG_FILE" ] && tail -n 20 "$LOG_FILE" || echo "❌ backend.log 없음"
+                exit 0
+              fi
+              sleep 1
+            done
+
+            echo "❌ Spring Boot 실행 실패. 로그 확인:"
+            echo "📄 backend.log"
+            [ -f "$LOG_FILE" ] && tail -n 50 "$LOG_FILE" || echo "❌ backend.log 없음"
+
+            echo "📄 nohup.out"
+            [ -f ~/nohup.out ] && tail -n 50 ~/nohup.out || echo "❌ nohup.out 없음"
+
+            exit 1
 
 ```
 
 <h3>🔐 필요한 Secrets 목록 (백엔드용)</h3>
 
+
 Secret 이름 | 설명
 -- | --
-DISCORD_WEBHOOK | 디스코드 알림용 웹훅
-BE_EC2_HOST | 백엔드 EC2 퍼블릭 IP
-BE_EC2_USER | EC2 로그인 계정
-BE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
+AI_SERVER_URL | AI 서버의 엔드포인트 주소
+AWS_ACCESS_KEY_ID | AWS 접근용 Access Key ID
+AWS_REGION | AWS 리전 (예: ap-northeast-2)
+AWS_S3_BUCKET | 사용할 S3 버킷 이름
+AWS_SECRET_ACCESS_KEY | AWS 접근용 Secret Access Key
+BACKEND_BASE_URL | 백엔드 서버의 기본 URL
+DB_PASSWORD | DB 비밀번호
+DB_URL | DB 접속 URL (예: jdbc:mysql://...)
+DB_USERNAME | DB 사용자 이름
+EC2_HOST | 백엔드 EC2 퍼블릭 IP 또는 도메인
+EC2_INSTANCE_ID | EC2 인스턴스 ID
+EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
+FRONTEND_BASE_URL | 프론트엔드 기본 URL
+JWT_SECRET | JWT 서명용 비밀 키
+KAKAO_CLIENT_ID | 카카오 OAuth 클라이언트 ID
+KAKAO_CLIENT_SECRET | 카카오 OAuth 클라이언트 시크릿
 
 ## 📂 AI 파이프라인 구성 명세
 
