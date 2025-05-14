@@ -147,98 +147,66 @@
 **YAML 구성**
 
 ```yaml
-name: SpecRanking Frontend CI/CD
+name: Deploy Frontend to EC2
 
 on:
   push:
-    paths: ['frontend/**']
-    branches: [main, dev]
-  pull_request:
-    paths: ['frontend/**']
-    branches: [main, dev]
-
-env:
-  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-
+    branches:
+      - stage
+# on:
+#   workflow_dispatch:
+#     inputs: 
+#       tags:
+#         description: 'Set Tags Name'
+#         required: true
+#         type: string
+#         default: master
+          
 jobs:
-  react-ci:
-    name: React Lint &amp; Build Test
+  deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
+
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-      - name: Set up Node
-        uses: actions/setup-node@v3
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
         with:
-          node-version: '18'
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-northeast-2
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run Lint
-        run: npm run lint
-
-      - name: Run Build
-        run: npm run build
-
-  deploy-to-ec2:
-    name: Deploy to AWS EC2
-    runs-on: ubuntu-latest
-    needs: react-ci
-    if: ${{ success() &amp;&amp; github.ref == 'refs/heads/main' }}
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up Node
-        uses: actions/setup-node@v3
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v0.1.6
         with:
-          node-version: '18'
-
-      - name: Build frontend again
-        run: |
-          npm install
-          npm run build
-        working-directory: frontend
-
-      - name: Copy build files to EC2
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.FE_EC2_HOST }}
-          username: ${{ secrets.FE_EC2_USER }}
-          key: ${{ secrets.FE_EC2_SSH_KEY }}
-          source: "frontend/build/*"
-          target: "/home/${{ secrets.FE_EC2_USER }}/frontend/build/"
-
-      - name: Reload frontend on EC2 (if needed)
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.FE_EC2_HOST }}
-          username: ${{ secrets.FE_EC2_USER }}
-          key: ${{ secrets.FE_EC2_SSH_KEY }}
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            echo "✅ 배포 완료 - 프론트엔드 빌드 파일 반영됨"
-            # 예: Nginx 재시작 등 필요 시 여기에 추가
-            # sudo systemctl reload nginx
+            if [ ! -d "19-Respec-FE" ]; then
+              git clone https://github.com/100-hours-a-week/19-Respec-FE.git
+            fi
 
-  discord-notify:
-    name: Notify Discord
-    runs-on: ubuntu-latest
-    needs: [deploy-to-ec2]
-    if: always()
-    steps:
-      - name: Send Discord Notification
-        uses: Ilshidur/action-discord@master
-        with:
-          webhook: ${{ env.DISCORD_WEBHOOK }}
-          message: |
-            🟩 **[프론트엔드 CI/CD 결과]**
-            ✅ 브랜치: `${{ github.ref_name }}`
-            📝 커밋: `${{ github.event.head_commit.message }}`
-            🔗 [결과 보기](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            cd 19-Respec-FE
+            git checkout stage
+            git pull origin stage
 
+            npm install
+            npm run build
+
+            echo "🔍 기존 serve 프로세스 종료 시도..."
+            PORT_PID=$(lsof -i:3000 -t || true)
+            if [ -n "$PORT_PID" ]; then
+              echo "🔴 포트 3000 사용 중, 프로세스 종료 (PID: $PORT_PID)"
+              kill -9 $PORT_PID
+            else
+              echo "✅ 종료할 프로세스 없음"
+            fi
+
+            echo "🚀 serve 실행 시작 (build)..."
+            nohup npx serve -s build -l 3000 > frontend.log 2>&1 &
+            echo "✅ serve 백그라운드 실행 완료"
 ```
 
 
