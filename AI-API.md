@@ -74,6 +74,31 @@ activities | Array of Object | 활동 정보 | X
 </details>
 
 <details>
+<summary>사용자가 지원한 직종 목록</summary>
+
+- 경영·사무
+- 마케팅·광고·홍보 
+- 무역·유통, 
+- 인터넷·IT
+- 생산·제조
+- 영업·고객상담 
+- 건설
+- 금융
+- 연구개발·설계
+- 디자인
+- 미디어
+- 전문·특수직
+</details>
+
+<details>
+<summary>직무 또는 역할</summary>
+
+- 인턴
+- 정직원
+- 대표
+</details>
+
+<details>
 <summary>V1 요청 예시</summary>   
 
 ```json
