@@ -94,7 +94,7 @@ activities | Array of Object | 활동 정보 | X
 <summary>직무 또는 역할</summary>
 
 - 인턴
-- 정직원
+- 정규직
 - 대표
 </details>
 
