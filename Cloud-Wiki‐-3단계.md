@@ -139,6 +139,156 @@
 
 ---
 
+## 🛠️ EC2 인스턴스 초기화 스크립트 적용 방법
+
+### ✅ 목적
+
+* 백엔드 실행을 위한 MySQL, Java, Node.js 등의 패키지를 EC2 생성 시 자동 설치
+* 수동 설치 없이 모든 환경을 **부팅 직후 자동 구성**
+```bash
+#!/bin/bash
+
+set -e
+
+exec > /var/log/user-data.log 2>&1
+
+echo "📦 Installing MySQL 8.0"
+
+# 1. 저장소 등록
+dnf install -y https://dev.mysql.com/get/mysql80-community-release-el9-1.noarch.rpm
+
+# 2. GPG 체크 없이 설치
+dnf install -y mysql-community-server --nogpgcheck
+
+# 3. MySQL 서비스 시작
+systemctl start mysqld
+systemctl enable mysqld
+
+# 4. 초기 비밀번호 추출
+TEMP_PASSWORD=$(grep 'temporary password' /var/log/mysqld.log | awk '{print $NF}')
+echo "📌 초기 루트 비밀번호: ${TEMP_PASSWORD}"
+
+# 5. 사용자 정보
+NEW_ROOT_PASSWORD='vH4!zT9p$Km2'
+DB_NAME='spec_ranking'
+DB_USER='sr_user'
+DB_PASSWORD='vH4!zT9p$Km2'
+
+# 6. 초기 SQL 실행
+cat <<EOF > /tmp/init.sql
+ALTER USER 'root'@'localhost' IDENTIFIED BY '${NEW_ROOT_PASSWORD}';
+CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASSWORD}';
+GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'localhost';
+FLUSH PRIVILEGES;
+EOF
+
+mysql -u root -p"${TEMP_PASSWORD}" --connect-expired-password < /tmp/init.sql
+rm /tmp/init.sql
+
+echo "✅ MySQL 설치 및 초기화 완료"
+
+
+# OpenJDK 21 설치
+sudo dnf install java-21-amazon-corretto-devel -y
+
+# Java 버전 확인
+java -version
+
+# JAVA_HOME 환경 변수 설정
+echo "export JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto" | sudo tee /etc/profile.d/java.sh
+echo "export PATH=\$JAVA_HOME/bin:\$PATH" | sudo tee -a /etc/profile.d/java.sh
+
+# 변경사항 적용
+source /etc/profile.d/java.sh
+
+# JAVA_HOME 확인
+echo "JAVA_HOME is set to: $JAVA_HOME"
+
+# 1. Node.js 18 설치 (Amazon Linux 2023 공식 지원 버전)
+sudo dnf install -y nodejs
+
+# 2. 설치 확인
+node -v
+npm -v
+
+# Nginx 설치
+sudo yum install -y nginx
+
+# Git 설치
+sudo yum install -y git
+```
+
+### ✅ 적용 위치
+
+* **AWS 콘솔 > EC2 > 인스턴스 시작 > 고급 세부 정보 > 사용자 데이터**에 아래 스크립트 전체를 **붙여넣기**
+
+### ✅ 적용 절차
+
+1. AWS EC2 인스턴스 생성 화면에서
+   `3단계: 구성 인스턴스 세부 정보`로 이동
+2. 아래로 스크롤하여 **\[고급 세부 정보]** 클릭
+3. **\[사용자 데이터]** 입력란에 스크립트 전체 복사하여 붙여넣기
+
+   * 반드시 \*\*`#!/bin/bash`\*\*부터 포함되어야 함
+4. 인스턴스를 시작하면, 최초 부팅 시 다음이 자동 실행됨:
+
+   * MySQL 8.0 설치 및 초기화
+   * Java 21, Node.js 18 설치
+   * Git 설치 및 기본 CLI 환경 구성
+
+> ✅ **주의**: Nginx 설정은 IP 정보를 알 수 없는 상태에서는 적용할 수 없기 때문에,
+> 이 초기화 스크립트에는 **포함되지 않으며**, EC2 인스턴스 생성 후 수동으로 설정해야 함
+
+---
+
+## 🌐 Nginx 설정 수동 적용
+
+인스턴스 생성 후 퍼블릭 IP 또는 프라이빗 IP 확인이 가능해지면, 아래 명령어로 Nginx 설정을 수동으로 적용하세요:
+
+```bash
+sudo bash -c 'cat > /etc/nginx/conf.d/specranking.conf' <<'EOF'
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name localhost 127.0.0.1 <공인 IP> <사설 IP>;
+
+    root /home/ec2-user/19-Respec-FE/build;
+    index index.html;
+
+    location / {
+        try_files \$uri /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host 127.0.0.1;
+        proxy_set_header X-Real-IP \$remote_addr;
+    }
+
+    location /oauth2/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host 127.0.0.1;
+        proxy_set_header X-Real-IP \$remote_addr;
+    }
+
+    location /login/oauth2/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host 127.0.0.1;
+        proxy_set_header X-Real-IP \$remote_addr;
+    }
+}
+EOF
+
+sudo nginx -t && sudo systemctl restart nginx
+```
+
+### 🔎 도움말
+
+* 퍼블릭 IP 확인: `curl http://checkip.amazonaws.com`
+* 프라이빗 IP 확인: `hostname -I | awk '{print $1}'`
+
+---
 ## 📂 프론트엔드 파이프라인 구성 명세
 
 **파일경로**
@@ -206,7 +356,6 @@ jobs:
 
 Secret 이름 | 설명
 -- | --
-DISCORD_WEBHOOK | 디스코드 웹훅 URL
 FE_EC2_HOST | 프론트엔드 EC2 퍼블릭 IP
 FE_EC2_USER | EC2 로그인 계정
 FE_EC2_SSH_KEY | EC2에 접속할 수 있는 개인 키 (pem 내용)
@@ -496,6 +645,5 @@ jobs:
 
 Secret 이름 | 설명
 -- | --
-DISCORD_WEBHOOK | 디스코드 알림 웹훅
 GCP_SA_KEY | GCP 서비스 계정의 JSON 키 (Cloud Run 배포 권한 포함)
 
