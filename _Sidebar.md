@@ -16,7 +16,7 @@
 - [6단계 MCP Utilization Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/MCP-Utilization-Design)
 - [7단계 Service Infrastructure Scalability and Monitoring Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Service-Infrastructure-Scalability-and-Monitoring-Design)
 - [8단계 Final Integration Design and Retrospective](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki//AI-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
-
+- [마일스톤](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%EB%A7%88%EC%9D%BC%EC%8A%A4%ED%86%A4)
 💻 백엔드
 
 - [Backend Wiki](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki)
