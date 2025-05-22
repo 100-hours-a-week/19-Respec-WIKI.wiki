@@ -261,27 +261,8 @@ t3.micro | 2 | 1 GiB | 매우 가벼운 테스트 환경 | 약 $7.59
 <p>모든 항목 통과 시 완료</p>
 </li>
 </ol>
-<h3>JMeter 부하 테스트 계획</h3>
-<ul>
-<li>
-<p><code inline="">.jmx</code> 테스트 플랜으로 GitHub에 보관</p>
-</li>
-<li>
-<p><strong>10 / 50 / 100 동시 사용자</strong> 시나리오 실행</p>
-</li>
-<li>
-<p>기준:</p>
-<ul>
-<li>
-<p>오류율 &lt; 1%</p>
-</li>
-<li>
-<p>응답 시간 p95 &lt; 500ms</p>
-</li>
-</ul>
-</li>
-</ul>
-<hr>
+
+---
 
 ## 🛠️ EC2 인스턴스 초기화 스크립트 적용 방법
 
@@ -289,6 +270,7 @@ t3.micro | 2 | 1 GiB | 매우 가벼운 테스트 환경 | 약 $7.59
 
 * 백엔드 실행을 위한 MySQL, Java, Node.js 등의 패키지를 EC2 생성 시 자동 설치
 * 수동 설치 없이 모든 환경을 **부팅 직후 자동 구성**
+
 ```bash
 #!/bin/bash
 
@@ -313,10 +295,10 @@ TEMP_PASSWORD=$(grep 'temporary password' /var/log/mysqld.log | awk '{print $NF}
 echo "📌 초기 루트 비밀번호: ${TEMP_PASSWORD}"
 
 # 5. 사용자 정보
-NEW_ROOT_PASSWORD='vH4!zT9p$Km2'
+NEW_ROOT_PASSWORD='<YOUR_ROOT_PASSWORD>'
 DB_NAME='spec_ranking'
 DB_USER='sr_user'
-DB_PASSWORD='vH4!zT9p$Km2'
+DB_PASSWORD='<YOUR_DB_PASSWORD>'
 
 # 6. 초기 SQL 실행
 cat <<EOF > /tmp/init.sql
@@ -386,51 +368,121 @@ sudo yum install -y git
 
 ---
 
-## 🌐 Nginx 설정 수동 적용
+## 🌐 Nginx 설정 자동 적용 (setup.sh 사용)
 
-인스턴스 생성 후 퍼블릭 IP 또는 프라이빗 IP 확인이 가능해지면, 아래 명령어로 Nginx 설정을 수동으로 적용하세요:
+`setup.sh` 스크립트를 사용하면, 인증서 발급부터 Nginx HTTPS 프록시 설정까지 자동으로 처리됩니다.
+
+### ✅ 전체 스크립트 예시
 
 ```bash
-sudo bash -c 'cat > /etc/nginx/conf.d/specranking.conf' <<'EOF'
-server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    server_name localhost 127.0.0.1 <공인 IP> <사설 IP>;
+#!/bin/bash
+set -e  # 오류 발생 시 즉시 중단
 
-    root /home/ec2-user/19-Respec-FE/build;
+# 사용자 정의 변수
+DOMAIN="stage.specranking.net"
+EMAIL="sample@email.com"
+REACT_PORT=3000
+BACKEND_PORT=8080
+FE_BUILD_DIR="/home/ec2-user/19-Respec-FE/build"
+WEBROOT="/var/www/html"
+NGINX_CONF_DIR="/etc/nginx/conf.d"
+
+echo "✅ STEP 1: Certbot & 디렉토리 설치"
+sudo yum install -y certbot python3-certbot-nginx
+sudo mkdir -p "$WEBROOT"
+
+echo "✅ STEP 2: 초기 Nginx 설정 (HTTP only, 인증용)"
+sudo bash -c "cat > $NGINX_CONF_DIR/$DOMAIN.conf" <<EOF
+server {
+    listen 80;
+    server_name $DOMAIN;
+
+    root $WEBROOT;
+
+    location /.well-known/acme-challenge/ {
+        allow all;
+    }
+
+    location / {
+        return 200 'certbot pre-check ok';
+    }
+}
+EOF
+
+echo "✅ Nginx 상태 확인 및 실행"
+sudo systemctl start nginx || true
+sudo nginx -t && sudo systemctl reload nginx
+
+echo "✅ STEP 3: 인증서 발급 (Let's Encrypt)"
+sudo certbot certonly --webroot -w "$WEBROOT" -d "$DOMAIN" --agree-tos --email "$EMAIL" --non-interactive
+
+echo "✅ STEP 4: Nginx 설정 (HTTPS + 프록시 설정)"
+SSL_CERT_PATH="/etc/letsencrypt/live/$DOMAIN"
+sudo bash -c "cat > $NGINX_CONF_DIR/$DOMAIN.conf" <<EOF
+# 80 → 443 리디렉션
+server {
+    listen 80;
+    server_name $DOMAIN;
+    return 301 https://\$host\$request_uri;
+}
+
+# 443 SSL + 정적 파일 + 백엔드 프록시
+server {
+    listen 443 ssl;
+    server_name $DOMAIN;
+
+    ssl_certificate $SSL_CERT_PATH/fullchain.pem;
+    ssl_certificate_key $SSL_CERT_PATH/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    root $FE_BUILD_DIR;
     index index.html;
 
     location / {
-        try_files \$uri /index.html;
+        try_files \$uri \$uri/ /index.html;
     }
 
     location /api/ {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host 127.0.0.1;
+        proxy_pass http://127.0.0.1:$BACKEND_PORT;
+        proxy_set_header Host \$host;
         proxy_set_header X-Real-IP \$remote_addr;
     }
 
     location /oauth2/ {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host 127.0.0.1;
+        proxy_pass http://127.0.0.1:$BACKEND_PORT;
+        proxy_set_header Host \$host;
         proxy_set_header X-Real-IP \$remote_addr;
     }
 
     location /login/oauth2/ {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host 127.0.0.1;
+        proxy_pass http://127.0.0.1:$BACKEND_PORT;
+        proxy_set_header Host \$host;
         proxy_set_header X-Real-IP \$remote_addr;
     }
 }
 EOF
 
-sudo nginx -t && sudo systemctl restart nginx
+echo "✅ STEP 5: FE 파일 권한 설정"
+sudo chmod -R o+rX "$FE_BUILD_DIR"
+sudo chmod o+x "$(dirname \"$FE_BUILD_DIR\")"
+sudo chmod o+x "$FE_BUILD_DIR"
+
+echo "✅ STEP 6: Nginx 재시작"
+sudo nginx -t && sudo systemctl reload nginx
+
+echo "🎉 완료!"
 ```
 
-### 🔎 도움말
 
-* 퍼블릭 IP 확인: `curl http://checkip.amazonaws.com`
-* 프라이빗 IP 확인: `hostname -I | awk '{print $1}'`
+### ✅ 실행 방법
+
+```bash
+chmod +x setup.sh
+sudo ./setup.sh
+````
+
+> 💡 EC2에 React 빌드 및 백엔드가 준비된 상태에서 실행해야 정상 작동합니다.
 
 ---
 ## 📂 프론트엔드 파이프라인 구성 명세
