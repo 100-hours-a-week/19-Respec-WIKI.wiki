@@ -63,7 +63,7 @@ curl https://raw.githubusercontent.com/fluent/fluent-bit/master/install.sh | sh
 
 ```
 
-> `<Loki 서버 IP>` 부분은 실제 Loki가 실행 중인 EC2의 프라이빗 IP로 교체하세요.
+> `{COLLECT_SERVER_PRIVATE_IP}` 부분은 실제 Loki가 실행 중인 EC2의 프라이빗 IP로 교체하세요.
 
 ---
 
