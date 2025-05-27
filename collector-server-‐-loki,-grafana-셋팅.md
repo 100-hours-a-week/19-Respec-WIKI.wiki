@@ -30,7 +30,7 @@ ingester:
     ring:
       kvstore:
         store: inmemory
-      replication_factor: 1
+      replication_factor: 1 # 단일 환경에서는 한개로 설정
   chunk_idle_period: 5m
   max_chunk_age: 1h
   chunk_retain_period: 30s
