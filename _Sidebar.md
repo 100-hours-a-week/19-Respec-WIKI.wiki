@@ -39,7 +39,7 @@
 - [Cloud Wiki - collector server, loki/grafana 셋팅](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/collector-server-%E2%80%90-loki,-grafana-%EC%85%8B%ED%8C%85)
 - [Cloud Wiki - log server, fluent-bit 셋팅](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/log-server-%E2%80%90-fluent-bit-%EC%85%8B%ED%8C%85)
 - [Cloud Wiki - mariaDB to Mysql 마이그레이션](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/EC2-%EB%A1%9C%EC%BB%AC-MariaDB-%E2%80%90--EC2-%EB%A1%9C%EC%BB%AC-mysql%EB%A1%9C-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98)
-
+- [Cloud Wiki - Grafana, prometheus 연결](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%F0%9F%93%98-Prometheus---Node-Exporter---Grafana-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AC%B8%EC%84%9C)
 🎨 프론트엔드
 
 - [Frontend Wiki](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Frontend-Wiki)
