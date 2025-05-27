@@ -22,6 +22,7 @@
 
 - [Backend Wiki](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki)
 - [Backend Wiki ‐ 1단계 (ERD 설계)](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki-%E2%80%90-1단계-(ERD-설계))
+- [Backend Wiki - 2단계 (API 설계)](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki-%E2%80%90-2%EB%8B%A8%EA%B3%84-(API-%EC%84%A4%EA%B3%84))
 - [Backend Wiki ‐ 3단계 (기술 선정 및 검토)](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki-%E2%80%90-3%EB%8B%A8%EA%B3%84-(%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95))
 - [Backend Wiki ‐ 4단계 (프로젝트 도메인별 테크스펙)](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki-%E2%80%90-4%EB%8B%A8%EA%B3%84-(%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8%EB%B3%84-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99))
 
