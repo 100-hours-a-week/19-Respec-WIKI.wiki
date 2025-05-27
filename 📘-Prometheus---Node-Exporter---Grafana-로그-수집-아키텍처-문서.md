@@ -143,10 +143,29 @@ sudo systemctl start grafana-server
 * URL: `http://localhost:9090`
 * Save & Test
 
-### 📈 4. 대시보드 추가
+## 📈 4. 대시보드 추가
+### 🛠️ 어떻게 사용하는가?
 
-* Dashboards → Import → Dashboard ID `1860` (Node Exporter Full)
-* 데이터 소스 선택 후 Import
+1. Grafana에 접속
+2. 좌측 메뉴 → **Dashboards → Import**
+3. 입력란에 `1860` 입력 → \[Load]
+4. 데이터 소스 선택 (`Prometheus`) → \[Import]
+
+그럼 **풀 구성된 시스템 대시보드**가 바로 생성됩니다.
+
+### 📊 Dashboard ID 1860 (Node Exporter Full)의 기능
+
+이 대시보드는 Node Exporter가 수집한 다음과 같은 리소스를 **정리된 패널로 시각화**해줍니다:
+
+| 카테고리                      | 설명                          |
+| ------------------------- | --------------------------- |
+| CPU                       | 사용률, 부하(load), 시간당 사용 시간    |
+| Memory                    | 전체, 사용 가능, 캐시 등             |
+| Filesystem                | 디스크 사용률 및 용량                |
+| Network                   | 초당 송수신 바이트, 에러 등            |
+| Processes                 | 총 프로세스 수, context switching |
+| System                    | OS, 커널, 부팅 시간, Uptime       |
+| Temperature, Interrupts 등 | (환경에 따라)                    |
 
 ---
 
