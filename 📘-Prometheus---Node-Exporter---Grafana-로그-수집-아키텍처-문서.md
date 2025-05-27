@@ -150,7 +150,7 @@ sudo systemctl start grafana-server
 3. 입력란에 `1860` 입력 → \[Load]
 4. 데이터 소스 선택 (`Prometheus`) → \[Import]
 
- 📊 Dashboard ID 1860 (Node Exporter Full)의 기능
+### 📊 Dashboard ID 1860 (Node Exporter Full)의 기능
 
 이 대시보드는 Node Exporter가 수집한 다음과 같은 리소스를 **정리된 패널로 시각화**해줍니다:
 
