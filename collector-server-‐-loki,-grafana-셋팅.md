@@ -10,11 +10,17 @@ unzip loki-linux-amd64.zip
 chmod +x loki-linux-amd64
 sudo mv loki-linux-amd64 /usr/local/bin/loki
 </code></pre>
-<hr>
-<h2>3️⃣ Loki 설정파일 작성</h2>
-<pre><code class="language-bash">sudo vim /etc/loki-config.yaml
-</code></pre>
-<pre><code class="language-yaml">auth_enabled: false
+
+---
+
+## 3️⃣ Loki 설정파일 작성
+
+```bash
+sudo vim /etc/loki-config.yaml
+```
+
+```yaml
+auth_enabled: false
 
 server:
   http_listen_port: 3100
@@ -59,15 +65,25 @@ chunk_store_config:
 table_manager:
   retention_deletes_enabled: true
   retention_period: 7d
-</code></pre>
-<hr>
-<h2>4️⃣ Loki 실행</h2>
-<pre><code class="language-bash">nohup loki -config.file=/etc/loki-config.yaml &gt; ~/loki.log 2&gt;&amp;1 &amp;
-</code></pre>
+```
+
+---
+
+## 4️⃣ Loki 실행
+
+```bash
+pkill -f loki  # 기존 프로세스 종료 (필요 시)
+nohup loki -config.file=/etc/loki-config.yaml > ~/loki.log 2>&1 &
+```
+
+정상적으로 실행되었는지 아래 명령어로 확인합니다:
+
+```bash
+curl http://localhost:3100/ready
+```
+
 <p>정상 확인:</p>
-<pre><code class="language-bash">curl http://localhost:3100/ready
-# → "ready" 또는 초기엔 "Ingester not ready"
-</code></pre>
+<pre><code class="language-bash"># → "ready" 또는 초기엔 "Ingester not ready"</code></pre>
 <hr>
 <h2>5️⃣ Grafana 설치 및 실행</h2>
 <pre><code class="language-bash">wget https://dl.grafana.com/oss/release/grafana-10.2.3-1.x86_64.rpm
