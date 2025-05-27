@@ -23,42 +23,44 @@ curl https://raw.githubusercontent.com/fluent/fluent-bit/master/install.sh | sh
 
 ```ini
 [SERVICE]
-    flush        1
-    daemon       Off
-    log_level    info
-    parsers_file parsers.conf
-    plugins_file plugins.conf
-    http_server  Off
-    http_listen  0.0.0.0
-    http_port    2020
+    flush         5
+    daemon        off
+    log_level     info
+    parsers_file  parsers.conf
+    http_server   off
 
 [INPUT]
-    Name              tail
-    Path              /home/ec2-user/backend.log
-    Tag               backend
-    DB                /var/log/flb_backend.db
-    Refresh_Interval  5
+    name              tail
+    path              /home/ec2-user/backend.log
+    tag               backend
+    db                /var/log/flb_backend.db
+    refresh_interval  5
 
 [INPUT]
-    Name              tail
-    Path              /home/ec2-user/frontend.log
-    Tag               frontend
-    DB                /var/log/flb_frontend.db
-    Refresh_Interval  5
+    name              tail
+    path              /home/ec2-user/frontend.log
+    tag               frontend
+    db                /var/log/flb_frontend.db
+    refresh_interval  5
 
 [OUTPUT]
-    Name   loki
-    Match  backend
-    Host   <Loki 서버 IP>
-    Port   3100
-    Labels job="backend",hostname="ec2"
+    name          loki
+    match         backend
+    host          {COLLECT_SERVER_PRIVATE_IP}
+    port          3100
+    labels        job=backend,host=backend-server
+    line_format   json
+    log_level     info
 
 [OUTPUT]
-    Name   loki
-    Match  frontend
-    Host   <Loki 서버 IP>
-    Port   3100
-    Labels job="frontend",hostname="ec2"
+    name          loki
+    match         frontend
+    host          {COLLECT_SERVER_PRIVATE_IP}
+    port          3100
+    labels        job=frontend,host=frontend-server
+    line_format   json
+    log_level     info
+
 ```
 
 > `<Loki 서버 IP>` 부분은 실제 Loki가 실행 중인 EC2의 프라이빗 IP로 교체하세요.
