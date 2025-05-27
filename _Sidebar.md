@@ -38,6 +38,7 @@
 - [Cloud Wiki - 부하테스트 시나리오](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud--Wiki%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
 - [Cloud Wiki - collector server, loki/grafana 셋팅](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/collector-server-%E2%80%90-loki,-grafana-%EC%85%8B%ED%8C%85)
 - [Cloud Wiki - log server, fluent-bit 셋팅](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/log-server-%E2%80%90-fluent-bit-%EC%85%8B%ED%8C%85)
+- [Cloud Wiki - mariaDB to Mysql 마이그레이션](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/EC2-%EB%A1%9C%EC%BB%AC-MariaDB-%E2%80%90--EC2-%EB%A1%9C%EC%BB%AC-mysql%EB%A1%9C-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 
 🎨 프론트엔드
 
