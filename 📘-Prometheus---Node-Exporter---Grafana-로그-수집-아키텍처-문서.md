@@ -143,17 +143,14 @@ sudo systemctl start grafana-server
 * URL: `http://localhost:9090`
 * Save & Test
 
-## 📈 4. 대시보드 추가
-### 🛠️ 어떻게 사용하는가?
+### 📈 4. 대시보드 추가
 
 1. Grafana에 접속
 2. 좌측 메뉴 → **Dashboards → Import**
 3. 입력란에 `1860` 입력 → \[Load]
 4. 데이터 소스 선택 (`Prometheus`) → \[Import]
 
-그럼 **풀 구성된 시스템 대시보드**가 바로 생성됩니다.
-
-### 📊 Dashboard ID 1860 (Node Exporter Full)의 기능
+ 📊 Dashboard ID 1860 (Node Exporter Full)의 기능
 
 이 대시보드는 Node Exporter가 수집한 다음과 같은 리소스를 **정리된 패널로 시각화**해줍니다:
 
