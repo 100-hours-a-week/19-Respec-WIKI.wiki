@@ -7,3 +7,8 @@
 
 ![image](https://github.com/user-attachments/assets/3f2fdc8e-ba6d-4eb1-bb7b-85ec68a15dd1)
 EBS 지표를 보면 문제없음
+
+<img width="1619" alt="스크린샷 2025-05-28 오후 1 35 52" src="https://github.com/user-attachments/assets/f27a6773-4884-42a1-9b4c-55625989349f" />
+상태 검사도 문제 없음
+
+=> 인스턴스 중지 후, EBS를 분리한 후 분석
