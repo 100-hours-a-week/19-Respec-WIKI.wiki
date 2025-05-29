@@ -4,9 +4,9 @@
 
 ## 1. 장애 개요
 
-- **장애 발생 시간:** 2025년 05월 28일 11:18 (KST)
+- **장애 발생 시간:** 2025년 05월 28일 11:20 (KST)
 - **장애 증상:** EC2 인스턴스 SSH 접속 불가 및 서비스 중단
-- **징후:** CloudWatch 지표(`disk_used_percent`, `mem_used_percent`)가 11:18부터 수집되지 않음
+- **징후:** CloudWatch 지표(`disk_used_percent`, `mem_used_percent`)가 11:20부터 수집되지 않음
 ![image](https://github.com/user-attachments/assets/e8289b65-307e-4ac1-9781-ff786cda88f8)
 ![image](https://github.com/user-attachments/assets/9c96abbb-ab6a-4be6-a4b6-8a8c55f12612)
 
