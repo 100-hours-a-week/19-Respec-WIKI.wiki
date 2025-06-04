@@ -29,6 +29,8 @@
 
 ## 1️⃣ `/api/specs/{specId}` PUT 요청
 
+
+![테스트 사진](Cloud/specranking load test_1.png)
 ### ✅ 테스트 시나리오 및 설정
 
 - **요청 목적**: 사용자 스펙 수정 요청
