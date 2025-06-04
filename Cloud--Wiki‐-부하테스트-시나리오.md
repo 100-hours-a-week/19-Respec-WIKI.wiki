@@ -95,7 +95,7 @@
 
 ```plaintext
 Thread Group:
-- Users: 500
+- Users: 1000
 - Ramp-Up: 60s
 - Loop Count: 1
 
