@@ -12,8 +12,8 @@
 - **테스트 도구**: Apache JMeter 5.x
 - **서버 위치**: AWS EC2 (ap-northeast-2) / GCP Compute Engine(AI)
 - **백엔드 기술**: Spring Boot / FastAPI
-- **데이터베이스**: MySQL 8.x (RDS)
-- **테스트 목적**: 최대 처리 가능 트래픽 측정 및 병목 지점 확인
+- **데이터베이스**: MySQL 8.x 
+- **테스트 목적**: 스펙랭킹 MVP(V1) 최대 처리 가능 트래픽 측정 및 병목 지점 확인
 
 ---
 
@@ -38,10 +38,12 @@
 
 ### 🧩 병목 분석
 
-- **원인 추정**: 백엔드 서버와 AI 서버간의 지연, AI 스펙 점수화 지연
+
+- **병목 지점**: 1060 요청
+- **원인 추정**: Nginx TLS 핸드쉐이크 문제(1024 max 설정)
 - **개선 방안**:
-  - 아키텍쳐 확대
-  - 비동기 큐로 변경 고려
+  - keep-alive 및 커넥션 풀 설정 확인
+  - 1024 => 8192로 수정
 
 ---
 
@@ -49,9 +51,9 @@
 
 ### ✅ 테스트 설정
 
-- Threads (Users): 200
-- Ramp-up Period: 60초
-- Loop Count: 100
+- Threads (Users): 3000
+- Ramp-up Period: 1초
+- Loop Count: 1
 - Payload: `userId`
 
 ### 📈 결과 요약
