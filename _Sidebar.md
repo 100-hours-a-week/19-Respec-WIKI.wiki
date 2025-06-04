@@ -42,6 +42,8 @@
 - [Cloud Wiki - mariaDB to Mysql 마이그레이션](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/EC2-%EB%A1%9C%EC%BB%AC-MariaDB-%E2%80%90--EC2-%EB%A1%9C%EC%BB%AC-mysql%EB%A1%9C-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 - [Cloud Wiki - Grafana, prometheus 연결](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%F0%9F%93%98-Prometheus---Node-Exporter---Grafana-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AC%B8%EC%84%9C)
 - [Cloud Wiki - 서버다운 로그](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EC%84%9C%EB%B2%84-%EB%8B%A4%EC%9A%B4-%EB%A1%9C%EA%B7%B8)
+- [Cloud Wiki - 부하테스트 결과](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC)
+
 
 🎨 프론트엔드
 
