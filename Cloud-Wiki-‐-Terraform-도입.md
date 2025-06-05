@@ -18,31 +18,52 @@
 
 스펙랭킹 서비스에서는 환경 분리(dev/stage/prod)와 모듈화를 고려하여 다음과 같은 구조를 채택했습니다.
 
+```
 ├── infra/
-│ ├── bootstrap/ # 원격 상태 저장소(S3, DynamoDB) 생성용
-│ │ ├── main.tf
-│ │ ├── terraform.tfstate
-│ │ ├── terraform.tfvars
-│ │ └── variables.tf
-│ └── prod/ # 운영 환경 인프라 구성
-│ ├── backend.tf
-│ ├── main.tf
-│ ├── providers.tf
-│ ├── terraform.tfvars
-│ └── variables.tf
-├── modules/ # 모듈화된 리소스 정의
-│ ├── alb/ # AWS Application Load Balancer
-│ ├── cloudfront/ # 정적 리소스 전송용 CDN
-│ ├── codebuild/ # CI 빌드 자동화 구성
-│ ├── codedeploy/ # 배포 단계 자동화 구성
-│ ├── codepipeline/ # CI/CD 파이프라인
-│ ├── ec2/ # EC2 인스턴스 및 ASG
-│ ├── ecr/ # Docker 이미지 저장소
-│ ├── eks/ # Kubernetes 클러스터 구성
-│ ├── rds/ # MySQL RDS 인스턴스
-│ ├── s3/ # 정적 파일 호스팅 버킷
-│ └── vpc/ # 네트워크 구성 (VPC, Subnet 등)
+│   ├── bootstrap/                         # 원격 상태 저장소(S3, DynamoDB) 생성용
+│   │   ├── main.tf
+│   │   ├── terraform.tfstate
+│   │   ├── terraform.tfvars
+│   │   └── variables.tf
+│   └── prod/                              # 운영 환경 인프라 구성
+│       ├── backend.tf
+│       ├── main.tf
+│       ├── providers.tf
+│       ├── terraform.tfvars
+│       └── variables.tf
+├── modules/                               # 모듈화된 리소스 정의
+│   ├── alb/                               # AWS Application Load Balancer
+│   ├── cloudfront/                        # 정적 리소스 전송용 CDN
+│   ├── codedeploy/                        # 배포 단계 자동화 구성
+│   ├── ec2/                               # EC2 인스턴스 및 Auto Scaling Group
+│   ├── ecr/                               # Docker 이미지 저장소 (Elastic Container Registry)
+│   ├── eks/                               # Kubernetes 클러스터 (Amazon EKS)
+│   ├── rds/                               # MySQL RDS 인스턴스
+│   ├── s3/                                # 정적 파일 호스팅 버킷
+│   └── vpc/                               # 네트워크 구성 (VPC, Subnet 등)
+```
 
+
+
+## 📌 디렉토리별 역할 설명
+
+### `infra/bootstrap/`
+
+- Terraform 상태 파일을 저장할 **S3 버킷**, **DynamoDB Lock Table** 등을 생성합니다.
+- 초기 1회만 실행하며, `terraform backend` 구성을 위한 선행 작업입니다.
+- 실행 후 `terraform.tfstate`는 S3로 이전되며 `.terraform` 디렉토리는 공유 백엔드와 연결됩니다.
+
+### `infra/prod/`
+
+- **운영 환경 인프라 구성**의 진입점입니다.
+- `main.tf`에서 `modules/`의 리소스를 불러와 전체 인프라를 조합합니다.
+- `backend.tf`는 S3 원격 상태 저장 설정을 포함합니다.
+- `terraform.tfvars`는 환경별 변수 파일로, 리전, 네트워크 CIDR, DB 설정 등을 지정합니다.
+
+### `modules/`
+
+- 모든 Terraform 리소스를 **모듈 단위로 분리**하여 재사용성과 유지보수성을 향상시킵니다.
+- 예: `alb`, `ec2`, `vpc` 등을 조합해 `infra/prod`에서 실제 인프라를 구성합니다.
 ---
 
 ## ⚙ 사용 방법 요약
