@@ -70,7 +70,7 @@
 
 ```bash
 # 1. 디렉토리 이동
-cd terraform/environments/dev
+cd infra/
 
 # 2. 초기화 (모듈 및 provider 다운로드)
 terraform init
