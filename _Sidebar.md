@@ -44,7 +44,7 @@
 - [Cloud Wiki - Grafana, prometheus 연결](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%F0%9F%93%98-Prometheus---Node-Exporter---Grafana-%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AC%B8%EC%84%9C)
 - [Cloud Wiki - 서버다운 로그](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EC%84%9C%EB%B2%84-%EB%8B%A4%EC%9A%B4-%EB%A1%9C%EA%B7%B8)
 - [Cloud Wiki - 부하테스트 결과](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC)
-
+- [Cloud Wiki - Terraform 도입](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-Terraform-%EB%8F%84%EC%9E%85)
 
 🎨 프론트엔드
 
