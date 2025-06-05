@@ -46,6 +46,7 @@
 - [Cloud Wiki - 부하테스트 결과](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC)
 - [Cloud Wiki - Terraform 도입](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-Terraform-%EB%8F%84%EC%9E%85)
 - [Cloud Wiki - Jmeter 도입](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-Jmeter-%EB%8F%84%EC%9E%85)
+- [Cloud Wiki - Signoz 설치 가이드](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/SigNoz-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 🎨 프론트엔드
 
