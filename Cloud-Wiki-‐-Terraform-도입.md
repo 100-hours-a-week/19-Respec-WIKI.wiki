@@ -25,7 +25,7 @@
 │   │   ├── terraform.tfstate
 │   │   ├── terraform.tfvars
 │   │   └── variables.tf
-│   └── prod/                              # 운영 환경 인프라 구성
+│   └── *prod/dev/stage/                              # 운영 환경 인프라 구성
 │       ├── backend.tf
 │       ├── main.tf
 │       ├── providers.tf
