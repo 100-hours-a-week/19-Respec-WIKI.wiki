@@ -106,7 +106,7 @@ activities | Array of Object | 활동 정보 | X
   "nickname": "임솔",
   "final_edu": "고등학교",
   "final_status": "졸업",
-  "desired_job": "백엔드 개발자",
+  "desired_job": "인터넷·IT",
   "universities": [
     {
       "school_name": "서울대학교",
@@ -239,7 +239,7 @@ filelink | String | 포트폴리오 URL | X
   "nickname": "임솔",
   "final_edu": "고등학교",
   "final_status": "졸업",
-  "desired_job": "백엔드 개발자",
+  "desired_job": "인터넷·IT",
   "universities": [
     {
       "school_name": "서울대학교",
