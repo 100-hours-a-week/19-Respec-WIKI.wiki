@@ -26,7 +26,7 @@ Tailwind CSS
 Axios: JWT 토큰 자동 관리 및 API 통신
 React Router: SPA 라우팅 및 권한 기반 접근 제어
 
-백엔드
+# 백엔드
 Java 21 + Spring Boot 3.4.5
 문제 정의
 
