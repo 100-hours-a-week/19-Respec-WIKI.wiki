@@ -1,11 +1,11 @@
-# 3-Tier 아키텍처 설계
+# 3️⃣-Tier 아키텍처 설계
 
-## 도입
+## 📌 도입
 이 문서는 안정성과 확장성을 고려한 웹 서비스의 3-Tier 아키텍처를 정의합니다.
 
 ---
 
-## 1. 프론트엔드 계층 (Presentation Layer)
+## 📱 프론트엔드 계층 (Presentation Layer)
 
 - **서비스 구성**: `CloudFront + S3`
 - **역할**: 정적 파일(React) 제공
@@ -21,7 +21,7 @@
 
 
 
-### 🪣 S3 설정 
+### 🗑️ S3 설정 
 
 
 ✅ 모든 퍼블릭 액세스 차단 설정
@@ -72,7 +72,7 @@
 ---
 
 
-## 2. 백엔드 계층 (Application Layer)
+## ⚙️ 백엔드 계층 (Application Layer)
 
 - **서비스 구성**: `EC2 + Docker + ECR + CodeDeploy`
 - **역할**: REST API 제공
@@ -85,7 +85,7 @@
 
 ---
 
-## 3. 데이터베이스 계층 (Data Layer)
+## 🔐 데이터베이스 계층 (Data Layer)
 
 - **서비스 구성**: `RDS (MySQL or PostgreSQL)`
 - **역할**: 사용자 정보 및 서비스 데이터 저장
@@ -96,7 +96,7 @@
 
 ---
 
-## 4. AI 모듈
+## 🦿 AI 모듈
 
 - **서비스 구성**: `GCP Cloud Run + Cloud SQL` (또는 Vertex AI, GPU VM)
 - **역할**: LLM, OCR 등의 AI 추론 API 제공
@@ -107,7 +107,7 @@
 
 ---
 
-## 5. 공통 구성 요소
+## 공통 구성 요소
 
 - **DNS**: `Route 53`을 통한 도메인 매핑
 - **인증서**: `ACM`을 통해 HTTPS 적용
