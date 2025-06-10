@@ -5,6 +5,9 @@
 
 ---
 
+## VPC 설정 
+
+
 ## 📱 프론트엔드 계층 (Presentation Layer)
 
 - **서비스 구성**: `CloudFront + S3`
@@ -17,6 +20,8 @@
   - 사용자 도메인 연결: Route 53 + ACM 인증서 사용
   - Route 53 Alias 활성화 후 cloudFront url 기입
 
+
+### ❗️ CloudFront 설정
 
 
 
