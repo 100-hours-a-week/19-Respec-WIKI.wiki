@@ -21,7 +21,7 @@
   - Route 53 Alias 활성화 후 cloudFront url 기입
 
 
-### ❗️ CloudFront 설정
+### 📈 CloudFront 설정
 
 
 
