@@ -8,7 +8,7 @@
 ## 1. 프론트엔드 계층 (Presentation Layer)
 
 - **서비스 구성**: `CloudFront + S3`
-- **역할**: 정적 파일(HTML, CSS, JS) 제공
+- **역할**: 정적 파일(React) 제공
 - **보안**: 
   - CloudFront를 통한 HTTPS 제공
   - S3 버킷은 `public access block`, `CloudFront Origin Access Control (OAC)` 사용
@@ -16,7 +16,37 @@
   - CloudFront 캐싱 정책 설정
   - 사용자 도메인 연결: Route 53 + ACM 인증서 사용
 
+
+CloudFront 가 S3에 접근할 수 있도록 정책 생성
+
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowCloudFrontServicePrincipal",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "cloudfront.amazonaws.com"
+            },
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::specranking-fe-dev/*",
+            "Condition": {
+                "StringEquals": {
+                    "AWS:SourceArn": "arn:aws:cloudfront::115313776476:distribution/EXCG7KHTR8021"
+                }
+            }
+        }
+    ]
+}
+
+```
+
+
+
 ---
+
 
 ## 2. 백엔드 계층 (Application Layer)
 
