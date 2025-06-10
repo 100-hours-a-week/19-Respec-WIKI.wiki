@@ -15,9 +15,9 @@
 - **기타**:
   - CloudFront 캐싱 정책 설정
   - 사용자 도메인 연결: Route 53 + ACM 인증서 사용
+  - Route 53 Alias 활성화 후 cloudFront url 기입
 
-
-CloudFront 가 S3에 접근할 수 있도록 정책 생성
+### 📁 CloudFront 가 S3에 접근할 수 있도록 정책 생성
 
 
 ```
@@ -42,6 +42,7 @@ CloudFront 가 S3에 접근할 수 있도록 정책 생성
 }
 
 ```
+
 
 
 
