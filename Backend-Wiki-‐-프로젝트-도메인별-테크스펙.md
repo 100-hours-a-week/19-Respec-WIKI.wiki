@@ -1,9 +1,433 @@
-### Kaile Part
-`추후 추가 예정`
-- 인증 인가
-- 알림
-- 댓글
-- 즐겨찾기
+### Kylie Part
+
+<details>
+<summary>사용자 도메인</summary>
+
+## 1. 배경
+- 목표
+
+  사용자 프로필 및 계정 관리 시스템을 구축해 안정적인 사용자 경험을 제공한다.
+
+- 문제 정의
+
+  자신의 스펙이 모두에게 공개되는 것에 부담을 느끼는 사용자도 있을 수 있기 때문에 스펙 공개/비공개 설정 기능이 필요하다.
+
+- 가설
+
+  간편한 카카오 소셜 로그인, 유연한 프로필 설정, 스펙 공개/비공개 설정을 통해 사용자의 서비스 접근을 용이하게 하고 참여도를 높일 수 있을 것이다.
+
+<br/>
+
+## 2. 목표가 아닌 것
+- 다중 소셜 로그인 지원
+- 이메일/비밀번호 활용한 일반 로그인 지원
+
+<br/>
+
+## 3. 설계 및 기술 자료
+## 3-1. ERD / DDL
+- ERD
+
+  `user` : 로그인한 사용자 정보 (닉네임, 프로필이미지url, 생성일, 수정일 등)
+
+- DDL
+
+<br/>
+
+## 3-2. API 명세
+### 회원가입 API
+- `POST /api/users`
+- **쿼리파라미터**: `kakaoAccessToken`
+- **권한**: 인증 필요 없음. 모든 사용자 접근 가능
+- **요청 헤더**: -
+- **요청 바디**: 닉네임(필수), 프로필이미지(선택)
+- **요청 처리 로직**
+    - 닉네임 유효성 검증 (nickname 존재 여부, 길이 제한, 조건 제한)
+    - 닉네임 중복 확인 (index 활용)
+    - 프로필 이미지 처리 (이미지 파일 형식 및 크기에 대한 유효성 검증, AWS S3 업로드 및 URL 생성, 이미지 미업로드 시 기본 이미지 URL 할당)
+    - `user` 테이블에 신규 사용자 정보 저장
+    - 기본값 설정: role=`”ROLE_USER”`, status=`”ACTIVE”`, is_open_spec=`1`
+    - 회원가입 시 시간으로 create_at, update_at 설정
+    - 회원가입 시 user_id, password 자동 생성
+    - JWT 토큰 생성 및 만료 시간 설정
+- **응답 처리**
+    - 회원가입 성공 시 access 토큰, refresh 토큰 및 사용자 기본 정보 반환
+    - 유효하지 않은 입력 데이터 - `400 Bad Request`
+    - 인증 실패 - `401 Unauthorized`
+    - 중복된 닉네임 - `409 Conflict`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 내 정보 수정 API
+- `PATCH /api/users/me`
+- **쿼리파라미터**: -
+- **권한**: 로그인한 사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: 닉네임, 프로필이미지
+- **요청 처리 로직**
+    - JWT 토큰으로 사용자 인증
+    - 닉네임 유효성 검증 (nickname 존재 여부, 길이 제한, 조건 제한)
+    - 닉네임 중복 확인 (index 활용)
+    - 프로필 이미지 변경 요청 처리 (기존 이미지 파일 삭제, 새 이미지 유효성 검증 및 S3 업로드)
+    - 변경된 데이터로 `user` 테이블 업데이트 및 update_at 갱신
+- **응답 처리**
+    - 업데이트 성공 시 변경된 사용자 정보 반환
+    - 유효하지 않은 입력 데이터 - `400 Bad Request`
+    - 인증 실패 - `401 Unauthorized`
+    - 중복된 닉네임 - `409 Conflict`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 사용자 기본정보 조회 API
+- `GET /api/users/{userId}`
+- **쿼리파라미터**: -
+- **권한**: 로그인한 사용자 or 공개 설정된 타사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: -
+- **요청 처리 로직**
+    - JWT 토큰으로 요청한 사용자 인증 정보 확인
+    - 대상 사용자 정보 조회 (`user` 테이블에서 id 일치하는 레코드 조회)
+    - 자신의 정보 조회인 경우, 모든 정보 접근 가능
+    - 타인의 정보 조회인 경우, is_open_spec = `1`일 때만 모든 정보 접근 가능
+- **응답 처리**
+    - 조회 성공 시 사용자 기본 정보 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 비공개 프로필 접근 - `403 Forbidden`
+    - 존재하지 않는 사용자 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+<br/>
+
+## 3-3. 기술 스택
+- Backend: Java / Spring Boot
+- Database: MySQL
+- Authentication: JWT, OAuth 2.0 (Kakao)
+- File Storage: AWS S3
+
+<br/>
+
+## 4. 이외 고려사항
+- 보안
+    - JWT 토큰은 적절한 만료 시간을 설정하여 보안 위험을 줄인다.
+    - 프로필 이미지 URL에 무작위 식별자를 포함하여 무단 접근을 방지한다.
+- 성능
+    - 닉네임 필드에 index를 적용해 검색 성능을 향상시킨다.
+- 데이터 처리
+    - 프로필 이미지 업로드 시 적절한 크기 제한 및 형식 검증을 수행한다.
+    - 닉네임은 최대 50자로 제한하며 중복 방지를 위한 유효성 검사를 수행한다.
+
+<br/>
+
+## 5. 함께 논의하고 싶은 내용
+- 사용자 상태 전환 로직
+    - 휴면 계정 전환 기준에 대한 논의 필요
+- 프로필 이미지 관리
+    - 프로필 이미지 변경 시 이전 이미지 파일 삭제/보관 정책에 대한 논의 필요
+
+<br/>
+
+## 6. 용어 정의
+- 수정일 (update_at)
+    - 회원정보 수정일 혹은
+- 사용자 상태 (status)
+    - `ACTIVE`: 활성 계정
+    - `SLEEP`: 휴면 계정. 일정 기간 이상 접속하지 않은 것.
+    - `WITHDRAWN`: 탈퇴 계정
+- 스펙 공개 여부 (is_open_spec)
+    - `0`: 비공개
+    - `1`: 공개
+
+</details>
+
+
+<details>
+<summary>즐겨찾기 도메인</summary>
+
+## 1. 배경
+- **목표**
+  
+  사용자가 관심 있는 스펙을 즐겨찾기로 등록하고 관리할 수 있는 기능 제공
+
+- **문제 정의**
+  
+  사용자들이 자주 방문하거나 관심 있는 스펙을 쉽게 찾고 접근할 수 있는 방법 필요
+
+- **가설**
+  
+  즐겨찾기 기능 도입으로 사용자 경험과 편의성이 향상될 것이다.
+
+<br/>
+
+## 2. 목표가 아닌 것
+- 즐겨찾기 항목에 대한 알림 기능
+
+<br/>
+
+## 3. 설계 및 기술 자료
+## 3-1. ERD / DDL
+- ERD
+  
+  `bookmark`: 등록된 모든 즐겨찾기 정보 (사용자 id, 스펙 id, 생성일 등)
+
+- DDL
+
+<br/>
+
+## 3-2. API 명세
+### 즐겨찾기 등록
+- `POST /api/specs/{specId}/bookmarks`
+- **쿼리파라미터**: -
+- **권한**: 로그인한 사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: -
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 id 추출 및 인증 처리 `findById`
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 현재 로그인한 사용자 id와 스펙 id가 즐겨찾기 테이블에 이미 존재하는지 확인 `findByUserIdAndSpecId`
+        
+        ✏️ **findBy**는 select 쿼리를 날리고 **existsBy**는 count 쿼리를 날리기 때문에 findBy가 더 빠르다.
+        
+    - 존재하지 않으면 사용자 id, 스펙 id, 생성일을 즐겨찾기 테이블에 추가 `save`
+- **응답 처리**
+    - 등록 성공 시 bookmarkId, userId, createdAt 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 대상 스펙 없음 - `404 Not Found`
+    - 이미 즐겨찾기 등록된 스펙 - `409 Conflict`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 즐겨찾기 해제
+- `DELETE /api/specs/{specId}/bookmarks/{bookmarkId}`
+- **쿼리파라미터**: -
+- **권한**: 로그인한 사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: -
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 id 추출 및 인증 처리 `findById`
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 현재 로그인한 사용자 id와 스펙 id가 즐겨찾기 테이블에 존재하는지 확인 `findByUserIdAndSpecId`
+    - 존재하면 해당 데이터를 즐겨찾기 테이블에서 삭제 `delete`
+- **응답 처리**
+    - 해제 성공 시 bookmarkId, userId 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 대상 스펙 없음 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 즐겨찾기 목록 조회
+- `GET /api/bookmarks`
+- **쿼리파라미터**
+    - `cursor`: 마지막으로 조회한 bookmark id (첫 페이지 요청 시 생략)
+    - `limit`: 한 번에 조회할 항목 수 (기본값: 10)
+    
+    ✏️ **offset 기반 페이지네이션**은 앞의 데이터를 모두 읽은 후에 다음 데이터를 가져오는 방식이라 **cursor 기반 페이지네이션**과 비교하여 성능 저하가 발생한다.
+    
+- **권한**: 로그인한 사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: -
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 추출 및 인증 처리
+    - 커서 id 이후의 데이터를 limit 값만큼 조회 + 최신순 정렬
+        - `QueryDSL` + `bookmark.createdAt DESC` 정렬
+        - 즐겨찾기와 연관된 스펙 및 사용자 정보를 함께 조회 `JOIN fetch`
+    - 다음 페이지 유무 확인 및 응답 데이터 구성
+- **응답 처리**
+    - 조회 성공 시 bookmarks, hasNext, nextCursor 반환
+        - `bookmarks`: 즐겨찾기 목록 (bookmarkId, 사용자 정보, 사용자의 스펙 정보)
+        - `hasNext`: 다음 페이지 존재 여부
+        - `nextCursor`: 다음 페이지 조회를 위한 커서 값
+    - 인증 실패 - `401 Unauthorized`
+    - 서버 오류 - `500 Internal Server Error`
+
+<br/>
+
+## 3-3. 기술 스택
+- Backend: Java / Spring Boot
+- Database: MySQL
+- Authentication: JWT
+- QueryDSL
+
+<br/>
+
+## 4. 이외 고려사항
+x
+
+<br/>
+
+## 5. 함께 논의하고 싶은 내용
+- 즐겨찾기 목록에 대한 정렬 기준 제공 여부 : 최신순, 순위 높은 순
+
+<br/>
+
+## 6. 용어 정의
+x
+
+</details>
+
+
+<details>
+<summary>댓글 도메인</summary>
+
+## 1. 배경
+- 목표
+
+  사용자들이 타사용자의 스펙 정보를 확인한 후 댓글 및 대댓글을 통해 의견을 교환하고 소통할 수 있는 기능 제공
+
+- 문제 정의
+
+  스펙 정보에 대한 소통과 논의를 위한 댓글 기능 및 댓글 활동에 대한 알림 시스템 필요
+
+- 가설
+
+  댓글 및 알림 기능을 통해 사용자 참여도와 상호작용이 증가하여 더 활발한 커뮤니티 형성에 기여할 것이다.
+
+<br/>
+
+## 2. 목표가 아닌 것
+- 댓글에 대한 좋아요 기능
+- 대댓글 depth 2 이상 지원
+- 댓글 내 멘션 기능
+- 파일 첨부 기능
+
+<br/>
+
+## 3. 설계 및 기술 자료
+## 3-1. ERD / DDL
+- ERD
+
+  `comment` : 댓글 및 대댓글 정보 (스펙 id, 부모 댓글 id, 내용, 댓글 그룹, depth 등)
+
+  `notification` : 알림 정보 (사용자 id, 알림 타겟 타입, 알림 타겟 id 등)
+
+- DDL
+
+<br/>
+
+## 3-2. API 명세
+### 댓글 작성
+- `POST /api/specs/{specId}/comments`
+- **쿼리파라미터**: -
+- **권한**: 로그인한 사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: 내용 (필수)
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 id 추출 및 인증 처리 `findById`
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 댓글 저장 `save`
+    - bundle을 자신의 id로 업데이트 `getId` → `setBundle` → `save`
+    - 스펙 소유자에게 알림 발송 (댓글 작성자가 본인이 아닐 경우에만) `getUserId` + `getId` + `NotificationType.COMMENT` → `createNotification` → `sendRealtimeNotification`
+- **응답 처리**
+    - 생성 성공 시 댓글 정보 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 대상 스펙 없음 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 대댓글 작성
+- `POST /api/specs/{specId}/comments/{commentId}/replies`
+- **쿼리파라미터**: -
+- **권한**: 로그인한 사용자
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: 내용 (필수)
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 id 추출 및 인증 처리 `findById`
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 요청받은 부모 댓글이 루트 댓글로 존재하는지 확인 `findById` → `getDepth`
+    - 대댓글 저장 `save`
+    - 스펙 소유자에게 알림 발송 (댓글 작성자가 본인이 아닐 경우에만) `getUserId` + `getId` + `NotificationType.COMMENT` → `createNotification` → `sendRealtimeNotification`
+- **응답 처리**
+    - 생성 성공 시 댓글 정보 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 대상 스펙 or 부모댓글 없음 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 댓글 수정
+- `PUT /api/specs/{specId}/comments/{commentId}`
+- **쿼리파라미터**: -
+- **권한**: 댓글 작성자 본인
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: 내용 (필수)
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 id 추출 및 인증 처리 `findById`
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 요청받은 commentId가 존재하는지 확인 `findById`
+    - 해당 댓글 작성자인지 확인 `getUserId` → `equals`
+    - 댓글 수정 및 저장 `getContent` → `setContent` → `save`
+- **응답 처리**
+    - 수정 성공 시 댓글 정보 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 댓글 수정 권한 없음 - `403 Forbidden`
+    - 대상 스펙 or 댓글 없음 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 댓글 삭제
+- `DELETE /api/specs/{specId}/comments/{commentId}`
+- **쿼리파라미터**: -
+- **권한**: 댓글 작성자 본인
+- **요청 헤더**: `Authorization: Bearer <token>`
+- **요청 바디**: -
+- **요청 처리 로직**
+    - JWT 토큰에서 사용자 id 추출 및 인증 처리 `findById`
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 요청받은 commentId가 존재하는지 확인 `findById`
+    - 해당 댓글 작성자인지 확인 `getUserId` → `equals`
+    - 댓글 소프트 삭제 처리 `setDeletedAt` → `save`
+- **응답 처리**
+    - 삭제 성공 시 댓글 정보 반환
+    - 인증 실패 - `401 Unauthorized`
+    - 댓글 삭제 권한 없음 - `403 Forbidden`
+    - 대상 스펙 or 댓글 없음 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+### 댓글 목록 조회
+- `GET /api/specs/{specId}/comments`
+- **쿼리파라미터**
+    - `page`: 마지막으로 조회한 bookmark id (기본값: 0)
+    - `size`: 한 번에 조회할 댓글 수 (기본값: 10)
+- **권한**: 모든 사용자
+- **요청 헤더**: `Authorization: Bearer <token>` (선택적)
+- **요청 바디**: -
+- **요청 처리 로직**
+    - 요청받은 specId가 존재하는지 확인 `findById`
+    - 페이지네이션을 적용하여 루트 댓글 조회 `findBySpecIdAndDepthOrderByIdDesc(specId, 0, pageable)`
+    - 페이지에 포함된 루트 댓글의 id 목록 추출 `getContent` → `getId`
+    - 추출한 루트 댓글 id들을 부모로 가진 대댓글 조회 `findByParentCommentIdInOrderByCreatedAtAsc` → `getContent`
+    - 부모 댓글에 따른 대댓글 매핑
+    - 페이지네이션 정보 구성 (총 페이지 개수와 현재 페이지 번호) `getTotalPages` + `getNumber`
+- **응답 처리**
+    - 조회 성공 시 댓글 목록 정보 반환
+    - 대상 스펙 없음 - `404 Not Found`
+    - 서버 오류 - `500 Internal Server Error`
+
+<br/>
+
+## 3-3. 기술 스택
+- Backend: Java / Spring Boot
+- Database: MySQL
+- Authentication: JWT
+- QueryDSL
+- Spring WebSocket + STOMP
+- SockJS
+
+<br/>
+
+## 4. 이외 고려사항
+- 페이지네이션 전략
+    - 한 페이지 당 댓글 10개씩 확인 가능
+    - 페이지 네비게이션 바에는 5개의 페이지씩 표시됨
+    - 댓글은 최신순 정렬
+    - 같은 bundle 내 대댓글은 오래된 순으로 정렬
+- 대댓글 깊이
+    - 대댓글의 깊이는 1만 가능
+    - 동일 루트 댓글에 여러 개의 대댓글이 달릴 수 있음 (depth는 모두 1)
+
+<br/>
+
+## 5. 함께 논의하고 싶은 내용
+- 대댓글 생성 시 댓글 작성자에게 알림을 줄지 여부에 대한 논의
+
+<br/>
+
+## 6. 용어 정의
+- `bundle`: 댓글 그룹을 나타내는 식별자. 루트 댓글의 id와 동일
+- `depth`: 댓글 계층 구조를 나타내는 값 (0: 루트 댓글, 1: 대댓글)
+
+</details>
 
 ***
 
