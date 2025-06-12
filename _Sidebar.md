@@ -5,7 +5,8 @@
 - [Roadmap](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Roadmap)
 - [WHY - 왜 이 기술을 써야 했는가? 다른 대안은?](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/WHY-%EC%99%9C-%EC%9D%B4-%EA%B8%B0%EC%88%A0%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%96%88%EB%8A%94%EA%B0%80%3F-%EB%8B%A4%EB%A5%B8-%EB%8C%80%EC%95%88%EC%9D%80%3F)
 - [트러블 슈팅 로그](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%EB%A1%9C%EA%B7%B8)   
-- [서비스 사용자 피드백]()
+- [서비스 사용자 피드백](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%ED%94%BC%EB%93%9C%EB%B0%B1)
+
 🤖 AI
 
 - [1단계 API](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-API)
