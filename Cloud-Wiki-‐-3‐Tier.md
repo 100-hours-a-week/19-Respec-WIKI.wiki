@@ -31,12 +31,15 @@ VPC(Virtual Private Cloud)는 클라우드 내에서 사용자만의 격리된 �
 ## ⚙️ 라우팅 테이블
 라우팅 테이블은 트래픽의 흐름을 제어합니다.
 
+
 - **퍼블릭 라우팅 테이블**
+  - 이름: specranking-prod-public-rt
   - 대상: `0.0.0.0/0`
   - 타겟: 인터넷 게이트웨이 (prod-igw, `igw-0d6294545abb09322`)
   - 연결된 서브넷: `prod-public-subnet-a`, `prod-public-subnet-c`
 
 - **프라이빗 라우팅 테이블**
+  - 이름: specranking-prod-private-rt
   - 대상: `0.0.0.0/0`
   - 타겟: NAT 게이트웨이 (prod-nat, `nat-0a64912e3553832b3`)
   - 연결된 서브넷: `prod-private-subnet-a`, `prod-private-subnet-c`
