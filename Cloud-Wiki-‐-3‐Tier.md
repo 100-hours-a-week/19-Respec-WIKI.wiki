@@ -5,7 +5,67 @@
 
 ---
 
-## VPC 설정 
+# 🌐 VPC 네트워크 구성
+
+## 🛜 VPC 설정
+VPC(Virtual Private Cloud)는 클라우드 내에서 사용자만의 격리된 네트워크 환경을 구성하는 핵심 요소입니다.
+
+- **CIDR 블록**: `10.0.0.0/16` (예시)
+- **이름**: `specranking-prod-vpc`
+- **기능**: 퍼블릭/프라이빗 서브넷 분리, 보안 제어, 라우팅 관리 등
+
+## 🔗 서브넷 설정
+서브넷은 VPC 내에서 IP 주소 범위를 세분화하여 리소스를 그룹화하는 단위입니다.
+
+| 서브넷 이름     | CIDR 블록      | 유형       | 가용 영역     |
+|----------------|----------------|------------|----------------|
+| prod-public-subnet-a | 10.0.1.0/24    | Public     | ap-northeast-2a |
+| prod-public-subnet-c | 10.0.2.0/24    | Public     | ap-northeast-2c |
+| prod-private-subnet-a | 10.0.11.0/24 | Private    | ap-northeast-2a |
+| prod-private-subnet-a | 10.0.12.0/24 | Private    | ap-northeast-2a |
+| prod-private-subnet-c | 10.0.21.0/24 | Private    | ap-northeast-2c |
+| prod-private-subnet-a | 10.0.22.0/24 | Private    | ap-northeast-2c |
+
+> 퍼블릭 서브넷은 인터넷 게이트웨이와 연결되어 외부와 통신 가능, 프라이빗 서브넷은 NAT 게이트웨이를 통해 제한적 통신 가능.
+
+## ⚙️ 라우팅 테이블
+라우팅 테이블은 트래픽의 흐름을 제어합니다.
+
+- **퍼블릭 라우팅 테이블**
+  - 대상: `0.0.0.0/0`
+  - 타겟: 인터넷 게이트웨이 (prod-igw, `igw-0d6294545abb09322`)
+  - 연결된 서브넷: `prod-public-subnet-a`, `prod-public-subnet-c`
+
+- **프라이빗 라우팅 테이블**
+  - 대상: `0.0.0.0/0`
+  - 타겟: NAT 게이트웨이 (prod-nat, `nat-0a64912e3553832b3`)
+  - 연결된 서브넷: `prod-private-subnet-a`, `prod-private-subnet-c`
+
+## 📡 네트워크 연결
+
+### 인터넷 게이트웨이 (IGW)
+- 퍼블릭 서브넷에서 인터넷으로 나가기 위한 리소스
+- VPC에 연결 후 퍼블릭 라우팅 테이블에 등록
+
+### NAT 게이트웨이
+- 프라이빗 서브넷이 인터넷으로 나갈 수 있도록 지원
+- 퍼블릭 서브넷에 생성되며 Elastic IP와 연결
+
+### VPC 피어링 (선택 사항)
+- 다른 VPC와의 통신을 위한 설정
+- 각 VPC 간 라우팅 테이블에 경로 추가 필요
+
+---
+
+> 🔐 보안 그룹과 네트워크 ACL 설정도 병행하여 네트워크 보안을 강화할 수 있습니다.
+
+
+# ALB
+
+
+
+# RDS
+
 
 
 ## 📱 프론트엔드 계층 (Presentation Layer)
