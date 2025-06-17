@@ -2,7 +2,7 @@
 스펙 API는 다음의 엔드포인트를 제공합니다:
 
 JSON 형식으로 스펙을 입력받는 `POST /spec/v1/post`, `POST /spec/v2/post`   
-JSON 형식으로 포트폴리오의 텍스트 값을 불러오는 `POST /spec/portfolio`  
+JSON 형식으로 포트폴리오의 텍스트 값을 불러오는 `POST /ocrspec`  
 
 V1: 
 - 웹페이지의 입력데이터를 LLM에 전송하여 점수를 측정합니다   
@@ -198,7 +198,6 @@ activities | Array of Object | 활동 정보 | X
 └ name | String | 활동 이름 또는 기관명 | X
 └ role | String | 역할 또는 직책 | X
 └ award | String | 수상 내역 (해당 시) | X
-filelink | String | 포트폴리오 URL | X
 
 
 <details>
@@ -281,8 +280,7 @@ filelink | String | 포트폴리오 URL | X
       "role": "임원",
       "award": "우수상"
     }
-  ],
-  "filelink": "S3 URL/임솔_포트폴리오"
+  ]
 }
 ```
 </details>
@@ -326,13 +324,12 @@ message | String | 사용자에게 보여줄 수 있는 오류 메시지
 message | String | 서버에서 예기치 못한 오류가 발생했습니다.
 
 # 포트폴리오 PDF 입력
-엔드포인트: `POST /spec/portfolio`   
-용도: 사용자의 포트폴리오 정보가 담긴 PDF 파일을 URL로 접근한다.   
+엔드포인트: `POST /ocrspec `   
+용도: 사용자의 이력서 정보가 담긴 PDF 파일을 URL로 접근한다.   
 
 ## 요청
 필드 | 타입 | 설명 | 필수
 -- | -- | -- | --
-nickname | String | 사용자 닉네임 | O
 filelink | String | S3에 저장된 PDF URL | O
 
 <details>
@@ -340,7 +337,6 @@ filelink | String | S3에 저장된 PDF URL | O
 
 ```json
 {
-  "nickname": "임솔",
   "filelink": "S3 URL/임솔_포트폴리오"
 }
 ```
@@ -350,8 +346,24 @@ filelink | String | S3에 저장된 PDF URL | O
 ## 성공 (200 OK)
 이름 | 타입 | 설명 
 -- | -- | -- 
-nickname | String | 사용자 닉네임 
-detail | String | 포트폴리오 내용 
+universities | Array of Object | 대학교 관련 정보 
+└ school_name | String | 학교 이름 
+└ degree | String | 학위 (아래 선택 목록 확인) 
+└ major | String | 전공 
+└ gpa | Number | 학점 
+└ gpa_max | Number | 최대 학점 
+careers | Array of Object | 경력 정보 
+└ company | String | 근무한 회사 이름 
+└ role | String | 직무 또는 역할 
+└ work_month | Number | 근무 개월 
+certificates | Array of String | 자격증 목록 
+languages | Array of Object | 외국어 시험 정보 
+└ test | String | 시험명 (아래 선택 목록 확인) 
+└ score_or_grade | String | 점수 또는 등급 
+activities | Array of Object | 활동 정보 
+└ name | String | 활동 이름 또는 기관명 
+└ role | String | 역할 또는 직책 
+└ award | String | 수상 내역 (해당 시) 
 
 
 <details>
@@ -360,7 +372,51 @@ detail | String | 포트폴리오 내용
 ```json
 {
   "nickname": "임솔",
-  "detail": "가나다라마바사"
+  "final_edu": "고등학교",
+  "final_status": "졸업",
+  "desired_job": "인터넷·IT",
+  "universities": [
+    {
+      "school_name": "서울대학교",
+      "degree": "학사",
+      "major": "경영학과",
+      "gpa": 3.9,
+      "gpa_max": 4.3
+    }
+  ],
+  "careers": [
+    {
+      "company": "삼성 SDS",
+      "role": "인턴",
+      "work_month": 6
+    }
+  ],
+  "certificates": [
+    "AMA 마케팅 자격증",
+    "MS Office"
+  ],
+  "languages": [
+    {
+      "test": "TOEIC",
+      "score_or_grade": "950"
+    },
+    {
+      "test": "OPIC",
+      "score_or_grade": "IH"
+    }
+  ],
+  "activities": [
+    {
+      "name": "대학생 마케팅 동아리",
+      "role": "임원",
+      "award": ""
+    },
+    {
+      "name": "대학생 마케팅 공모전",
+      "role": "임원",
+      "award": "우수상"
+    }
+  ]
 }
 ```
 </details>
