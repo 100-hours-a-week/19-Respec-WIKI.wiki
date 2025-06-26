@@ -15,7 +15,9 @@
 
 
 ## STEP 3. 차이점에서 맞지 않은 부분 dump 와 비교 후 수동 생성
-📦 db
+
+
+📦 RDS
 ┣ 📂 changelogs
 ┃ ┣ 📜 db.changelog-master.yaml
 ┃ ┣ 📜 V1__init_schema.sql
@@ -23,9 +25,7 @@
 ┗ 📂 manual
 ┣ 📜 manual_2025-06-25_add_index.sql
 
-yaml
-복사
-편집
+
 
 ---
 
@@ -51,8 +51,6 @@ V<버전번호>__<설명>.sql
 
 적용 방법: 운영 또는 스테이징 DB에서 직접 실행
 
-sql
-복사
-편집
+
 -- manual_2025-06-25_add_index.sql
 ALTER TABLE user ADD INDEX idx_user_email (email);
