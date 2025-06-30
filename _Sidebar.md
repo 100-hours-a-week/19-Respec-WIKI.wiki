@@ -51,7 +51,7 @@
 - [Cloud Wiki - Signoz 설치 가이드](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/SigNoz-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
 - [Cloud Wiki - 3-Tier](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-3%E2%80%90Tier)
 - [Cloud Wiki - DB 마이그레이션(RDS 전환)](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98(RDS-%EC%A0%84%ED%99%98))
-
+- [Cloud Wiki - Kafka burrow 모니터링](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-Kafka-burrow-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81)
 
 🎨 프론트엔드
 
