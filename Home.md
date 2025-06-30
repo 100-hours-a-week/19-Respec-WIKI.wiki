@@ -1,6 +1,6 @@
 # 🟦 스펙랭킹 (SpecRanking) 
 
-<img src="https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/스펙랭킹%20로고.png" alt="스펙랭킹 로고" width="40"/>
+<img src="https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/스펙랭킹%20로고.png" alt="스펙랭킹 로고" width="300"/>
 
 
 > **취업 준비생을 위한 스펙 분석 & 랭킹 비교 서비스**  
