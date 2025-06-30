@@ -1,4 +1,4 @@
-# 🟦 스펙랭킹 (SpecRanking) 
+# 🔊 스펙랭킹 (SpecRanking) 
 
 <img src="https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/스펙랭킹%20로고.png" alt="스펙랭킹 로고" width="300"/>
 
