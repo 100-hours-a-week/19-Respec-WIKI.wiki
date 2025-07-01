@@ -346,6 +346,8 @@ filelink | String | S3에 저장된 PDF URL | O
 ## 성공 (200 OK)
 이름 | 타입 | 설명 
 -- | -- | -- 
+final_edu | String | 사용자의 최종학력 
+final_status | String | 사용자의 최종학력의 상태 
 universities | Array of Object | 대학교 관련 정보 
 └ school_name | String | 학교 이름 
 └ degree | String | 학위 (아래 선택 목록 확인) 
@@ -371,10 +373,8 @@ activities | Array of Object | 활동 정보
 
 ```json
 {
-  "nickname": "임솔",
   "final_edu": "고등학교",
   "final_status": "졸업",
-  "desired_job": "인터넷·IT",
   "universities": [
     {
       "school_name": "서울대학교",
