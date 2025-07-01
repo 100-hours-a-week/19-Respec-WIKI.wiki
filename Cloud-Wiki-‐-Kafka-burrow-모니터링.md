@@ -51,7 +51,7 @@ address = ":8000"
 
 ```
 
-###3. Burrow Exporter 실행
+### 3. Burrow Exporter 실행
 
 ```
 ./burrow_exporter --burrow.http.uri=http://localhost:8000
