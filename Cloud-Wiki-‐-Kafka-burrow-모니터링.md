@@ -4,9 +4,7 @@
 
 Kafka → Burrow → Burrow Exporter → Prometheus → Grafana
 
-pgsql
-복사
-편집
+Burrow 와 Burrow Exporter 간의 버전이 맞지 않아 burrow_exporter.py로 따로 추출해서 연동
 
 ## 🔧 사용 기술 스택
 
@@ -30,24 +28,40 @@ pgsql
 ### 2. Burrow 설정 (`burrow.toml`)
 
 ```toml
+
+[general]
+logconfig = ""
+pidfile = "burrow.pid"
+
 [zookeeper.default]
-servers = ["<ZK_IP>:2181"]
+servers = ["10.0.11.196:2181"]
 timeout = 6
 root-path = "/burrow"
 
 [kafka.local]
-broker = ["<KAFKA_IP>:9092"]
+broker = ["10.0.11.196:9092"]
 zookeeper = "default"
 offsets.topic = "__consumer_offsets"
+group-blacklist = "^console-consumer.*"
+
+
+[cluster.local]
+class-name = "kafka"
+servers = ["10.0.11.196:9092"]
+client-id = "burrow-local"
+topic-refresh = 60
+offset-refresh = 30
 
 [consumer.local]
 class-name = "kafka"
 cluster = "local"
-servers = ["<KAFKA_IP>:9092"]
-group-blacklist = "^console-consumer.*"
+servers = ["10.0.11.196:9092"]
+client-id = "burrow-local"
 
 [httpserver.default]
-address = ":8000"
+address = "0.0.0.0:8000"
+timeout = 300
+
 
 ```
 
@@ -66,7 +80,42 @@ scrape_configs:
       - targets: ['<BURROW_EXPORTER_IP>:9119']
 
 ```
-### 5. Grafana 설정
+### 5. burrow_exporter.py 파일 
+
+```
+from flask import Flask, Response
+import requests
+
+app = Flask(__name__)
+BURROW_ADDR = "http://localhost:8000"
+CLUSTER = "local"
+
+@app.route("/metrics")
+def metrics():
+    res = requests.get(f"{BURROW_ADDR}/v3/kafka/{CLUSTER}/consumer")
+    groups = res.json().get("consumers", [])
+
+    lines = []
+    for group in groups:
+        url = f"{BURROW_ADDR}/v3/kafka/{CLUSTER}/consumer/{group}/status"
+        status = requests.get(url).json().get("status", {})
+        maxlag = status.get("maxlag", {})
+        topic = maxlag.get("topic")
+        partition = maxlag.get("partition")
+        current_lag = maxlag.get("current_lag")
+
+        if topic and partition is not None and current_lag is not None:
+            lines.append(
+                f'burrow_consumer_lag{{group="{group}",topic="{topic}",partition="{partition}"}} {current_lag}'
+            )
+
+    return Response("\n".join(lines), mimetype="text/plain")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=9119)
+
+```
+### 6. Grafana 설정
 
 Prometheus를 데이터 소스로 등록
 
