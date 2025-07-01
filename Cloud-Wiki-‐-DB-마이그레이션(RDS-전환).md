@@ -7,14 +7,20 @@
 - 마이그레이션 과정에서 필요한 변경된 필드 및 삭제된 테이블 파악을 선행함
 
 
+
 ---
+## 마이그레이션 방법 
 
-## STEP 1. MySQL V1 dump V2 dump 생성 
-
-## STEP 2. Liquibase로 차이점 yaml 생성
+### STEP 1. MySQL V1 dump V2 dump 생성 
 
 
-## STEP 3. 차이점에서 맞지 않은 부분 dump 와 비교 후 수동 생성
+### STEP 2. MySQL V2 버전으로 데이터베이스 생성
+
+
+
+### STEP 3. dump 간 테이블/칼럼/제약조건 차이 수동 수정 작업
+
+
 
 
 📦 RDS
