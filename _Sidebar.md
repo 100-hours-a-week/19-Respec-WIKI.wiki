@@ -52,6 +52,7 @@
 - [Cloud Wiki - 3-Tier](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-3%E2%80%90Tier)
 - [Cloud Wiki - DB 마이그레이션(RDS 전환)](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98(RDS-%EC%A0%84%ED%99%98))
 - [Cloud Wiki - Kafka burrow 모니터링](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-Kafka-burrow-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81)
+- [Cloud Wiki - 채팅 기능 Kafka 분산 아키텍쳐 설계 및 설정(https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki-%E2%80%90-%EC%B1%84%ED%8C%85-%EA%B8%B0%EB%8A%A5-Kafka-%EB%B6%84%EC%82%B0-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EC%84%B8%ED%8C%85)
 
 🎨 프론트엔드
 
