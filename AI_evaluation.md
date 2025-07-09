@@ -4,7 +4,7 @@
     "nickname": "김개발",
     "final_edu": "대학교",
     "final_status": "졸업",
-    "desired_job": "인터넷·IT",
+    "desired_job": "인터넷_IT",
     "universities": [
       {
         "school_name": "서울대학교",
@@ -86,7 +86,7 @@
     "nickname": "박마케팅",
     "final_edu": "대학교",
     "final_status": "졸업",
-    "desired_job": "마케팅·광고·홍보",
+    "desired_job": "마케팅_광고_홍보",
     "universities": [
       {
         "school_name": "연세대학교",
@@ -207,7 +207,7 @@
     "nickname": "강영업",
     "final_edu": "대학교",
     "final_status": "졸업",
-    "desired_job": "영업·고객상담",
+    "desired_job": "영업_고객상담",
     "universities": [
       {
         "school_name": "부산대학교",
@@ -245,7 +245,7 @@
         "award": ""
       }
     ]
-  },
+  }
 ```
 ## 결과 4
 ``` json
@@ -349,7 +349,7 @@
         "award": ""
       }
     ]
-  },
+  }
 ```
 ## 결과 6
 ``` json
@@ -362,7 +362,7 @@
     "nickname": "한연구",
     "final_edu": "대학원",
     "final_status": "재학",
-    "desired_job": "연구개발·설계",
+    "desired_job": "연구개발_설계",
     "universities": [
       {
         "school_name": "KAIST",
@@ -412,7 +412,7 @@
         "award": "우수논문상"
       }
     ]
-  },
+  }
 ```
 ## 결과 7
 ``` json
@@ -425,7 +425,7 @@
     "nickname": "신사무",
     "final_edu": "대학교",
     "final_status": "졸업",
-    "desired_job": "경영·사무",
+    "desired_job": "경영_사무",
     "universities": [
       {
         "school_name": "이화여자대학교",
@@ -525,7 +525,7 @@
     "nickname": "이신입",
     "final_edu": "고등학교",
     "final_status": "졸업",
-    "desired_job": "생산·제조",
+    "desired_job": "생산_제조",
     "universities": [],
     "careers": [],
     "certificates": [
