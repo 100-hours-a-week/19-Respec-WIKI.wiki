@@ -146,7 +146,7 @@
     "academic_score_diff": 0,
     "assessment_comparison": {
       "v1_assessment": "대학원 경력을 강조하고 있으며, 롯데와 스타트업에서의 실무経験 또한 인정받았습니다.",
-      "v3_assessment": "숫자, \"assessment\": 핵심평가내용",
+      "v3_assessment": "개선사항 생성 실패",
       "length_diff": 22
     }
   },
@@ -170,7 +170,7 @@
       "certificationScore": 44.00000000000001,
       "languageProficiencyScore": 94.92929292929293,
       "extracurricularScore": 89.41704756720445,
-      "assessment": "숫자, \"assessment\": 핵심평가내용",
+      "assessment": "개선사항 생성 실패",
       "model_version": "v3"
     }
   }
@@ -685,7 +685,7 @@
     "total_score_diff": 0,
     "academic_score_diff": 0,
     "assessment_comparison": {
-      "v1_assessment": "숫자, \"assessment\": 핵심평가내용",
+      "v1_assessment": "개선사항 생성 실패",
       "v3_assessment": "전문분야 자격증 보유와 기획력 입증. 데이터 분석 실습과 프로젝트 관리 경험 보완 필요.",
       "length_diff": 25
     }
@@ -699,7 +699,7 @@
       "certificationScore": 100,
       "languageProficiencyScore": 78.78787878787878,
       "extracurricularScore": 53.51406207035714,
-      "assessment": "숫자, \"assessment\": 핵심평가내용",
+      "assessment": "개선사항 생성 실패",
       "model_version": "v1"
     },
     "v3": {
