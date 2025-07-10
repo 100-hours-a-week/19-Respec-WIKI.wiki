@@ -35,10 +35,10 @@
 
 
 - Kafka Broker 3대 (EC2에 배포)
-- Producer 서버 10대
-- Consumer 서버 10대
+- Producer 서버 3대
+- Consumer 서버 3대
 - 브로커 replication factor = 2
-- VPC 내부에서 보안/네트워크 구성
+
 
 ---
 
