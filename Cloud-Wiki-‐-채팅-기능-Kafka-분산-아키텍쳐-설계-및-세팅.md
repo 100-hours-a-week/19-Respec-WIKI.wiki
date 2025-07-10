@@ -31,7 +31,7 @@
 
 ## 📌 비용 및 스펙을 고려한 Kafka 기반 분산 아키텍처
 
-![image]()
+![image](https://github.com/100-hours-a-week/19-Respec-WIKI/blob/main/Cloud/specrnaking-kafka.png)
 
 
 - Kafka Broker 3대 (EC2에 배포)
