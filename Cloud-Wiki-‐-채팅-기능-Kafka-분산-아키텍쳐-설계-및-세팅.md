@@ -31,6 +31,9 @@
 
 ## 📌 비용 및 스펙을 고려한 Kafka 기반 분산 아키텍처
 
+![image]()
+
+
 - Kafka Broker 3대 (EC2에 배포)
 - Producer 서버 10대
 - Consumer 서버 10대
