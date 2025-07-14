@@ -6,20 +6,30 @@
 - [WHY - 왜 이 기술을 써야 했는가? 다른 대안은?](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/WHY-%EC%99%9C-%EC%9D%B4-%EA%B8%B0%EC%88%A0%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%96%88%EB%8A%94%EA%B0%80%3F-%EB%8B%A4%EB%A5%B8-%EB%8C%80%EC%95%88%EC%9D%80%3F)
 - [트러블 슈팅 로그](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%EB%A1%9C%EA%B7%B8)   
 - [서비스 사용자 피드백](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%ED%94%BC%EB%93%9C%EB%B0%B1)
-
+---
 🤖 AI
 
-- [AI Wiki - API](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-API)
-- [AI Wiki - LLM model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-LLM-model-comparison)
-- [AI Wiki - OCR model comparison](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
-- [AI Wiki - Architecture](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
-- [AI Wiki - LangChain Multi-Step AI Review](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/LangChain-Multi%E2%80%90Step-AI-Review)
-- [AI Wiki - RAG Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/RAG-Design)
-- [AI Wiki - MCP Utilization Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/MCP-Utilization-Design)
-- [AI Wiki - Service Infrastructure Scalability and Monitoring Design](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Service-Infrastructure-Scalability-and-Monitoring-Design)
-- [AI Wiki - Final Integration Design and Retrospective](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki//AI-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
-- [AI Wiki - 마일스톤](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%EB%A7%88%EC%9D%BC%EC%8A%A4%ED%86%A4)
+### 기초 설정
+- [API 명세서](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-API)
+- [시스템 아키텍처](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-Architecture)
 
+### 모델 선정 및 비교
+- [LLM 모델 비교](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-LLM-model-comparison)
+- [OCR 모델 비교](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/AI-ocr-model-comparison)
+- [모델 재선정](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/LLM_model_-comparison)
+- [모델 평가 방법론](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/LLM-as-a-Judge)
+
+### 고급 기능 설계
+- [RAG 시스템 설계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/RAG-Design)
+- [LangChain 멀티스텝 리뷰](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/LangChain-Multi%E2%80%90Step-AI-Review)
+- [MCP 활용 설계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/MCP-Utilization-Design)
+
+### 인프라 및 운영
+- [서비스 확장성 및 모니터링](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Service-Infrastructure-Scalability-and-Monitoring-Design)
+- [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki//AI-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
+- [마일스톤](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/%EB%A7%88%EC%9D%BC%EC%8A%A4%ED%86%A4)
+
+---
 💻 백엔드
 
 - [Backend Wiki](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki)
@@ -29,6 +39,7 @@
 - [Backend Wiki ‐ 프로젝트 도메인별 테크스펙](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki-%E2%80%90-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8%EB%B3%84-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 - [Backend Wiki - 인증인가 설계](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Backend-Wiki-%E2%80%90-%EC%9D%B8%EC%A6%9D%EC%9D%B8%EA%B0%80-%EC%84%A4%EA%B3%84)
 
+---
 ☁️ 클라우드
 
 - [Cloud Wiki ‐ 수동배포](https://github.com/100-hours-a-week/19-Respec-WIKI/wiki/Cloud-Wiki%E2%80%90-1단계)
