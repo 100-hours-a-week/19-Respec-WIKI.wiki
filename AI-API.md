@@ -106,7 +106,7 @@ activities | Array of Object | 활동 정보 | X
   "nickname": "임솔",
   "final_edu": "고등학교",
   "final_status": "졸업",
-  "desired_job": "인터넷·IT",
+  "desired_job": "인터넷_IT",
   "universities": [
     {
       "school_name": "서울대학교",
@@ -129,11 +129,11 @@ activities | Array of Object | 활동 정보 | X
   ],
   "languages": [
     {
-      "test": "TOEIC",
+      "test": "TOEIC_ENGLISH",
       "score_or_grade": "950"
     },
     {
-      "test": "OPIC",
+      "test": "OPIC_ENGLISH",
       "score_or_grade": "IH"
     }
   ],
@@ -238,7 +238,7 @@ activities | Array of Object | 활동 정보 | X
   "nickname": "임솔",
   "final_edu": "고등학교",
   "final_status": "졸업",
-  "desired_job": "인터넷·IT",
+  "desired_job": "인터넷_IT",
   "universities": [
     {
       "school_name": "서울대학교",
@@ -261,11 +261,11 @@ activities | Array of Object | 활동 정보 | X
   ],
   "languages": [
     {
-      "test": "TOEIC",
+      "test": "TOEIC_ENGLISH",
       "score_or_grade": "950"
     },
     {
-      "test": "OPIC",
+      "test": "OPIC_ENGLISH",
       "score_or_grade": "IH"
     }
   ],
